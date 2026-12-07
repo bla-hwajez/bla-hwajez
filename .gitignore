@@ -1,0 +1,7 @@
+
+.venv/
+__pycache__/
+data/ref/*_brut.geojson
+data/ref/gadm_ancien/
+data/ref/carte_test.png
+data/ref/geocode_cache.json

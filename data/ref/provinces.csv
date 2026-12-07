@@ -1,0 +1,76 @@
+﻿nom,iso,type,region,region_norm,nom_norm,code,lat,lon
+Meknès,MA-MEK,prefecture,Fès-Meknès,fes meknes,meknes,1,33.9999973113041,-5.498397224375093
+Assa-Zag,MA-ASZ,province,Guelmim-Oued Noun,guelmim oued noun,assa zag,2,27.978485123328387,-9.492989605000691
+Al Haouz,MA-HAO,province,Marrakech-Safi,marrakech safi,al haouz,3,31.280671566099542,-7.925177096206913
+Al Hoceïma,MA-HOC,province,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,al hoceima,4,34.957717226101224,-4.193442056364075
+Aousserd,MA-AOU,province,Dakhla-Oued Ed-Dahab,dakhla oued ed dahab,aousserd,5,22.078900600475734,-14.442822051557128
+Azilal,MA-AZI,province,Béni Mellal-Khénifra,beni mellal khenifra,azilal,6,31.866384326185454,-6.424210634050072
+El Hajeb,MA-HAJ,province,Fès-Meknès,fes meknes,el hajeb,7,33.698751879669736,-5.492859174747364
+El Jadida,MA-JDI,province,Casablanca-Settat,casablanca settat,el jadida,8,33.0746962000108,-8.377131996748899
+El Kelâat Es-Sraghna,MA-KES,province,Marrakech-Safi,marrakech safi,el kelaat es sraghna,9,32.04397897122137,-7.384115990639658
+Errachidia,MA-ERR,province,Drâa-Tafilalet,draa tafilalet,errachidia,10,31.144520001393236,-4.205236746448263
+Es-Semara,MA-ESM,province,Laâyoune-Sakia El Hamra,laayoune sakia el hamra,es semara,11,26.949406071163523,-10.45383475
+Essaouira,MA-ESI,province,Marrakech-Safi,marrakech safi,essaouira,12,31.364835850029483,-9.508478238382516
+Ifrane,MA-IFR,province,Fès-Meknès,fes meknes,ifrane,13,33.35570260412505,-5.254098946482683
+Ouarzazate,MA-OUA,province,Drâa-Tafilalet,draa tafilalet,ouarzazate,14,30.825343260137192,-7.241798103413621
+Oued Ed-Dahab,MA-OUD,province,Dakhla-Oued Ed-Dahab,dakhla oued ed dahab,oued ed dahab,15,23.3223251000729,-13.508204891412419
+Beni Mellal,MA-BEM,province,Béni Mellal-Khénifra,beni mellal khenifra,beni mellal,16,32.455206753209424,-5.984103314855075
+Benslimane,MA-BES,province,Casablanca-Settat,casablanca settat,benslimane,17,33.51397420000262,-7.059797123539187
+Berkane,MA-BER,province,Oriental,oriental,berkane,18,34.858230050250114,-2.473435354225363
+Berrechid,MA-BRR,province,Casablanca-Settat,casablanca settat,berrechid,19,33.25860354254286,-7.61504695081501
+Boujdour,MA-BOD,province,Laâyoune-Sakia El Hamra,laayoune sakia el hamra,boujdour,20,25.536843750141077,-13.3515249
+Boulemane,MA-BOM,province,Fès-Meknès,fes meknes,boulemane,21,33.2636259758647,-3.9233203037416757
+Chefchaouen,MA-CHE,province,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,chefchaouen,22,35.10016073656387,-5.007076196818095
+Chichaoua,MA-CHI,province,Marrakech-Safi,marrakech safi,chichaoua,23,31.292401776182935,-8.846129088559469
+Chtouka-Aït Baha,MA-CHT,province,Souss-Massa,souss massa,chtouka ait baha,24,30.00847765002172,-9.332980500066848
+Driouch,MA-DRI,province,Oriental,oriental,driouch,25,34.92496630944044,-3.543618067707123
+Fahs-Anjra,MA-FAH,province,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,fahs anjra,26,35.75182350200915,-5.586465164595828
+Figuig,MA-FIG,province,Oriental,oriental,figuig,27,32.73820052958153,-2.6510081917407518
+Fquih Ben Saleh,MA-FQH,province,Béni Mellal-Khénifra,beni mellal khenifra,fquih ben saleh,28,32.42121484368733,-6.747077819846427
+Guelmim,MA-GUE,province,Guelmim-Oued Noun,guelmim oued noun,guelmim,29,28.899205618272333,-9.982230419846855
+Guercif,MA-GUF,province,Oriental,oriental,guercif,30,34.14133078097949,-3.451548614538362
+Jerada,MA-JRA,province,Oriental,oriental,jerada,31,34.11086060198018,-2.0553325130936564
+Kenitra,MA-KEN,province,Rabat-Salé-Kénitra,rabat sale kenitra,kenitra,32,34.55898715008362,-6.354868978748446
+Khouribga,MA-KHO,province,Béni Mellal-Khénifra,beni mellal khenifra,khouribga,33,32.926431195303316,-6.587677632406332
+Khémisset,MA-KHE,province,Rabat-Salé-Kénitra,rabat sale kenitra,khemisset,34,33.671762436963526,-6.262043582379847
+Khénifra,MA-KHN,province,Béni Mellal-Khénifra,beni mellal khenifra,khenifra,35,32.98755686164732,-5.7122469472571895
+Larache,MA-LAR,province,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,larache,36,35.19256810038095,-5.854496837270995
+Laâyoune,MA-LAA,province,Laâyoune-Sakia El Hamra,laayoune sakia el hamra,laayoune,37,26.764215750034122,-12.976968418724155
+Midelt,MA-MID,province,Drâa-Tafilalet,draa tafilalet,midelt,38,32.487872300600024,-4.723697076446153
+Moulay Yacoub,MA-MOU,province,Fès-Meknès,fes meknes,moulay yacoub,39,34.11017795087042,-5.005421711670766
+Médiouna,MA-MED,province,Casablanca-Settat,casablanca settat,mediouna,40,33.494585161459014,-7.467628165428046
+Nador,MA-NAD,province,Oriental,oriental,nador,41,35.04936720042407,-2.827277646102118
+Nouaceur,MA-NOU,province,Casablanca-Settat,casablanca settat,nouaceur,42,33.40859219085298,-7.644330846445649
+Ouezzane,MA-OUZ,province,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,ouezzane,43,34.77506455291892,-5.458849398065946
+Rhamna,MA-REH,province,Marrakech-Safi,marrakech safi,rhamna,44,32.21816358266993,-8.076284920177233
+Safi,MA-SAF,province,Marrakech-Safi,marrakech safi,safi,45,32.25010375051641,-8.994021836395854
+Sefrou,MA-SEF,province,Fès-Meknès,fes meknes,sefrou,46,33.79309191283967,-4.644678038610338
+Settat,MA-SET,province,Casablanca-Settat,casablanca settat,settat,47,32.77663300032716,-7.497207223546622
+Sidi Bennour,MA-SIB,province,Casablanca-Settat,casablanca settat,sidi bennour,48,32.60029443670547,-8.529675029785828
+Sidi Ifni,MA-SIF,province,Guelmim-Oued Noun,guelmim oued noun,sidi ifni,49,29.32797320054538,-9.758965074239839
+Sidi Kacem,MA-SIK,province,Rabat-Salé-Kénitra,rabat sale kenitra,sidi kacem,50,34.48070030002937,-5.577500635841411
+Sidi Slimane,MA-SIL,province,Rabat-Salé-Kénitra,rabat sale kenitra,sidi slimane,51,34.28677095226031,-6.053906843310782
+Tan-Tan,MA-TNT,province,Guelmim-Oued Noun,guelmim oued noun,tan tan,52,28.211453600039274,-11.087344380881381
+Taounate,MA-TAO,province,Fès-Meknès,fes meknes,taounate,53,34.44023665070671,-4.921111842577567
+Taourirt,MA-TAI,province,Oriental,oriental,taourirt,54,34.06167761105409,-2.7734007414632904
+Tarfaya,MA-TAF,province,Laâyoune-Sakia El Hamra,laayoune sakia el hamra,tarfaya,55,27.53826615133793,-12.575188968703557
+Taroudant,MA-TAR,province,Souss-Massa,souss massa,taroudant,56,30.445772879148482,-8.495205475640008
+Tata,MA-TAT,province,Souss-Massa,souss massa,tata,57,29.39034241498772,-8.030967314512623
+Taza,MA-TAZ,province,Fès-Meknès,fes meknes,taza,58,34.29166782230282,-4.162541148577333
+Tinghir,MA-TIN,province,Drâa-Tafilalet,draa tafilalet,tinghir,59,31.320758607772117,-5.749847417812455
+Tiznit,MA-TIZ,province,Souss-Massa,souss massa,tiznit,60,29.595214462174415,-9.34793880496181
+Tétouan,MA-TET,province,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,tetouan,61,35.4553107046756,-5.454204619478016
+Youssoufia,MA-YUS,province,Marrakech-Safi,marrakech safi,youssoufia,62,32.023954212680145,-8.57251223911008
+Zagora,MA-ZAG,province,Drâa-Tafilalet,draa tafilalet,zagora,63,30.328885559527578,-5.79389629554751
+Agadir Ida-Outanane,MA-AGD,prefecture,Souss-Massa,souss massa,agadir ida outanane,64,30.644918350437365,-9.60197239506921
+Inezgane-Aït Melloul,MA-INE,prefecture,Souss-Massa,souss massa,inezgane ait melloul,65,30.346917251851835,-9.440849207668546
+Oujda-Angad,MA-OUJ,prefecture,Oriental,oriental,oujda angad,66,34.667865550017694,-2.0364921742342115
+Casablanca,MA-CAS,prefecture,Casablanca-Settat,casablanca settat,casablanca,67,33.56755270441843,-7.618756608975733
+Fès,MA-FES,prefecture,Fès-Meknès,fes meknes,fes,68,33.96158685670235,-4.9089589510332985
+M'diq-Fnideq,MA-MDF,prefecture,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,m diq fnideq,69,35.7614806507972,-5.39941600761769
+Marrakech,MA-MAR,prefecture,Marrakech-Safi,marrakech safi,marrakech,70,31.72363941797153,-8.155955791508681
+Mohammédia,MA-MOH,prefecture,Casablanca-Settat,casablanca settat,mohammedia,71,33.61567718239512,-7.373618428222687
+Rabat,MA-RAB,prefecture,Rabat-Salé-Kénitra,rabat sale kenitra,rabat,72,33.96731780020316,-6.841959639088207
+Salé,MA-SAL,prefecture,Rabat-Salé-Kénitra,rabat sale kenitra,sale,73,33.97438410214175,-6.6556981896002005
+Skhirate-Témara,MA-SKH,prefecture,Rabat-Salé-Kénitra,rabat sale kenitra,skhirate temara,74,33.756912051215714,-6.880299872003466
+Tanger-Assilah,MA-TNG,prefecture,Tanger-Tétouan-Al Hoceïma,tanger tetouan al hoceima,tanger assilah,75,35.565355153780175,-5.852925357831368
