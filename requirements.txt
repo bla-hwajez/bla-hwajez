@@ -1,6 +1,0 @@
-pandas
-geopandas
-geopy
-unidecode
-matplotlib
-openpyxl
