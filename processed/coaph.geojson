@@ -1,0 +1,1445 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.274154,
+          35.617441
+        ]
+      },
+      "properties": {
+        "region_ar": "طنجة-تطوان-الحسيمة",
+        "region_fr": "Tanger-Tétouan-Al Hoceïma",
+        "province_ar": "تطوان",
+        "province_fr": "Tétouan",
+        "adresse_ar": "زتقة عبد الخالق طوريس مارتيل",
+        "telephone": "0700099423"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.1540287,
+          35.1950923
+        ]
+      },
+      "properties": {
+        "region_ar": "طنجة-تطوان-الحسيمة",
+        "region_fr": "Tanger-Tétouan-Al Hoceïma",
+        "province_ar": "العرائش",
+        "province_fr": "Larache",
+        "adresse_ar": "شارع عمر بن عبد العزيز حي المنزه العرائش",
+        "telephone": "0700099423"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.028026,
+          33.850672
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "الصخيرات تمارة",
+        "province_fr": "Skhirat-Témara",
+        "adresse_ar": "عين عتيق تجزئة السعادة الصخيرات تمارة",
+        "telephone": "0700099368"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.8408929,
+          34.0218454
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "الرباط",
+        "province_fr": "Rabat",
+        "adresse_ar": "شارع المجد حي الفتح الرباط",
+        "telephone": "0600059095"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.814017,
+          34.044889
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "سلا",
+        "province_fr": "Salé",
+        "adresse_ar": "73 تجزئة الخير الشاوية بطانة سلا",
+        "telephone": "0700099369"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.570169,
+          34.26457
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "القنيطرة",
+        "province_fr": "Kénitra",
+        "adresse_ar": "شارع الحسن التاني 37 مكرر القنيطرة",
+        "telephone": "0700099372"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.927253,
+          34.259878
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "سيدي سليمان",
+        "province_fr": "Sidi Slimane",
+        "adresse_ar": "الحي الإداري شارع باستور رقم 13سيدي سليمان",
+        "telephone": "0700088576"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.711434,
+          34.226412
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "سيدي قاسم",
+        "province_fr": "Sidi Kacem",
+        "adresse_ar": "الحي الجديد الكنيسة سيدي قاسم",
+        "telephone": "0700099434"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.072605,
+          33.830287
+        ]
+      },
+      "properties": {
+        "region_ar": "الرباط-سلا-القنيطرة",
+        "region_fr": "Rabat-Salé-Kénitra",
+        "province_ar": "الخميسات",
+        "province_fr": "Khémisset",
+        "adresse_ar": "منتزه 3 مارس الخميسات",
+        "telephone": "0700099371"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.0161926,
+          34.0346534
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "فاس",
+        "province_fr": "Fès",
+        "adresse_ar": "باب الجياف فاس",
+        "telephone": "0700099427"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.992578,
+          33.047057
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "بولمان",
+        "province_fr": "Boulemane",
+        "adresse_ar": "حي سيدي الطيب ميسور",
+        "telephone": "0700088536"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.010104,
+          34.230155
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "تازة",
+        "province_fr": "Taza",
+        "adresse_ar": "شارع يوسف ابن تاشفين تازة",
+        "telephone": "0700099438"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.179435,
+          34.087468
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "مولاي يعقوب",
+        "province_fr": "Moulay Yacoub",
+        "adresse_ar": "جماعة عين الشقف مولاي يعقوب",
+        "telephone": "0700088554"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.107408,
+          33.527605
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "إفران",
+        "province_fr": "Ifrane",
+        "adresse_ar": "حي السلام إفران",
+        "telephone": "0700088562"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.5321582,
+          33.8984131
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "مكناس",
+        "province_fr": "Meknès",
+        "adresse_ar": "حي المرس المدينة القديمة مكناس",
+        "telephone": "0700099433"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.635994,
+          34.538476
+        ]
+      },
+      "properties": {
+        "region_ar": "فاس-مكناس",
+        "region_fr": "Fès-Meknès",
+        "province_ar": "تاونات",
+        "province_fr": "Taounate",
+        "adresse_ar": "حي دمنات طريق فاس تاونات",
+        "telephone": "0700099375"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.929306,
+          34.677874
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "وجدة",
+        "province_fr": "Oujda-Angad",
+        "adresse_ar": "حي النهضة وجدة",
+        "telephone": "0700099417"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.963231,
+          32.532903
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "فجيج-بوعرفة",
+        "province_fr": "Figuig",
+        "adresse_ar": "شارع مولاي علي الشريف رقم 56 الحي الاقتصادي بوعرفة",
+        "telephone": "0700099388"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.352345,
+          34.225576
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "جرسيف",
+        "province_fr": "Guercif",
+        "adresse_ar": "حي غياطة جرسيف",
+        "telephone": "0700099383"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.159979,
+          34.310531
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "جرادة",
+        "province_fr": "Jerada",
+        "adresse_ar": "حسي بلال جرادة",
+        "telephone": "0700088487"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.3294087,
+          34.9266755
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "بركان",
+        "province_fr": "Berkane",
+        "adresse_ar": "زتقة الكتبية بركان",
+        "telephone": "0700099435"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.893825,
+          34.413438
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "تاوريريت",
+        "province_fr": "Taourirt",
+        "adresse_ar": "المركب الاجتماعي مولاي علي الشريف",
+        "telephone": "0700099460"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.5403724,
+          35.0065558
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "الدريوش",
+        "province_fr": "Driouch",
+        "adresse_ar": "مركز تفرسيت الدريوش",
+        "telephone": "0700099385"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.9368384,
+          35.1736389
+        ]
+      },
+      "properties": {
+        "region_ar": "الشرق",
+        "region_fr": "Oriental",
+        "province_ar": "الناظور",
+        "province_fr": "Nador",
+        "adresse_ar": "شارع العصبة العربية الناضور",
+        "telephone": "0700099460"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.4340807,
+          31.929089
+        ]
+      },
+      "properties": {
+        "region_ar": "درعة تافيلالت",
+        "region_fr": "Drâa-Tafilalet",
+        "province_ar": "الرشيدية",
+        "province_fr": "Errachidia",
+        "adresse_ar": "حي المسيرة الرشيدية",
+        "telephone": "0700099430"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.910923,
+          30.920193
+        ]
+      },
+      "properties": {
+        "region_ar": "درعة تافيلالت",
+        "region_fr": "Drâa-Tafilalet",
+        "province_ar": "ورزازات",
+        "province_fr": "Ouarzazate",
+        "adresse_ar": "حي سيدي داوود ورزازات",
+        "telephone": "0700099373"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.8369957,
+          30.3279053
+        ]
+      },
+      "properties": {
+        "region_ar": "درعة تافيلالت",
+        "region_fr": "Drâa-Tafilalet",
+        "province_ar": "زاكورة",
+        "province_fr": "Zagora",
+        "adresse_ar": "حي لراك زاكورة",
+        "telephone": "0700099374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.986644,
+          31.372661
+        ]
+      },
+      "properties": {
+        "region_ar": "درعة تافيلالت",
+        "region_fr": "Drâa-Tafilalet",
+        "province_ar": "تنغير",
+        "province_fr": "Tinghir",
+        "adresse_ar": "بومالن دادس تنغير",
+        "telephone": "0700088497"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.9431274,
+          23.6940663
+        ]
+      },
+      "properties": {
+        "region_ar": "الداخلة-واد الذهب",
+        "region_fr": "Dakhla-Oued Ed-Dahab",
+        "province_ar": "الداخلة",
+        "province_fr": "Oued Ed-Dahab",
+        "adresse_ar": "حي مولاي رشيد الداخلة",
+        "telephone": "0700099397"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.4037424,
+          21.8352819
+        ]
+      },
+      "properties": {
+        "region_ar": "الداخلة-واد الذهب",
+        "region_fr": "Dakhla-Oued Ed-Dahab",
+        "province_ar": "أوسرد",
+        "province_fr": "Aousserd",
+        "adresse_ar": "المركز الإداري بير كندوز",
+        "telephone": "0700099398"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.678495,
+          33.5702887
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "الحي الحسني",
+        "province_fr": "Hay Hassani",
+        "adresse_ar": "المركب الوفاق للتنمية البشرية الحي الحسني",
+        "telephone": "0700088534"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.619867,
+          33.002397
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "سطات",
+        "province_fr": "Settat",
+        "adresse_ar": "الحي التنمية سطات",
+        "telephone": "0700089325"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.192731,
+          32.504976
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "سطات",
+        "province_fr": "Settat",
+        "adresse_ar": "الحي الإداري البروج",
+        "telephone": "0652383283"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.2455078,
+          33.0652251
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "سطات",
+        "province_fr": "Settat",
+        "adresse_ar": "بنحمد سطات",
+        "telephone": "0669860176"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.51944,
+          33.456251
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "مديونة",
+        "province_fr": "Médiouna",
+        "adresse_ar": "دوار بالعربي جماعة مجاطة ولاد الطيب",
+        "telephone": "0700099461"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5811465,
+          33.2676746
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "برشيد",
+        "province_fr": "Berrechid",
+        "adresse_ar": "زنقة مشليفن برشيد",
+        "telephone": "0700099456"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.608839,
+          33.5697535
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "الفداء-مرس السلطان",
+        "province_fr": "Al Fida-Mers Sultan",
+        "adresse_ar": "زنقة المقاومة شارع محمد السادس المرس",
+        "telephone": "0700088551"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5569559,
+          33.5841444
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "عين السبع الحي المحمدي",
+        "province_fr": "Aïn Sebaâ-Hay Mohammadi",
+        "adresse_ar": "زنقة العربي الزاولي الحي المحمدي",
+        "telephone": "0700088527"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5003234,
+          33.6190686
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "سيدي البرنوصي",
+        "province_fr": "Sidi Bernoussi",
+        "adresse_ar": "شارع تسيبة بنت كعب البرنوصي",
+        "telephone": "0700088515"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.3893292,
+          33.6958383
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "المحمدية",
+        "province_fr": "Mohammedia",
+        "adresse_ar": "درب الرياض 2 رقم 360 العالية المحمدية",
+        "telephone": "0700099468"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.8164369,
+          33.5215831
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "النواصر",
+        "province_fr": "Nouaceur",
+        "adresse_ar": "دوار عين كديد دار بوعزة النواصر",
+        "telephone": "0700099454"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.690557,
+          33.5785572
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "انفا",
+        "province_fr": "Anfa",
+        "adresse_ar": "326 شارع الزركتوني زنقة بير الجديد اتفا",
+        "telephone": "0700099436"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.1267176,
+          33.6228983
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "بنسليمان",
+        "province_fr": "Benslimane",
+        "adresse_ar": "زنقة واحد الخي المحمدي بن سليمان",
+        "telephone": "0700099455"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5813658,
+          33.5542611
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "بنمسيك",
+        "province_fr": "Ben M'Sick",
+        "adresse_ar": "646 شارع الجولان درب فريحة بنمسيك",
+        "telephone": "0700088531"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5981542,
+          33.5370603
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "عين الشق",
+        "province_fr": "Aïn Chock",
+        "adresse_ar": "زنقة 100 شارع المنضر العام عين الشق",
+        "telephone": "0700088529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4993567,
+          33.2293229
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "الجديدة",
+        "province_fr": "El Jadida",
+        "adresse_ar": "زنقة الصافي بلاطو الجديدة",
+        "telephone": "0700099453"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5452441,
+          33.5675448
+        ]
+      },
+      "properties": {
+        "region_ar": "الدار البيضاء-سطات",
+        "region_fr": "Casablanca-Settat",
+        "province_ar": "مولاي رشيد",
+        "province_fr": "Moulay Rachid",
+        "adresse_ar": "حي مولاي الرشيد زنقة 9 رقم 1",
+        "telephone": "0700099462"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.5838532,
+          30.4205162
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "أكادير",
+        "province_fr": "Agadir-Ida-Outanane",
+        "adresse_ar": "حي امسيرنات غريب اكادير",
+        "telephone": "0700099425"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.256762,
+          29.391861
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "طاطا",
+        "province_fr": "Tata",
+        "adresse_ar": "اقا المركز",
+        "telephone": "0664222179"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.368543,
+          30.215517
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "اشتوكة ايت باها",
+        "province_fr": "Chtouka-Aït Baha",
+        "adresse_ar": "حي الفلاح 165 بيوكرة",
+        "telephone": "0700099439"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.2105335,
+          30.3954707
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "تارودانت",
+        "province_fr": "Taroudant",
+        "adresse_ar": "الحي الإداري ولاد تايمة",
+        "telephone": "0700099422"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.877922,
+          30.470651
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "تارودانت",
+        "province_fr": "Taroudant",
+        "adresse_ar": "شارع سيدي محمد تارودانت",
+        "telephone": "0700099421"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.5044701,
+          30.3387947
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "انزكان ايت ملول",
+        "province_fr": "Inezgane-Aït Melloul",
+        "adresse_ar": "حي الشهداء بلوك c ايت ملول",
+        "telephone": "0700099440"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.7312815,
+          29.698624
+        ]
+      },
+      "properties": {
+        "region_ar": "سوس-ماسة",
+        "region_fr": "Souss-Massa",
+        "province_ar": "تيزنيت",
+        "province_fr": "Tiznit",
+        "adresse_ar": "المركب الاجتماعي دار الطالب تيزنيت",
+        "telephone": "0700099450"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -10.1715632,
+          29.3791253
+        ]
+      },
+      "properties": {
+        "region_ar": "كلميم-واد نون",
+        "region_fr": "Guelmim-Oued Noun",
+        "province_ar": "سيدي إفني",
+        "province_fr": "Sidi Ifni",
+        "adresse_ar": "الفتح سيدي افني",
+        "telephone": "0700088510"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -10.0574351,
+          28.9863852
+        ]
+      },
+      "properties": {
+        "region_ar": "كلميم-واد نون",
+        "region_fr": "Guelmim-Oued Noun",
+        "province_ar": "كلميم",
+        "province_fr": "Guelmim",
+        "adresse_ar": "حي التواغيل كلميم",
+        "telephone": "0700099447"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.436696,
+          28.611352
+        ]
+      },
+      "properties": {
+        "region_ar": "كلميم-واد نون",
+        "region_fr": "Guelmim-Oued Noun",
+        "province_ar": "أسا",
+        "province_fr": "Assa-Zag",
+        "adresse_ar": "زنقة مولاي الرشيد حي مولاي إسماعيل اسا",
+        "telephone": "0666436371"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.294609,
+          28.022026
+        ]
+      },
+      "properties": {
+        "region_ar": "كلميم-واد نون",
+        "region_fr": "Guelmim-Oued Noun",
+        "province_ar": "أسا",
+        "province_fr": "Assa-Zag",
+        "adresse_ar": "زاك",
+        "telephone": "0664227848"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -11.098664,
+          28.437553
+        ]
+      },
+      "properties": {
+        "region_ar": "كلميم-واد نون",
+        "region_fr": "Guelmim-Oued Noun",
+        "province_ar": "طانطان",
+        "province_fr": "Tan-Tan",
+        "adresse_ar": "المركز المتعدد الاختصاصات العبداتي",
+        "telephone": "0700099448"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -11.6645492,
+          26.7435827
+        ]
+      },
+      "properties": {
+        "region_ar": "العيون-الساقية الحمراء",
+        "region_fr": "Laâyoune-Sakia El Hamra",
+        "province_ar": "السمارة",
+        "province_fr": "Es-Semara",
+        "adresse_ar": "حي الوحدة ازاب السمارة",
+        "telephone": "0676145798"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -11.6645492,
+          26.7435827
+        ]
+      },
+      "properties": {
+        "region_ar": "العيون-الساقية الحمراء",
+        "region_fr": "Laâyoune-Sakia El Hamra",
+        "province_ar": "السمارة",
+        "province_fr": "Es-Semara",
+        "adresse_ar": "حي االعيدين السمارة",
+        "telephone": "0700099429"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.4836537,
+          26.1263378
+        ]
+      },
+      "properties": {
+        "region_ar": "العيون-الساقية الحمراء",
+        "region_fr": "Laâyoune-Sakia El Hamra",
+        "province_ar": "بوجدور",
+        "province_fr": "Boujdour",
+        "adresse_ar": "شارع بابا عي بوجدور",
+        "telephone": "0700099452"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -12.9249934,
+          27.9401204
+        ]
+      },
+      "properties": {
+        "region_ar": "العيون-الساقية الحمراء",
+        "region_fr": "Laâyoune-Sakia El Hamra",
+        "province_ar": "طرفاية",
+        "province_fr": "Tarfaya",
+        "adresse_ar": "حي الجديد طرفاية",
+        "telephone": "0700099376"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.1953921,
+          27.154512
+        ]
+      },
+      "properties": {
+        "region_ar": "العيون-الساقية الحمراء",
+        "region_fr": "Laâyoune-Sakia El Hamra",
+        "province_ar": "العيون",
+        "province_fr": "Laâyoune",
+        "adresse_ar": "حي الوفاق العيون",
+        "telephone": "0700088516"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.1953921,
+          27.154512
+        ]
+      },
+      "properties": {
+        "region_ar": "العيون-الساقية الحمراء",
+        "region_fr": "Laâyoune-Sakia El Hamra",
+        "province_ar": "العيون",
+        "province_fr": "Laâyoune",
+        "adresse_ar": "حي المرسة العيون",
+        "telephone": "0664228556"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.9891608,
+          31.6258257
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "مراكش",
+        "province_fr": "Marrakech",
+        "adresse_ar": "امرشيش مراكش",
+        "telephone": "0700099458"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.532439,
+          32.245801
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "اليوسفية",
+        "province_fr": "Youssoufia",
+        "adresse_ar": "حي الغدير اليوسفية",
+        "telephone": "0700099444"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.7602644,
+          31.5463197
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "شيشاوة",
+        "province_fr": "Chichaoua",
+        "adresse_ar": "حي الإداري سيدي مختار شيشاوة",
+        "telephone": "0700099445"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.958131,
+          32.239034
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "الرحامنة",
+        "province_fr": "Rehamna",
+        "adresse_ar": "حي الامل بنكرير",
+        "telephone": "0700099389"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.4068642,
+          32.0538921
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "قلعة السراغنة",
+        "province_fr": "El Kelâa des Sraghna",
+        "adresse_ar": "الحي الإداري القلعة السراغنة",
+        "telephone": "0700099457"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.7620903,
+          31.5118281
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "الصويرة",
+        "province_fr": "Essaouira",
+        "adresse_ar": "شار مولاي لدريس الأول حي لالة امينة الصويرة",
+        "telephone": "0700099396"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.9447676,
+          31.3672735
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "الحوز",
+        "province_fr": "Al Haouz",
+        "adresse_ar": "الحي الإداري بلدية تحناوت",
+        "telephone": "0700099390"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.230554,
+          32.2650776
+        ]
+      },
+      "properties": {
+        "region_ar": "مراكش-اسفي",
+        "region_fr": "Marrakech-Safi",
+        "province_ar": "آسفي",
+        "province_fr": "Safi",
+        "adresse_ar": "شارع مولاي يوسف المدينة القديمة اسفي",
+        "telephone": "0700099443"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.269706,
+          32.602894
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "بني ملال",
+        "province_fr": "Béni Mellal",
+        "adresse_ar": "حي بودراع بلوك 1 قصبة تادلة",
+        "telephone": "0700099451"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.353335,
+          32.334193
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "بني ملال",
+        "province_fr": "Béni Mellal",
+        "adresse_ar": "حي المسيرة 2 بني ملال",
+        "telephone": "0700099378"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.7470785,
+          32.4212148
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "الفقيه بن صالح",
+        "province_fr": "Fquih Ben Salah",
+        "adresse_ar": "الحي الإداري زنقة القاهرة الفقيه بن صالح",
+        "telephone": "0700099451"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.566,
+          33.161
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "خنيفرة",
+        "province_fr": "Khénifra",
+        "adresse_ar": "الحي الإداري مريرت",
+        "telephone": "0700088508"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.6696504,
+          32.9357718
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "خنيفرة",
+        "province_fr": "Khénifra",
+        "adresse_ar": "الحي الفلاحي خنيفرة",
+        "telephone": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.570991,
+          31.959295
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "ازيلال",
+        "province_fr": "Azilal",
+        "adresse_ar": "الحي الإداري ازيلال",
+        "telephone": "0700099470"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.908798,
+          32.8856482
+        ]
+      },
+      "properties": {
+        "region_ar": "بني ملال-خنيفرة",
+        "region_fr": "Béni Mellal-Khénifra",
+        "province_ar": "خريبكة",
+        "province_fr": "Khouribga",
+        "adresse_ar": "شارع مولاي ادريس خريبكة",
+        "telephone": "0700099380"
+      }
+    }
+  ]
+}
