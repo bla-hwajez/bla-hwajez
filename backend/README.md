@@ -25,6 +25,7 @@ Tests : `pytest`
 | `GET /centres/proches?lat=&lon=&type=&limite=&rayon_km=` | Centres triés par distance depuis une position GPS |
 | `GET /centres/proches?lieu=&type=&limite=` | Pareil, depuis un nom de lieu (« ana f azilal ») |
 | `GET /lieux/chercher?q=` | Trouve la province ou la commune dans un texte |
+| `POST /assistant/message` | Reçoit le message WhatsApp, renvoie la réponse prête à envoyer (darija, écriture arabe) |
 | `GET /tableau-de-bord/national` | Chiffres HCP, nombre de centres, méthode du score, sources |
 | `GET /tableau-de-bord/regions` | Les 12 régions triées par priorité, tous les indicateurs |
 | `GET /tableau-de-bord/regions/{iso}` | Une région (ex. `MA-05`) |
@@ -79,9 +80,49 @@ Les noms écrits en arabe ne sont pas encore reconnus.
 - Le nombre de centres par région est recompté depuis `processed/centres.csv`, donc la carte et le tableau donnent les mêmes chiffres.
 - Le score de priorité est exploratoire et relatif aux 12 régions : la méthode est dans `/tableau-de-bord/national` (`methode_score`), à afficher.
 
-## Pour la branche whatsapp
+## Pour la branche whatsapp : `POST /assistant/message`
 
-- Si l'utilisateur écrit sa ville au lieu d'envoyer sa position : `/centres/proches?lieu=<son message>&type=coaph`.
+Le backend écrit le message final. La branche whatsapp reçoit le message de Twilio/Meta, appelle cette route et renvoie `message` tel quel.
+
+Corps JSON (tout est facultatif) :
+
+```json
+{"texte": "ana f azilal"}
+{"latitude": 31.96, "longitude": -6.57}
+{"texte": "fin kayn sbitar f bni mlal", "type_centre": "hopital", "limite": 2}
+```
+
+- `texte` : message écrit, ou texte du vocal après transcription
+- `latitude`/`longitude` : si l'utilisateur a partagé sa position (prioritaire sur le texte)
+- `type_centre` : `coaph` (par défaut), `essp` ou `hopital`
+- `limite` : nombre de centres, 2 par défaut
+
+Réponse :
+
+```json
+{
+  "statut": "centres_trouves",
+  "message": "على حساب Azilal، هادو أقرب مراكز التوجيه ... 👇\n\n1. *COAPH Azilal*\n📍 Azilal (Azilal) — 0,3 كلم\n📞 0700099470\n🗺️ https://...",
+  "lieu": {"nom": "Azilal", "niveau": "province", "precision": "ville", "...": "..."},
+  "candidats": [],
+  "centres": [ ... ]
+}
+```
+
+| `statut` | Ce que dit `message` |
+|---|---|
+| `centres_trouves` | Les centres les plus proches avec adresse, téléphone et lien Google Maps |
+| `lieu_inconnu` | Demande la position ou le nom de la ville |
+| `lieu_ambigu` | Demande la province (ex. « Ajdir » existe à Al Hoceïma et à Taza) |
+| `aucun_centre` | Rien trouvé pour ce type de centre |
+
+- Ne pas envoyer le numéro de téléphone de l'utilisateur : le backend n'en a pas besoin et ne garde rien entre deux messages (loi 09-08).
+- `lieu_inconnu` veut aussi dire « ce message ne parle pas d'un lieu » : c'est là que la branche whatsapp peut l'envoyer au RAG à la place.
+- Les phrases sont toutes dans `app/services/messages.py` : pour corriger la darija, il suffit de modifier ce fichier.
+- Le message reste sous 1 600 caractères (limite Twilio).
+- Quand l'utilisateur écrit un nom de province, la recherche part de la ville du même nom (Azilal → ville d'Azilal). S'il n'y en a pas, elle part du centre de la province et le message n'affiche pas les distances.
+
+Pour un simple appel de données sans texte : `/centres/proches?lat=&lon=` ou `/centres/proches?lieu=<son message>&type=coaph`.
 
 - Appeler `/centres/proches` avec la latitude/longitude reçue dans le message de localisation.
 - `telephone` et `adresse` n'existent que pour les COAPH (et le COAPH de Khénifra n'a pas de numéro) : ils valent `null` sinon.
@@ -102,5 +143,8 @@ backend/
     services/lieux.py  # reconnaissance des provinces et communes dans un texte
     routes/tableau.py  # routes du tableau de bord
     services/tableau.py# lecture de Roger_Data/processed et data/ref, GeoJSON enrichi
+    routes/assistant.py   # POST /assistant/message
+    services/assistant.py # choix de la réponse selon le statut
+    services/messages.py  # toutes les phrases en darija
   tests/
 ```

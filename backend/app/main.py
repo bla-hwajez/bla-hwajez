@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import centres, lieux, tableau
+from app.routes import assistant, centres, lieux, tableau
 from app.services.centres import get_centres
 from app.services.lieux import index_lieux
 from app.services.tableau import get_regions
@@ -17,14 +17,15 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Bla Hwajez API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="Bla Hwajez API", version="0.4.0", lifespan=lifespan)
 
 # Le frontend tourne sur un autre port pendant le dev
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
 
 app.include_router(centres.router)
 app.include_router(lieux.router)
 app.include_router(tableau.router)
+app.include_router(assistant.router)
 
 
 @app.get("/health", tags=["système"])

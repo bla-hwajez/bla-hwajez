@@ -71,7 +71,8 @@ def index_lieux() -> tuple[dict, dict]:
     communes: dict[str, list[dict]] = {}
     for (commune, province, region), g in df.groupby(["commune", "province", "region"]):
         communes.setdefault(normaliser(commune), []).append({
-            "nom": commune, "niveau": "commune", "province": province, "region": region,
+            "nom": commune, "niveau": "commune", "precision": "commune",
+            "province": province, "region": region,
             "latitude": round(float(g["latitude"].mean()), 6),
             "longitude": round(float(g["longitude"].mean()), 6),
         })
@@ -95,7 +96,21 @@ def chercher_lieu(texte: str) -> dict:
     if not q:
         return vide
 
-    def resultat(lieux: list[dict], methode: str) -> dict:
+    def position_ville(lieux: list[dict], cle: str) -> list[dict]:
+        """Pour une province, on se place sur sa ville du même nom (Azilal -> ville d'Azilal)
+        plutôt qu'au centre géographique de la province, qui peut être loin de tout."""
+        if len(lieux) != 1 or lieux[0]["niveau"] != "province":
+            return lieux
+        prov = lieux[0]
+        for nom in (cle, normaliser(prov["nom"])):
+            ville = [c for c in communes.get(nom, []) if c["province"] == prov["nom"]]
+            if ville:
+                return [{**prov, "latitude": ville[0]["latitude"], "longitude": ville[0]["longitude"],
+                         "precision": "ville"}]
+        return [{**prov, "precision": "province"}]
+
+    def resultat(lieux: list[dict], methode: str, cle: str = "") -> dict:
+        lieux = position_ville(lieux, cle)
         # Plusieurs communes du même nom dans des provinces différentes : on demande à l'utilisateur
         if len(lieux) > 1:
             return {"trouve": False, "lieu": None, "candidats": lieux, "methode": methode, "requete": q}
@@ -104,14 +119,14 @@ def chercher_lieu(texte: str) -> dict:
     # 1. Le texte entier est un nom connu
     for index in (provinces, communes):
         if q in index:
-            return resultat(index[q], "exact")
+            return resultat(index[q], "exact", q)
 
     # 2. Un groupe de mots du texte est un nom connu (« ana f azilal »)
     groupes = _groupes_de_mots(q)
     for g in groupes:
         for index in (provinces, communes):
             if g in index:
-                return resultat(index[g], "dans_le_texte")
+                return resultat(index[g], "dans_le_texte", g)
 
     # 3. Nom proche (faute de frappe) : provinces d'abord, puis communes
     candidats_flous = [g for g in [q] + groupes if len(g) >= 5 and g not in MOTS_GENERIQUES]
@@ -123,7 +138,7 @@ def chercher_lieu(texte: str) -> dict:
                 if s > score:
                     meilleur, score = nom, s
         if meilleur:
-            r = resultat(index[meilleur], "approche")
+            r = resultat(index[meilleur], "approche", meilleur)
             r["score"] = round(score, 2)
             return r
 

@@ -78,3 +78,14 @@ def test_gps_prioritaire_sur_lieu():
 ])
 def test_pas_de_faux_positif(texte):
     assert not chercher_lieu(texte)["trouve"]
+
+
+def test_province_placee_sur_sa_ville():
+    r = chercher_lieu("Azilal")["lieu"]
+    assert r["niveau"] == "province" and r["precision"] == "ville"
+    assert abs(r["latitude"] - 31.96) < 0.05
+
+
+def test_province_sans_ville_du_meme_nom():
+    r = chercher_lieu("Chtouka Ait Baha")["lieu"]
+    assert r["precision"] in {"province", "ville"}

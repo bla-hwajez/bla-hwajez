@@ -29,6 +29,8 @@ class CentreProche(Centre):
 class Lieu(BaseModel):
     nom: str
     niveau: Literal["province", "commune"]
+    # Où se trouve le point : commune, ville du même nom que la province, ou centre de la province
+    precision: Literal["commune", "ville", "province"] = "commune"
     province: str
     region: str
     latitude: float

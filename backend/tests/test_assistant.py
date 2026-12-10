@@ -1,0 +1,75 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+
+def envoyer(**corps):
+    r = client.post("/assistant/message", json=corps)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_demo_azilal_par_texte():
+    r = envoyer(texte="ana f azilal")
+    assert r["statut"] == "centres_trouves"
+    assert r["centres"][0]["nom"] == "COAPH Azilal"
+    assert "0700099470" in r["message"]
+    assert "أقرب" in r["message"]
+    assert "google.com/maps" in r["message"]
+    assert r["lieu"]["nom"] == "Azilal"
+
+
+def test_par_position():
+    r = envoyer(latitude=34.02, longitude=-6.84)
+    assert r["statut"] == "centres_trouves"
+    assert r["centres"][0]["nom"] == "COAPH Rabat"
+    assert r["lieu"] is None
+    assert "صيفط ليا الموقع" not in r["message"]  # déjà la position exacte
+
+
+def test_lieu_inconnu():
+    r = envoyer(texte="Mmi ma katqderch tmchi, chno n9der ndir lha ?")
+    assert r["statut"] == "lieu_inconnu"
+    assert "الموقع" in r["message"] and r["centres"] == []
+
+
+def test_message_vide():
+    assert envoyer()["statut"] == "lieu_inconnu"
+
+
+def test_lieu_ambigu():
+    r = envoyer(texte="ajdir")
+    assert r["statut"] == "lieu_ambigu"
+    assert len(r["candidats"]) >= 2
+    assert "إقليم" in r["message"]
+
+
+def test_hopital():
+    r = envoyer(texte="bni mlal", type_centre="hopital", limite=1)
+    assert r["centres"][0]["type"] == "hopital"
+    assert "السبيطارات" in r["message"]
+
+
+def test_coaph_sans_telephone():
+    r = envoyer(texte="Khénifra", limite=1)
+    assert r["centres"][0]["nom"] == "COAPH Khénifra"
+    assert "النمرة ماكايناش" in r["message"]
+
+
+def test_longueur_whatsapp():
+    r = envoyer(texte="casa", limite=20)
+    assert len(r["message"]) <= 1600
+
+
+@pytest.mark.parametrize("corps", [{"latitude": 34.0}, {"latitude": 48.8, "longitude": 2.3},
+                                   {"texte": "x", "type_centre": "pharmacie"}])
+def test_entrees_invalides(corps):
+    assert client.post("/assistant/message", json=corps).status_code == 422
+
+
+def test_azilal_distance_depuis_la_ville():
+    r = envoyer(texte="ana f azilal", limite=1)
+    assert r["centres"][0]["distance_km"] < 2
