@@ -208,9 +208,15 @@ for _, ligne in df.iterrows():
 df["Latitude"] = latitudes
 df["Longitude"] = longitudes
 
-# Nom affiche par le bot : COAPH + ville du centre
+# Nom affiche par le bot : COAPH + ville du centre (+ quartier si deux centres dans la ville)
+QUARTIER_PAR_ID = {
+    "COAPH_060": "Hay Al Wahda", "COAPH_061": "Hay Laayadine",
+    "COAPH_064": "Hay Al Wifaq", "COAPH_065": "Hay El Marsa",
+}
 df["ville"] = df.apply(ville_pour, axis=1).str.replace(", Casablanca", "")
 df["nom"] = "COAPH " + df["ville"]
+quartier = df["id_centre"].map(QUARTIER_PAR_ID)
+df.loc[quartier.notna(), "nom"] += " (" + quartier.dropna() + ")"
 
 # ---------------------------------------------------------------
 # 5. EXPORT : CSV FINAL + GEOJSON

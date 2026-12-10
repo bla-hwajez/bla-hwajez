@@ -8,6 +8,10 @@ from utils import normalize
 df = pd.read_excel("processed/essp_geocodes.xlsx")
 df = df.dropna(subset=["Latitude", "Longitude"])
 
+# Espaces en trop dans les textes de la source (y compris espaces insécables)
+for col in ["Région", "Province/Délégation", "Commune", "Nom Etablissement", "Catégorie"]:
+    df[col] = df[col].str.strip()
+
 # Controle : chaque commune doit tomber dans sa province (communes homonymes)
 prov = gpd.read_file("data/ref/provinces.geojson").set_index("nom_norm")
 alias = pd.read_csv("data/ref/alias.csv")

@@ -58,12 +58,12 @@ COAPH_056,coaph,COAPH Guelmim,COAPH,Guelmim-Oued Noun,Guelmim,Guelmim,حي ال�
 COAPH_057,coaph,COAPH Assa,COAPH,Guelmim-Oued Noun,Assa-Zag,Assa,زنقة مولاي الرشيد حي مولاي إسماعيل اسا,0666436371,28.611352,-9.436696,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_058,coaph,COAPH Zag,COAPH,Guelmim-Oued Noun,Assa-Zag,Zag,زاك,0664227848,28.022026,-9.294609,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_059,coaph,COAPH Tan-Tan,COAPH,Guelmim-Oued Noun,Tan-Tan,Tan-Tan,المركز المتعدد الاختصاصات العبداتي,0700099448,28.437553,-11.098664,ville,data.gov.ma : liste des COAPH (2024)
-COAPH_060,coaph,COAPH Es-Semara,COAPH,Laâyoune-Sakia El Hamra,Es-Semara,Es-Semara,حي الوحدة ازاب السمارة,0676145798,26.7435827,-11.6645492,ville,data.gov.ma : liste des COAPH (2024)
-COAPH_061,coaph,COAPH Es-Semara,COAPH,Laâyoune-Sakia El Hamra,Es-Semara,Es-Semara,حي االعيدين السمارة,0700099429,26.7435827,-11.6645492,ville,data.gov.ma : liste des COAPH (2024)
+COAPH_060,coaph,COAPH Es-Semara (Hay Al Wahda),COAPH,Laâyoune-Sakia El Hamra,Es-Semara,Es-Semara,حي الوحدة ازاب السمارة,0676145798,26.7435827,-11.6645492,ville,data.gov.ma : liste des COAPH (2024)
+COAPH_061,coaph,COAPH Es-Semara (Hay Laayadine),COAPH,Laâyoune-Sakia El Hamra,Es-Semara,Es-Semara,حي االعيدين السمارة,0700099429,26.7435827,-11.6645492,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_062,coaph,COAPH Boujdour,COAPH,Laâyoune-Sakia El Hamra,Boujdour,Boujdour,شارع بابا عي بوجدور,0700099452,26.1263378,-14.4836537,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_063,coaph,COAPH Tarfaya,COAPH,Laâyoune-Sakia El Hamra,Tarfaya,Tarfaya,حي الجديد طرفاية,0700099376,27.9401204,-12.9249934,ville,data.gov.ma : liste des COAPH (2024)
-COAPH_064,coaph,COAPH Laâyoune,COAPH,Laâyoune-Sakia El Hamra,Laâyoune,Laâyoune,حي الوفاق العيون,0700088516,27.154512,-13.1953921,ville,data.gov.ma : liste des COAPH (2024)
-COAPH_065,coaph,COAPH Laâyoune,COAPH,Laâyoune-Sakia El Hamra,Laâyoune,Laâyoune,حي المرسة العيون,0664228556,27.154512,-13.1953921,ville,data.gov.ma : liste des COAPH (2024)
+COAPH_064,coaph,COAPH Laâyoune (Hay Al Wifaq),COAPH,Laâyoune-Sakia El Hamra,Laâyoune,Laâyoune,حي الوفاق العيون,0700088516,27.154512,-13.1953921,ville,data.gov.ma : liste des COAPH (2024)
+COAPH_065,coaph,COAPH Laâyoune (Hay El Marsa),COAPH,Laâyoune-Sakia El Hamra,Laâyoune,Laâyoune,حي المرسة العيون,0664228556,27.154512,-13.1953921,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_066,coaph,COAPH Marrakech,COAPH,Marrakech-Safi,Marrakech,Marrakech,امرشيش مراكش,0700099458,31.6258257,-7.9891608,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_067,coaph,COAPH Youssoufia,COAPH,Marrakech-Safi,Youssoufia,Youssoufia,حي الغدير اليوسفية,0700099444,32.245801,-8.532439,ville,data.gov.ma : liste des COAPH (2024)
 COAPH_068,coaph,COAPH Chichaoua,COAPH,Marrakech-Safi,Chichaoua,Chichaoua,حي الإداري سيدي مختار شيشاوة,0700099445,31.5463197,-8.7602644,ville,data.gov.ma : liste des COAPH (2024)
@@ -91,8 +91,8 @@ ESSP_0009,essp,Thanaoui,CSU-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Al Hoceima
 ESSP_0010,essp,CALABONITA,CSU-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Al Hoceima,,,35.2463576,-3.9234251,commune,data.gov.ma : ESSP 2025
 ESSP_0011,essp,Bni Bouayach,CSU-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Bouayach,,,35.102236,-3.841024,commune,data.gov.ma : ESSP 2025
 ESSP_0012,essp,Bni Bouayach-II,CSU-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Bouayach,,,35.102236,-3.841024,commune,data.gov.ma : ESSP 2025
-ESSP_0013,essp,Imzouren    ,CSU-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Imzouren,,,35.2414371,-3.9276582,commune,data.gov.ma : ESSP 2025
-ESSP_0014,essp,Targuist    ,CSU-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Targuist,,,35.2397283,-3.9328988,commune,data.gov.ma : ESSP 2025
+ESSP_0013,essp,Imzouren,CSU-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Imzouren,,,35.2414371,-3.9276582,commune,data.gov.ma : ESSP 2025
+ESSP_0014,essp,Targuist,CSU-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Targuist,,,35.2397283,-3.9328988,commune,data.gov.ma : ESSP 2025
 ESSP_0015,essp,Hommane El Fatouaki,CSU-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Targuist,,,35.2397283,-3.9328988,commune,data.gov.ma : ESSP 2025
 ESSP_0016,essp,Ajdir (Azghar),CSU-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ajdir,,,35.193229,-3.915209,commune,data.gov.ma : ESSP 2025
 ESSP_0017,essp,B. Gmil Mestassa,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Gmil,,,35.0843944,-4.3860609,commune,data.gov.ma : ESSP 2025
@@ -101,7 +101,7 @@ ESSP_0019,essp,Bni Gmil Maksouline,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma
 ESSP_0020,essp,El  Hamri Omar,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Gmil Maksouline,,,34.9992246,-4.4595639,commune,data.gov.ma : ESSP 2025
 ESSP_0021,essp,Bni Boufrah,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Boufrah,,,35.1004596,-4.3109718,commune,data.gov.ma : ESSP 2025
 ESSP_0022,essp,Agni,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Boufrah,,,35.1004596,-4.3109718,commune,data.gov.ma : ESSP 2025
-ESSP_0023,essp,Senada  ,CSR-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Senada,,,35.0804507,-4.2149703,commune,data.gov.ma : ESSP 2025
+ESSP_0023,essp,Senada,CSR-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Senada,,,35.0804507,-4.2149703,commune,data.gov.ma : ESSP 2025
 ESSP_0024,essp,Toufist,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Senada,,,35.0804507,-4.2149703,commune,data.gov.ma : ESSP 2025
 ESSP_0025,essp,Ait youssef ou Ali(S.Bouafif),CSR-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ait Youssef Ou Ali,,,35.193697,-3.9140096,commune,data.gov.ma : ESSP 2025
 ESSP_0026,essp,Azaghar (A. Youssef Ouali),DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ait Youssef Ou Ali,,,35.193697,-3.9140096,commune,data.gov.ma : ESSP 2025
@@ -129,14 +129,14 @@ ESSP_0047,essp,Attout,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ketama,,,35.249
 ESSP_0048,essp,Tamsaout,CSR-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Tamsaout,,,34.8263454,-4.7530035,commune,data.gov.ma : ESSP 2025
 ESSP_0049,essp,Tabarrant,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Bouchibet,,,34.7115072,-4.5200998,commune,data.gov.ma : ESSP 2025
 ESSP_0050,essp,Taghzout,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Taghzout,,,34.76669,-4.525471,commune,data.gov.ma : ESSP 2025
-ESSP_0051,essp,Ikaouen  ,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Abdelghaya Souahel,,,34.7519451,-4.6573441,commune,data.gov.ma : ESSP 2025
+ESSP_0051,essp,Ikaouen,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Abdelghaya Souahel,,,34.7519451,-4.6573441,commune,data.gov.ma : ESSP 2025
 ESSP_0052,essp,Beni Ahmed,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Abdelghaya Souahel,,,34.7519451,-4.6573441,commune,data.gov.ma : ESSP 2025
 ESSP_0053,essp,Bni Abdellah,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Abdallah,,,35.0582198,-4.0725162,commune,data.gov.ma : ESSP 2025
 ESSP_0054,essp,Bousalah,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Abdallah,,,35.0582198,-4.0725162,commune,data.gov.ma : ESSP 2025
 ESSP_0055,essp,Bni Hadifa,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Bni Hadifa,,,35.0216,-4.1392894,commune,data.gov.ma : ESSP 2025
 ESSP_0056,essp,S.Abdelkader,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Zaouiat Sidi Abdelkader,,,35.2449737,-3.9313017,commune,data.gov.ma : ESSP 2025
 ESSP_0057,essp,Zaouyat Sidi Abdelkader,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Zaouiat Sidi Abdelkader,,,35.2449737,-3.9313017,commune,data.gov.ma : ESSP 2025
-ESSP_0058,essp,Rouadi  ,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Rouadi,,,35.1400324,-4.1338725,commune,data.gov.ma : ESSP 2025
+ESSP_0058,essp,Rouadi,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Rouadi,,,35.1400324,-4.1338725,commune,data.gov.ma : ESSP 2025
 ESSP_0059,essp,Tawasarte,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Rouadi,,,35.1400324,-4.1338725,commune,data.gov.ma : ESSP 2025
 ESSP_0060,essp,Ait Kamra,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ait Kamra,,,35.1434894,-3.9877266,commune,data.gov.ma : ESSP 2025
 ESSP_0061,essp,Ait Zekri,DR,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ait Kamra,,,35.1434894,-3.9877266,commune,data.gov.ma : ESSP 2025
@@ -144,14 +144,14 @@ ESSP_0062,essp,Tazaghine,CSR-2,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Ait Kamra
 ESSP_0063,essp,Izemmouren,CSR-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Izemmouren,,,35.186229,-3.994415,commune,data.gov.ma : ESSP 2025
 ESSP_0064,essp,Tala Youssef,CSR-1,Tanger-Tétouan-Al Hoceïma,Al Hoceïma,Izemmouren,,,35.186229,-3.994415,commune,data.gov.ma : ESSP 2025
 ESSP_0065,essp,El Haouta,CSU-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
-ESSP_0066,essp,Bab El Ain  ,CSU-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
+ESSP_0066,essp,Bab El Ain,CSU-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
 ESSP_0067,essp,Ain El Houzi,CSU-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
 ESSP_0068,essp,Gharouzime,CSU-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
 ESSP_0069,essp,Chafchaouen,CRSR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
 ESSP_0070,essp,Ain el houzi,CDTMR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Chefchaouen,,,35.1700832,-5.2766583,commune,data.gov.ma : ESSP 2025
 ESSP_0071,essp,Tamorot,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tamorot,,,34.937876,-4.779141,commune,data.gov.ma : ESSP 2025
 ESSP_0072,essp,Maouassif,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tamorot,,,34.937876,-4.779141,commune,data.gov.ma : ESSP 2025
-ESSP_0073,essp,Hadaka  ,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tamorot,,,34.937876,-4.779141,commune,data.gov.ma : ESSP 2025
+ESSP_0073,essp,Hadaka,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tamorot,,,34.937876,-4.779141,commune,data.gov.ma : ESSP 2025
 ESSP_0074,essp,Bab Berred,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bab Berred,,,34.998897,-4.890298,commune,data.gov.ma : ESSP 2025
 ESSP_0075,essp,Laanacer,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bab Berred,,,34.998897,-4.890298,commune,data.gov.ma : ESSP 2025
 ESSP_0076,essp,Iounane,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Iounane,,,35.0298158,-4.8125225,commune,data.gov.ma : ESSP 2025
@@ -161,7 +161,7 @@ ESSP_0079,essp,Fifi,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Fifi,,,34.9466
 ESSP_0080,essp,Bni Yarzine,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Fifi,,,34.9466994,-5.2421909,commune,data.gov.ma : ESSP 2025
 ESSP_0081,essp,Souk Lhad,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Laghdir,,,35.029279,-5.4051123,commune,data.gov.ma : ESSP 2025
 ESSP_0082,essp,Aghran Kadi,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Laghdir,,,35.029279,-5.4051123,commune,data.gov.ma : ESSP 2025
-ESSP_0083,essp,Tanaqoub    ,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tanaqoub,,,35.103895,-5.458913,commune,data.gov.ma : ESSP 2025
+ESSP_0083,essp,Tanaqoub,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tanaqoub,,,35.103895,-5.458913,commune,data.gov.ma : ESSP 2025
 ESSP_0084,essp,Zaouite  S. Youssef,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tanaqoub,,,35.103895,-5.458913,commune,data.gov.ma : ESSP 2025
 ESSP_0085,essp,Bab Taza,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bab Taza,,,35.061606,-5.197079,commune,data.gov.ma : ESSP 2025
 ESSP_0086,essp,Magou,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bab Taza,,,35.061606,-5.197079,commune,data.gov.ma : ESSP 2025
@@ -174,13 +174,13 @@ ESSP_0092,essp,Mansoura,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Mansoura,,
 ESSP_0093,essp,Aydi,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Mansoura,,,34.8359972,-4.9655415,commune,data.gov.ma : ESSP 2025
 ESSP_0094,essp,Malha,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Oued Malha,,,34.923362,-5.044765,commune,data.gov.ma : ESSP 2025
 ESSP_0095,essp,Bni Ahmed,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Ahmed Cherqia,,,34.84877,-5.0766193,commune,data.gov.ma : ESSP 2025
-ESSP_0096,essp,Ksibat     ,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Ahmed Gharbia,,,34.8160628,-5.1095066,commune,data.gov.ma : ESSP 2025
+ESSP_0096,essp,Ksibat,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Ahmed Gharbia,,,34.8160628,-5.1095066,commune,data.gov.ma : ESSP 2025
 ESSP_0097,essp,Bni Mizar,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Ahmed Gharbia,,,34.8160628,-5.1095066,commune,data.gov.ma : ESSP 2025
 ESSP_0098,essp,Talambot,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Talambote,,,35.250661,-5.182024,commune,data.gov.ma : ESSP 2025
 ESSP_0099,essp,Kalaa,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Talambote,,,35.250661,-5.182024,commune,data.gov.ma : ESSP 2025
-ESSP_0100,essp,Bou Ahmed     ,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Bouzra,,,35.325853,-4.947658,commune,data.gov.ma : ESSP 2025
+ESSP_0100,essp,Bou Ahmed,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Bouzra,,,35.325853,-4.947658,commune,data.gov.ma : ESSP 2025
 ESSP_0101,essp,Anaray,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Bouzra,,,35.325853,-4.947658,commune,data.gov.ma : ESSP 2025
-ESSP_0102,essp,Steha  ,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Steha,,,35.3458864,-4.9561621,commune,data.gov.ma : ESSP 2025
+ESSP_0102,essp,Steha,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Steha,,,35.3458864,-4.9561621,commune,data.gov.ma : ESSP 2025
 ESSP_0103,essp,Tasift,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tassift,,,35.403703,-5.1196247,commune,data.gov.ma : ESSP 2025
 ESSP_0104,essp,Kaa Assrass,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tizgane,,,35.3731361,-5.0367879,commune,data.gov.ma : ESSP 2025
 ESSP_0105,essp,Targha,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Tizgane,,,35.3731361,-5.0367879,commune,data.gov.ma : ESSP 2025
@@ -189,8 +189,8 @@ ESSP_0107,essp,Azaghar,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Rzine,,,35
 ESSP_0108,essp,Aoufas,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Rzine,,,35.010837,-4.726992,commune,data.gov.ma : ESSP 2025
 ESSP_0109,essp,Bni Smih,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Smih,,,35.1381479,-4.7073276,commune,data.gov.ma : ESSP 2025
 ESSP_0110,essp,Boumazigh,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Bni Smih,,,35.1381479,-4.7073276,commune,data.gov.ma : ESSP 2025
-ESSP_0111,essp,Amtar       ,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Amtar,,,35.2415471,-4.7943096,commune,data.gov.ma : ESSP 2025
-ESSP_0112,essp,Jabha        ,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,M'tioua,,,35.1418341,-4.5728044,commune,data.gov.ma : ESSP 2025
+ESSP_0111,essp,Amtar,CSR-1,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Amtar,,,35.2415471,-4.7943096,commune,data.gov.ma : ESSP 2025
+ESSP_0112,essp,Jabha,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,M'tioua,,,35.1418341,-4.5728044,commune,data.gov.ma : ESSP 2025
 ESSP_0113,essp,Taglit,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,M'tioua,,,35.1418341,-4.5728044,commune,data.gov.ma : ESSP 2025
 ESSP_0114,essp,Ouaouzgane,CSR-2,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Ouaouzgane,,,35.019484,-4.518036,commune,data.gov.ma : ESSP 2025
 ESSP_0115,essp,Aguersif,DR,Tanger-Tétouan-Al Hoceïma,Chefchaouen,Ouaouzgane,,,35.019484,-4.518036,commune,data.gov.ma : ESSP 2025
@@ -261,9 +261,9 @@ ESSP_0179,essp,Rmila,DR,Tanger-Tétouan-Al Hoceïma,Ouezzane,Bni Quolla,,,34.738
 ESSP_0180,essp,Asjen,CSR-1,Tanger-Tétouan-Al Hoceïma,Ouezzane,Asjen,,,34.848679,-5.617403,commune,data.gov.ma : ESSP 2025
 ESSP_0181,essp,Amezou,DR,Tanger-Tétouan-Al Hoceïma,Ouezzane,Asjen,,,34.848679,-5.617403,commune,data.gov.ma : ESSP 2025
 ESSP_0182,essp,Zaytouna,DR,Tanger-Tétouan-Al Hoceïma,Ouezzane,Asjen,,,34.848679,-5.617403,commune,data.gov.ma : ESSP 2025
-ESSP_0183,essp,Brikcha   ,CSR-2,Tanger-Tétouan-Al Hoceïma,Ouezzane,Brikcha,,,34.965241,-5.566101,commune,data.gov.ma : ESSP 2025
+ESSP_0183,essp,Brikcha,CSR-2,Tanger-Tétouan-Al Hoceïma,Ouezzane,Brikcha,,,34.965241,-5.566101,commune,data.gov.ma : ESSP 2025
 ESSP_0184,essp,Jabriene (Ferha),DR,Tanger-Tétouan-Al Hoceïma,Ouezzane,Brikcha,,,34.965241,-5.566101,commune,data.gov.ma : ESSP 2025
-ESSP_0185,essp,Ain Beida  ,CSR-1,Tanger-Tétouan-Al Hoceïma,Ouezzane,Ain Beida,,,34.9876064,-5.5284144,commune,data.gov.ma : ESSP 2025
+ESSP_0185,essp,Ain Beida,CSR-1,Tanger-Tétouan-Al Hoceïma,Ouezzane,Ain Beida,,,34.9876064,-5.5284144,commune,data.gov.ma : ESSP 2025
 ESSP_0186,essp,Bni Routen,DR,Tanger-Tétouan-Al Hoceïma,Ouezzane,Ain Beida,,,34.9876064,-5.5284144,commune,data.gov.ma : ESSP 2025
 ESSP_0187,essp,Moqrissat,CSR-2,Tanger-Tétouan-Al Hoceïma,Ouezzane,Moqrisset,,,34.923522,-5.349211,commune,data.gov.ma : ESSP 2025
 ESSP_0188,essp,Asserdoune,DR,Tanger-Tétouan-Al Hoceïma,Ouezzane,Moqrisset,,,34.923522,-5.349211,commune,data.gov.ma : ESSP 2025
@@ -356,7 +356,7 @@ ESSP_0274,essp,Bni Idder,CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Bni Idder,,,
 ESSP_0275,essp,Amzal,CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Sahtryine,,,35.5586851,-5.4698017,commune,data.gov.ma : ESSP 2025
 ESSP_0276,essp,Fondaq,CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Ain Lahsan,,,35.5696561,-5.3758075,commune,data.gov.ma : ESSP 2025
 ESSP_0277,essp,Souk Kdim,CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Souk Kdim,,,35.6173592,-5.5009334,commune,data.gov.ma : ESSP 2025
-ESSP_0278,essp,Azla    ,CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Azla,,,35.5515655,-5.2428823,commune,data.gov.ma : ESSP 2025
+ESSP_0278,essp,Azla,CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Azla,,,35.5515655,-5.2428823,commune,data.gov.ma : ESSP 2025
 ESSP_0279,essp,Dar Allalou,DR,Tanger-Tétouan-Al Hoceïma,Tétouan,Azla,,,35.5515655,-5.2428823,commune,data.gov.ma : ESSP 2025
 ESSP_0280,essp,Zaitoun (Beni Salah),CSR-1,Tanger-Tétouan-Al Hoceïma,Tétouan,Zaitoune,,,35.5213825,-5.3408153,commune,data.gov.ma : ESSP 2025
 ESSP_0281,essp,Ben Karrich,CSR-2,Tanger-Tétouan-Al Hoceïma,Tétouan,Dar Bni Karrich,,,35.529175,-5.413574,commune,data.gov.ma : ESSP 2025
@@ -380,7 +380,7 @@ ESSP_0298,essp,Belyounech,CSR-1,Tanger-Tétouan-Al Hoceïma,M'diq-Fnideq,Belyoun
 ESSP_0299,essp,Allyine,CSR-1,Tanger-Tétouan-Al Hoceïma,M'diq-Fnideq,Allyene,,,35.7278148,-5.4153102,commune,data.gov.ma : ESSP 2025
 ESSP_0300,essp,Ahfir,CSU-2,Oriental,Berkane,Ahfir,,,34.955281,-2.100793,commune,data.gov.ma : ESSP 2025
 ESSP_0301,essp,Ain Erreggada,CSU-1,Oriental,Berkane,Ain Erreggada,,,34.9266755,-2.3294087,commune,data.gov.ma : ESSP 2025
-ESSP_0302,essp,Aklim   ,CSU-2,Oriental,Berkane,Aklim,,,34.886741,-2.518554,commune,data.gov.ma : ESSP 2025
+ESSP_0302,essp,Aklim,CSU-2,Oriental,Berkane,Aklim,,,34.886741,-2.518554,commune,data.gov.ma : ESSP 2025
 ESSP_0303,essp,Al Qods,CSU-1,Oriental,Berkane,Berkane,,,34.9288897,-2.3286346,commune,data.gov.ma : ESSP 2025
 ESSP_0304,essp,Moukaouama (Lemhel),CSU-1,Oriental,Berkane,Berkane,,,34.9288897,-2.3286346,commune,data.gov.ma : ESSP 2025
 ESSP_0305,essp,Bouhdila,CSU-1,Oriental,Berkane,Berkane,,,34.9288897,-2.3286346,commune,data.gov.ma : ESSP 2025
@@ -389,19 +389,19 @@ ESSP_0307,essp,Berkane,LSP,Oriental,Berkane,Berkane,,,34.9288897,-2.3286346,comm
 ESSP_0308,essp,Zellaka,CSU-1,Oriental,Berkane,Berkane,,,34.9288897,-2.3286346,commune,data.gov.ma : ESSP 2025
 ESSP_0309,essp,Saidia,CSU-1,Oriental,Berkane,Saidia,,,35.0822208,-2.2245756,commune,data.gov.ma : ESSP 2025
 ESSP_0310,essp,S.Sl. Echcherraa,CSU-1,Oriental,Berkane,Sidi Slimane Echcharraa,,,34.909135,-2.349642,commune,data.gov.ma : ESSP 2025
-ESSP_0311,essp,Laatamna       ,CSR-1,Oriental,Berkane,Laatamna,,,35.0094271,-2.2597643,commune,data.gov.ma : ESSP 2025
+ESSP_0311,essp,Laatamna,CSR-1,Oriental,Berkane,Laatamna,,,35.0094271,-2.2597643,commune,data.gov.ma : ESSP 2025
 ESSP_0312,essp,Madagh,CSR-1,Oriental,Berkane,Madagh,,,35.0084565,-2.3375306,commune,data.gov.ma : ESSP 2025
 ESSP_0313,essp,Ain Zebda,DR,Oriental,Berkane,Madagh,,,35.0084565,-2.3375306,commune,data.gov.ma : ESSP 2025
 ESSP_0314,essp,Lamriss (Od Al Bali),DR,Oriental,Berkane,Aghbal,,,34.9395171,-2.1272057,commune,data.gov.ma : ESSP 2025
 ESSP_0315,essp,Aghbal,CSR-1,Oriental,Berkane,Aghbal,,,34.9395171,-2.1272057,commune,data.gov.ma : ESSP 2025
 ESSP_0316,essp,Fezouane,CSR-1,Oriental,Berkane,Fezouane,,,34.9163284,-2.2040608,commune,data.gov.ma : ESSP 2025
 ESSP_0317,essp,Aouloute (Zegzel),CSR-1,Oriental,Berkane,Zegzel,,,34.8414927,-2.355503,commune,data.gov.ma : ESSP 2025
-ESSP_0318,essp,Chouihiya  ,CSR-1,Oriental,Berkane,Chouihia,,,34.8719981,-2.6178907,commune,data.gov.ma : ESSP 2025
+ESSP_0318,essp,Chouihiya,CSR-1,Oriental,Berkane,Chouihia,,,34.8719981,-2.6178907,commune,data.gov.ma : ESSP 2025
 ESSP_0319,essp,Argana,CSR-1,Oriental,Berkane,Chouihia,,,34.8719981,-2.6178907,commune,data.gov.ma : ESSP 2025
 ESSP_0320,essp,Rislane,CSR-1,Oriental,Berkane,Rislane,,,34.7582729,-2.4311488,commune,data.gov.ma : ESSP 2025
 ESSP_0321,essp,Sidi Bouhria,CSR-1,Oriental,Berkane,Sidi Bouhria,,,34.7387819,-2.3623662,commune,data.gov.ma : ESSP 2025
 ESSP_0322,essp,Tafoughalt,CSR-2,Oriental,Berkane,Tafoughalt,,,34.8055488,-2.411397,commune,data.gov.ma : ESSP 2025
-ESSP_0323,essp,Dzayest  ,CSR-1,Oriental,Berkane,Boughriba,,,34.9351969,-2.4306333,commune,data.gov.ma : ESSP 2025
+ESSP_0323,essp,Dzayest,CSR-1,Oriental,Berkane,Boughriba,,,34.9351969,-2.4306333,commune,data.gov.ma : ESSP 2025
 ESSP_0324,essp,Boughriba,CSR-1,Oriental,Berkane,Boughriba,,,34.9351969,-2.4306333,commune,data.gov.ma : ESSP 2025
 ESSP_0325,essp,Ben Taieb,CSU-2,Oriental,Driouch,Ben Taieb,,,35.0445193,-3.4553716,commune,data.gov.ma : ESSP 2025
 ESSP_0326,essp,Itahriouen,CSU-1,Oriental,Driouch,Midar,,,34.9350902,-3.5317229,commune,data.gov.ma : ESSP 2025
@@ -411,14 +411,14 @@ ESSP_0329,essp,Izray,DR,Oriental,Driouch,Ijermaouas,,,35.0518909,-3.7213589,comm
 ESSP_0330,essp,Khmiss Temsamane,CSR-1,Oriental,Driouch,Temsamane,,,35.1175252,-3.6412968,commune,data.gov.ma : ESSP 2025
 ESSP_0331,essp,Trougout,CSR-2,Oriental,Driouch,Trougout,,,35.1794145,-3.7719696,commune,data.gov.ma : ESSP 2025
 ESSP_0332,essp,IMASSOUDEN (Ouled Amghar),CSR-2,Oriental,Driouch,Oulad Amghar,,,35.2511732,-3.6583829,commune,data.gov.ma : ESSP 2025
-ESSP_0333,essp,Boudinar  ,CSR-2,Oriental,Driouch,Boudinar,,,35.154017,-3.632216,commune,data.gov.ma : ESSP 2025
+ESSP_0333,essp,Boudinar,CSR-2,Oriental,Driouch,Boudinar,,,35.154017,-3.632216,commune,data.gov.ma : ESSP 2025
 ESSP_0334,essp,IJJATI (Ait Chokt),DR,Oriental,Driouch,Boudinar,,,35.154017,-3.632216,commune,data.gov.ma : ESSP 2025
 ESSP_0335,essp,Salda,DR,Oriental,Driouch,Boudinar,,,35.154017,-3.632216,commune,data.gov.ma : ESSP 2025
 ESSP_0336,essp,Trifa B.Marghnine,CSR-1,Oriental,Driouch,Bni Marghnine,,,35.1816119,-3.565169,commune,data.gov.ma : ESSP 2025
 ESSP_0337,essp,Tafersit,CSR-2,Oriental,Driouch,Tafersit,,,35.0065558,-3.5403724,commune,data.gov.ma : ESSP 2025
 ESSP_0338,essp,Kassita,CSR-2,Oriental,Driouch,Tsaft,,,34.9582908,-3.7512228,commune,data.gov.ma : ESSP 2025
 ESSP_0339,essp,Bni Ziane,DR,Oriental,Driouch,Tsaft,,,34.9582908,-3.7512228,commune,data.gov.ma : ESSP 2025
-ESSP_0340,essp,Talilit    ,CSR-1,Oriental,Driouch,Talilit,,,35.148468,-3.5476391,commune,data.gov.ma : ESSP 2025
+ESSP_0340,essp,Talilit,CSR-1,Oriental,Driouch,Talilit,,,35.148468,-3.5476391,commune,data.gov.ma : ESSP 2025
 ESSP_0341,essp,Iouchikhane,DR,Oriental,Driouch,Talilit,,,35.148468,-3.5476391,commune,data.gov.ma : ESSP 2025
 ESSP_0342,essp,Ouardana,CSR-1,Oriental,Driouch,Ouardana,,,35.070914,-3.4217679,commune,data.gov.ma : ESSP 2025
 ESSP_0343,essp,M'hajer,CSR-1,Oriental,Driouch,M'Hajer,,,35.1170293,-3.4917531,commune,data.gov.ma : ESSP 2025
@@ -472,7 +472,7 @@ ESSP_0390,essp,C.DIAGNOSTIC Guercif,CDTMR,Oriental,Guercif,Guercif,,,34.229515,-
 ESSP_0391,essp,LABORATOIRE Guercif,LSP,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
 ESSP_0392,essp,Centre de référence Guercif,CRSR,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
 ESSP_0393,essp,S.Moha B.Ahmed,CSU-1,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
-ESSP_0394,essp,Nougd      ,CSU-1,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
+ESSP_0394,essp,Nougd,CSU-1,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
 ESSP_0395,essp,Ghiyata,CSU-1,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
 ESSP_0396,essp,Chuibir,CSU-1,Oriental,Guercif,Guercif,,,34.229515,-3.3495027,commune,data.gov.ma : ESSP 2025
 ESSP_0397,essp,Houara,CSR-1,Oriental,Guercif,Houara Oulad Raho,,,34.1447184,-3.2266331,commune,data.gov.ma : ESSP 2025
@@ -490,13 +490,13 @@ ESSP_0408,essp,Ouled Othman,DR,Oriental,Guercif,Saka,,,34.618565,-3.414615,commu
 ESSP_0409,essp,El Foukara,DR,Oriental,Guercif,Saka,,,34.618565,-3.414615,commune,data.gov.ma : ESSP 2025
 ESSP_0410,essp,Sangal,DR,Oriental,Guercif,Saka,,,34.618565,-3.414615,commune,data.gov.ma : ESSP 2025
 ESSP_0411,essp,Barkine,CSR-2,Oriental,Guercif,Barkine,,,33.7664834,-3.8438198,commune,data.gov.ma : ESSP 2025
-ESSP_0412,essp,Tamjilte  ,DR,Oriental,Guercif,Barkine,,,33.7664834,-3.8438198,commune,data.gov.ma : ESSP 2025
+ESSP_0412,essp,Tamjilte,DR,Oriental,Guercif,Barkine,,,33.7664834,-3.8438198,commune,data.gov.ma : ESSP 2025
 ESSP_0413,essp,Bni Mekbal,DR,Oriental,Guercif,Barkine,,,33.7664834,-3.8438198,commune,data.gov.ma : ESSP 2025
 ESSP_0414,essp,Zaouia,DR,Oriental,Guercif,Barkine,,,33.7664834,-3.8438198,commune,data.gov.ma : ESSP 2025
 ESSP_0415,essp,Sebab,CSR-1,Oriental,Guercif,Assebbab,,,33.9706091,-3.5043065,commune,data.gov.ma : ESSP 2025
 ESSP_0416,essp,Bourached,DR,Oriental,Guercif,Assebbab,,,33.9706091,-3.5043065,commune,data.gov.ma : ESSP 2025
 ESSP_0417,essp,Boumelza,DR,Oriental,Guercif,Assebbab,,,33.9706091,-3.5043065,commune,data.gov.ma : ESSP 2025
-ESSP_0418,essp,Mazguitam  ,CSR-2,Oriental,Guercif,Mazguitam,,,34.499625,-3.641508,commune,data.gov.ma : ESSP 2025
+ESSP_0418,essp,Mazguitam,CSR-2,Oriental,Guercif,Mazguitam,,,34.499625,-3.641508,commune,data.gov.ma : ESSP 2025
 ESSP_0419,essp,Oulad Mouhand Ouabdellah,DR,Oriental,Guercif,Mazguitam,,,34.499625,-3.641508,commune,data.gov.ma : ESSP 2025
 ESSP_0420,essp,Oulad Bourima,CSR-1,Oriental,Guercif,Oulad Bourima,,,34.3538462,-3.7492089,commune,data.gov.ma : ESSP 2025
 ESSP_0421,essp,Oulad Bouazza (Zawya Sidi Belkacem),DR,Oriental,Guercif,Oulad Bourima,,,34.3538462,-3.7492089,commune,data.gov.ma : ESSP 2025
@@ -509,8 +509,8 @@ ESSP_0427,essp,Sefsafate (Tirhza),DR,Oriental,Guercif,Taddart,,,34.21615,-3.5833
 ESSP_0428,essp,Msoun,DR,Oriental,Guercif,Taddart,,,34.21615,-3.583368,commune,data.gov.ma : ESSP 2025
 ESSP_0429,essp,Ain Bni Mathar,CSU-2,Oriental,Jerada,Ain Bni Mathar,,,34.0158375,-2.0247999,commune,data.gov.ma : ESSP 2025
 ESSP_0430,essp,Hay Ezzayani,CSU-1,Oriental,Jerada,Ain Bni Mathar,,,34.0158375,-2.0247999,commune,data.gov.ma : ESSP 2025
-ESSP_0431,essp,Hassi Blal  ,CSU-1,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
-ESSP_0432,essp,Jerrada Medina   ,CSU-2,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
+ESSP_0431,essp,Hassi Blal,CSU-1,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
+ESSP_0432,essp,Jerrada Medina,CSU-2,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
 ESSP_0433,essp,Al Hay L'jadid (Novo Centre),CSU-1,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
 ESSP_0434,essp,El Massira,CSU-1,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
 ESSP_0435,essp,Ibn Rochd,LSP,Oriental,Jerada,Jerada,,,34.312,-2.156,commune,data.gov.ma : ESSP 2025
@@ -527,22 +527,22 @@ ESSP_0445,essp,Mrija,CSR-2,Oriental,Jerada,Mrija,,,34.0219763,-2.3832788,commune
 ESSP_0446,essp,Oulad Ghziyel,CSR-1,Oriental,Jerada,Oulad Ghziyel,,,34.310531,-2.159979,commune,data.gov.ma : ESSP 2025
 ESSP_0447,essp,ZAOUIA,DR,Oriental,Jerada,Bni Mathar,,,33.9752716,-2.0157543,commune,data.gov.ma : ESSP 2025
 ESSP_0448,essp,Bni Mathar,CSR-1,Oriental,Jerada,Bni Mathar,,,33.9752716,-2.0157543,commune,data.gov.ma : ESSP 2025
-ESSP_0449,essp,Gafait        ,CSR-2,Oriental,Jerada,Gafait,,,34.310531,-2.159979,commune,data.gov.ma : ESSP 2025
+ESSP_0449,essp,Gafait,CSR-2,Oriental,Jerada,Gafait,,,34.310531,-2.159979,commune,data.gov.ma : ESSP 2025
 ESSP_0450,essp,Lebkhata,CSR-1,Oriental,Jerada,Lebkhata,,,34.1782808,-2.3927964,commune,data.gov.ma : ESSP 2025
 ESSP_0451,essp,Laaouinate,CSR-1,Oriental,Jerada,Laaouinate,,,34.3457306,-2.1461104,commune,data.gov.ma : ESSP 2025
-ESSP_0452,essp,Al Aarouit      ,CSU-1,Oriental,Nador,Al Aaroui,,,35.010185,-3.012265,commune,data.gov.ma : ESSP 2025
+ESSP_0452,essp,Al Aarouit,CSU-1,Oriental,Nador,Al Aaroui,,,35.010185,-3.012265,commune,data.gov.ma : ESSP 2025
 ESSP_0453,essp,Bni Ansar,CSU-2,Oriental,Nador,Bni Ansar,,,35.259687,-2.933644,commune,data.gov.ma : ESSP 2025
-ESSP_0454,essp,Farkhana   ,CSU-2,Oriental,Nador,Bni Ansar,,,35.259687,-2.933644,commune,data.gov.ma : ESSP 2025
+ESSP_0454,essp,Farkhana,CSU-2,Oriental,Nador,Bni Ansar,,,35.259687,-2.933644,commune,data.gov.ma : ESSP 2025
 ESSP_0455,essp,Elargi Beni Ensar,CSU-2,Oriental,Nador,Bni Ansar,,,35.259687,-2.933644,commune,data.gov.ma : ESSP 2025
 ESSP_0456,essp,El Bahri,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
 ESSP_0457,essp,Al Masjid,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
-ESSP_0458,essp,Laari Cheikh  ,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
-ESSP_0459,essp,Barraca   ,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
+ESSP_0458,essp,Laari Cheikh,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
+ESSP_0459,essp,Barraca,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
 ESSP_0460,essp,Taouima,CSU-1,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
 ESSP_0461,essp,Hassani (Hopital),CRSR,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
 ESSP_0462,essp,La Marche Verte,CDTMR,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
 ESSP_0463,essp,Labo. Epidemiologique (Cdp),LSP,Oriental,Nador,Nador,,,35.1754535,-2.9211159,commune,data.gov.ma : ESSP 2025
-ESSP_0464,essp,Zaio      ,CSU-1,Oriental,Nador,Zaio,,,34.94161,-2.7339798,commune,data.gov.ma : ESSP 2025
+ESSP_0464,essp,Zaio,CSU-1,Oriental,Nador,Zaio,,,34.94161,-2.7339798,commune,data.gov.ma : ESSP 2025
 ESSP_0465,essp,Sebra,CSU-1,Oriental,Nador,Zaio,,,34.94161,-2.7339798,commune,data.gov.ma : ESSP 2025
 ESSP_0466,essp,Bni Bouyafrour,CSU-1,Oriental,Nador,Zeghanghane,,,35.1548806,-3.0045566,commune,data.gov.ma : ESSP 2025
 ESSP_0467,essp,Zeghanghane,CSU-1,Oriental,Nador,Zeghanghane,,,35.1548806,-3.0045566,commune,data.gov.ma : ESSP 2025
@@ -555,7 +555,7 @@ ESSP_0473,essp,Ihaddaden1,DR,Oriental,Nador,Ihaddadene,,,35.1635183,-2.9824757,c
 ESSP_0474,essp,Iksane (Ihajjamene),CSR-1,Oriental,Nador,Iksane,,,35.1328054,-3.0318358,commune,data.gov.ma : ESSP 2025
 ESSP_0475,essp,Bni Sidel Jbel,CSR-2,Oriental,Nador,Bni Sidel Jbel,,,35.2154892,-3.0478396,commune,data.gov.ma : ESSP 2025
 ESSP_0476,essp,Bni Sidel-Louta,CSR-1,Oriental,Nador,Bni Sidel Louta,,,35.1068694,-3.0655619,commune,data.gov.ma : ESSP 2025
-ESSP_0477,essp,Bni Chiker  ,CSR-1,Oriental,Nador,Bni Chiker,,,35.277213,-3.013687,commune,data.gov.ma : ESSP 2025
+ESSP_0477,essp,Bni Chiker,CSR-1,Oriental,Nador,Bni Chiker,,,35.277213,-3.013687,commune,data.gov.ma : ESSP 2025
 ESSP_0478,essp,Taourirt,DR,Oriental,Nador,Bni Chiker,,,35.277213,-3.013687,commune,data.gov.ma : ESSP 2025
 ESSP_0479,essp,Rahouana,DR,Oriental,Nador,Bni Chiker,,,35.277213,-3.013687,commune,data.gov.ma : ESSP 2025
 ESSP_0480,essp,Idoudouhane,DR,Oriental,Nador,Bni Chiker,,,35.277213,-3.013687,commune,data.gov.ma : ESSP 2025
@@ -569,7 +569,7 @@ ESSP_0487,essp,Bni Oukil,CSR-1,Oriental,Nador,Bni Oukil Oulad M'Hand,,,35.000591
 ESSP_0488,essp,Od RAHOU B.AISSA,DR,Oriental,Nador,Bni Oukil Oulad M'Hand,,,35.0005914,-3.0422176,commune,data.gov.ma : ESSP 2025
 ESSP_0489,essp,Tistoutine,CSR-1,Oriental,Nador,Tiztoutine,,,34.9718681,-3.1545835,commune,data.gov.ma : ESSP 2025
 ESSP_0490,essp,Afsou,CSR-1,Oriental,Nador,Afsou,,,35.1696072,-2.9427665,commune,data.gov.ma : ESSP 2025
-ESSP_0491,essp,Hassi-Berkane   ,CSR-2,Oriental,Nador,Hassi Berkane,,,34.8400238,-2.8774774,commune,data.gov.ma : ESSP 2025
+ESSP_0491,essp,Hassi-Berkane,CSR-2,Oriental,Nador,Hassi Berkane,,,34.8400238,-2.8774774,commune,data.gov.ma : ESSP 2025
 ESSP_0492,essp,Ouled Daoud,CSR-1,Oriental,Nador,Oulad Daoud Zkhanine,,,34.9629022,-2.5051192,commune,data.gov.ma : ESSP 2025
 ESSP_0493,essp,Bni Drar,CSU-2,Oriental,Oujda-Angad,Bni Drar,,,34.859507,-1.991664,commune,data.gov.ma : ESSP 2025
 ESSP_0494,essp,Neima,CSU-1,Oriental,Oujda-Angad,Naima,,,34.6051162,-2.2179267,commune,data.gov.ma : ESSP 2025
@@ -603,7 +603,7 @@ ESSP_0521,essp,Centre de référence des maladies chroniques,CSU-1,Oriental,Oujd
 ESSP_0522,essp,Ain Sfa,CSR-1,Oriental,Oujda-Angad,Ain Sfa,,,34.7521334,-2.1432566,commune,data.gov.ma : ESSP 2025
 ESSP_0523,essp,Bsara,CSR-1,Oriental,Oujda-Angad,Bsara,,,34.7063175,-2.2271614,commune,data.gov.ma : ESSP 2025
 ESSP_0524,essp,Bni Khaled,CSR-1,Oriental,Oujda-Angad,Bni Khaled,,,34.8649239,-2.0588577,commune,data.gov.ma : ESSP 2025
-ESSP_0525,essp,Ahl Angad   ,CSR-1,Oriental,Oujda-Angad,Ahl Angad,,,34.786708,-1.9404213,commune,data.gov.ma : ESSP 2025
+ESSP_0525,essp,Ahl Angad,CSR-1,Oriental,Oujda-Angad,Ahl Angad,,,34.786708,-1.9404213,commune,data.gov.ma : ESSP 2025
 ESSP_0526,essp,Ouled Abbes,DR,Oriental,Oujda-Angad,Ahl Angad,,,34.786708,-1.9404213,commune,data.gov.ma : ESSP 2025
 ESSP_0527,essp,Mestferki,CSR-1,Oriental,Oujda-Angad,Mestferki,,,34.4769625,-2.2437058,commune,data.gov.ma : ESSP 2025
 ESSP_0528,essp,S.Boulenouar,CSR-1,Oriental,Oujda-Angad,Sidi Boulenouar,,,34.5053548,-2.1657647,commune,data.gov.ma : ESSP 2025
@@ -974,9 +974,9 @@ ESSP_0892,essp,Aknoul,CSU-2,Fès-Meknès,Taza,Aknoul,,,34.65602,-3.865259,commun
 ESSP_0893,essp,Ouad Amlil,CSU-2,Fès-Meknès,Taza,Oued Amlil,,,34.191562,-4.267604,commune,data.gov.ma : ESSP 2025
 ESSP_0894,essp,Tahala,CSU-2,Fès-Meknès,Taza,Tahla,,,34.050634,-4.4224,commune,data.gov.ma : ESSP 2025
 ESSP_0895,essp,Bab Tete,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
-ESSP_0896,essp,Bab Zitouna   ,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
+ESSP_0896,essp,Bab Zitouna,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
 ESSP_0897,essp,Bit Ghoulem,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
-ESSP_0898,essp,Bin Jradi   ,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
+ESSP_0898,essp,Bin Jradi,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
 ESSP_0899,essp,Al Wahdah,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
 ESSP_0900,essp,Al Qods,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
 ESSP_0901,essp,Jiyarine,CSU-1,Fès-Meknès,Taza,Taza,,,34.2331025,-4.0084037,commune,data.gov.ma : ESSP 2025
@@ -1007,7 +1007,7 @@ ESSP_0925,essp,Maskrierne,DR,Fès-Meknès,Taza,Ghiata Al Gharbia,,,34.1769082,-4
 ESSP_0926,essp,Oulad Zbair,CSR-2,Fès-Meknès,Taza,Oulad Zbair,,,34.289449,-4.319931,commune,data.gov.ma : ESSP 2025
 ESSP_0927,essp,Bni Frassen,CSR-2,Fès-Meknès,Taza,Bni Frassen,,,34.3819107,-4.3760802,commune,data.gov.ma : ESSP 2025
 ESSP_0928,essp,Beni Abdellah,DR,Fès-Meknès,Taza,Bni Frassen,,,34.3819107,-4.3760802,commune,data.gov.ma : ESSP 2025
-ESSP_0929,essp,Mrillou   ,DR,Fès-Meknès,Taza,Bni Frassen,,,34.3819107,-4.3760802,commune,data.gov.ma : ESSP 2025
+ESSP_0929,essp,Mrillou,DR,Fès-Meknès,Taza,Bni Frassen,,,34.3819107,-4.3760802,commune,data.gov.ma : ESSP 2025
 ESSP_0930,essp,Rbaa El Fouki (El Fahsse),CSR-1,Fès-Meknès,Taza,Rbaa El Fouki,,,34.3843713,-4.282683,commune,data.gov.ma : ESSP 2025
 ESSP_0931,essp,Matmata,CSR-1,Fès-Meknès,Taza,Matmata,,,34.0995092,-4.5511286,commune,data.gov.ma : ESSP 2025
 ESSP_0932,essp,Ain Boumassai,DR,Fès-Meknès,Taza,Matmata,,,34.0995092,-4.5511286,commune,data.gov.ma : ESSP 2025
@@ -1022,7 +1022,7 @@ ESSP_0940,essp,TAMAZARTE,DR,Fès-Meknès,Taza,Ait Saghrouchen,,,34.2916678223028
 ESSP_0941,essp,Kaf El Ghar,CSR-2,Fès-Meknès,Taza,Kaf El Ghar,,,34.5074509,-4.2628561,commune,data.gov.ma : ESSP 2025
 ESSP_0942,essp,Brarha,CSR-1,Fès-Meknès,Taza,Brarha,,,34.4575348,-4.3467792,commune,data.gov.ma : ESSP 2025
 ESSP_0943,essp,Had Msila,CSR-2,Fès-Meknès,Taza,Msila,,,34.4410377,-4.1754596,commune,data.gov.ma : ESSP 2025
-ESSP_0944,essp,El Gouzate  ,CSR-1,Fès-Meknès,Taza,El Gouzate,,,34.5020172,-4.1567651,commune,data.gov.ma : ESSP 2025
+ESSP_0944,essp,El Gouzate,CSR-1,Fès-Meknès,Taza,El Gouzate,,,34.5020172,-4.1567651,commune,data.gov.ma : ESSP 2025
 ESSP_0945,essp,Tainaste,CSR-2,Fès-Meknès,Taza,Tainaste,,,34.5573053,-4.1359862,commune,data.gov.ma : ESSP 2025
 ESSP_0946,essp,Beni Krama,DR,Fès-Meknès,Taza,Tainaste,,,34.5573053,-4.1359862,commune,data.gov.ma : ESSP 2025
 ESSP_0947,essp,Bni Ftah,CSR-1,Fès-Meknès,Taza,Bni Ftah,,,34.4980574,-4.0393488,commune,data.gov.ma : ESSP 2025
@@ -1144,7 +1144,7 @@ ESSP_1062,essp,Lahfaya,DR,Rabat-Salé-Kénitra,Kenitra,Sidi Mohamed Lahmar,,,34.
 ESSP_1063,essp,Ouled Moussa Bahara,DR,Rabat-Salé-Kénitra,Kenitra,Sidi Mohamed Lahmar,,,34.728509,-6.2479543,commune,data.gov.ma : ESSP 2025
 ESSP_1064,essp,Souk Tlat,CSR-1,Rabat-Salé-Kénitra,Kenitra,Souk Tlet El Gharb,,,34.601171,-6.173848,commune,data.gov.ma : ESSP 2025
 ESSP_1065,essp,Sidi Allal Tazi,CSR-2,Rabat-Salé-Kénitra,Kenitra,Sidi Allal Tazi,,,34.52185,-6.323673,commune,data.gov.ma : ESSP 2025
-ESSP_1066,essp,Od MESBAH ROUIF  ,CSR-1,Rabat-Salé-Kénitra,Kenitra,Bahhara Ouled Ayad,,,34.26457,-6.570169,commune,data.gov.ma : ESSP 2025
+ESSP_1066,essp,Od MESBAH ROUIF,CSR-1,Rabat-Salé-Kénitra,Kenitra,Bahhara Ouled Ayad,,,34.26457,-6.570169,commune,data.gov.ma : ESSP 2025
 ESSP_1067,essp,Ouled Youssef,CSR-1,Rabat-Salé-Kénitra,Kenitra,Bahhara Ouled Ayad,,,34.26457,-6.570169,commune,data.gov.ma : ESSP 2025
 ESSP_1068,essp,Hcinate,CSR-1,Rabat-Salé-Kénitra,Kenitra,Bahhara Ouled Ayad,,,34.26457,-6.570169,commune,data.gov.ma : ESSP 2025
 ESSP_1069,essp,Lalla Mimouna,CSR-2,Rabat-Salé-Kénitra,Kenitra,Lalla Mimouna,,,34.8474054,-6.070273,commune,data.gov.ma : ESSP 2025
@@ -1184,7 +1184,7 @@ ESSP_1102,essp,Maaziz,CSR-2,Rabat-Salé-Kénitra,Khémisset,Maaziz,,,33.6685571,
 ESSP_1103,essp,Tiddas,CSR-2,Rabat-Salé-Kénitra,Khémisset,Tiddas,,,33.5662707,-6.2668881,commune,data.gov.ma : ESSP 2025
 ESSP_1104,essp,Tiliouine,CSR-1,Rabat-Salé-Kénitra,Khémisset,Ait Ichou,,,33.5542619,-6.0513963,commune,data.gov.ma : ESSP 2025
 ESSP_1105,essp,Bouqachmir,CSR-1,Rabat-Salé-Kénitra,Khémisset,Bouqachmir,,,33.5110391,-5.9303107,commune,data.gov.ma : ESSP 2025
-ESSP_1106,essp,Oulmes  ,CSR-2,Rabat-Salé-Kénitra,Khémisset,Oulmes,,,33.425509,-6.004488,commune,data.gov.ma : ESSP 2025
+ESSP_1106,essp,Oulmes,CSR-2,Rabat-Salé-Kénitra,Khémisset,Oulmes,,,33.425509,-6.004488,commune,data.gov.ma : ESSP 2025
 ESSP_1107,essp,Tarmilate,DR,Rabat-Salé-Kénitra,Khémisset,Oulmes,,,33.425509,-6.004488,commune,data.gov.ma : ESSP 2025
 ESSP_1108,essp,Brachoua,CSR-2,Rabat-Salé-Kénitra,Khémisset,Brachoua,,,33.6964595,-6.6328654,commune,data.gov.ma : ESSP 2025
 ESSP_1109,essp,N'khila,DR,Rabat-Salé-Kénitra,Khémisset,Brachoua,,,33.6964595,-6.6328654,commune,data.gov.ma : ESSP 2025
@@ -1388,7 +1388,7 @@ ESSP_1306,essp,Igmir,DR,Béni Mellal-Khénifra,Azilal,Ait Abbas,,,31.6981049,-6.
 ESSP_1307,essp,Ait M'hamed,CSR-2,Béni Mellal-Khénifra,Azilal,Ait M'Hamed,,,31.878762,-6.4738641,commune,data.gov.ma : ESSP 2025
 ESSP_1308,essp,Abachkou,CSR-2,Béni Mellal-Khénifra,Azilal,Ait Bou Oulli,,,31.5646961,-6.6318368,commune,data.gov.ma : ESSP 2025
 ESSP_1309,essp,Bouguemaz,CSR-2,Béni Mellal-Khénifra,Azilal,Tabant,,,31.658726,-6.420065,commune,data.gov.ma : ESSP 2025
-ESSP_1310,essp,Sremete  ,DR,Béni Mellal-Khénifra,Azilal,Tabant,,,31.658726,-6.420065,commune,data.gov.ma : ESSP 2025
+ESSP_1310,essp,Sremete,DR,Béni Mellal-Khénifra,Azilal,Tabant,,,31.658726,-6.420065,commune,data.gov.ma : ESSP 2025
 ESSP_1311,essp,Z.Ahansal,CSR-2,Béni Mellal-Khénifra,Azilal,Zaouiat Ahansal,,,31.8333816,-6.1066302,commune,data.gov.ma : ESSP 2025
 ESSP_1312,essp,Zerken,DR,Béni Mellal-Khénifra,Azilal,Zaouiat Ahansal,,,31.8333816,-6.1066302,commune,data.gov.ma : ESSP 2025
 ESSP_1313,essp,Imidar,DR,Béni Mellal-Khénifra,Azilal,Zaouiat Ahansal,,,31.8333816,-6.1066302,commune,data.gov.ma : ESSP 2025
@@ -1399,11 +1399,11 @@ ESSP_1317,essp,Tamda,CSR-1,Béni Mellal-Khénifra,Azilal,Tamda Noumercid,,,31.92
 ESSP_1318,essp,Tissa,DR,Béni Mellal-Khénifra,Azilal,Tamda Noumercid,,,31.9225726,-6.6426942,commune,data.gov.ma : ESSP 2025
 ESSP_1319,essp,Ait Attab,CSR-2,Béni Mellal-Khénifra,Azilal,Moulay Aissa Ben Driss,,,32.0951177,-6.7226934,commune,data.gov.ma : ESSP 2025
 ESSP_1320,essp,Taounza,CSR-1,Béni Mellal-Khénifra,Azilal,Taounza,,,32.0943539,-6.602529,commune,data.gov.ma : ESSP 2025
-ESSP_1321,essp,Indjaren  ,DR,Béni Mellal-Khénifra,Azilal,Taounza,,,32.0943539,-6.602529,commune,data.gov.ma : ESSP 2025
+ESSP_1321,essp,Indjaren,DR,Béni Mellal-Khénifra,Azilal,Taounza,,,32.0943539,-6.602529,commune,data.gov.ma : ESSP 2025
 ESSP_1322,essp,Tisqi,CSR-1,Béni Mellal-Khénifra,Azilal,Tisqi,,,32.1047859,-6.7677938,commune,data.gov.ma : ESSP 2025
 ESSP_1323,essp,Bzou,CSR-2,Béni Mellal-Khénifra,Azilal,Bzou,,,32.0929795,-7.0503333,commune,data.gov.ma : ESSP 2025
 ESSP_1324,essp,Oued Laabid,CSR-1,Béni Mellal-Khénifra,Azilal,Bzou,,,32.0929795,-7.0503333,commune,data.gov.ma : ESSP 2025
-ESSP_1325,essp,Bouazier  ,CSR-1,Béni Mellal-Khénifra,Azilal,Rfala,,,32.1628225,-6.7783939,commune,data.gov.ma : ESSP 2025
+ESSP_1325,essp,Bouazier,CSR-1,Béni Mellal-Khénifra,Azilal,Rfala,,,32.1628225,-6.7783939,commune,data.gov.ma : ESSP 2025
 ESSP_1326,essp,Rfala,DR,Béni Mellal-Khénifra,Azilal,Rfala,,,32.1628225,-6.7783939,commune,data.gov.ma : ESSP 2025
 ESSP_1327,essp,Taghrart,DR,Béni Mellal-Khénifra,Azilal,Rfala,,,32.1628225,-6.7783939,commune,data.gov.ma : ESSP 2025
 ESSP_1328,essp,Ouled Bouhakou,DR,Béni Mellal-Khénifra,Azilal,Rfala,,,32.1628225,-6.7783939,commune,data.gov.ma : ESSP 2025
@@ -1416,7 +1416,7 @@ ESSP_1334,essp,Tislit,DR,Béni Mellal-Khénifra,Azilal,Tabia,,,32.0315442,-6.797
 ESSP_1335,essp,Tanant,CSR-2,Béni Mellal-Khénifra,Azilal,Tanant,,,31.862498,-6.942027,commune,data.gov.ma : ESSP 2025
 ESSP_1336,essp,Bouhrazen,DR,Béni Mellal-Khénifra,Azilal,Tanant,,,31.862498,-6.942027,commune,data.gov.ma : ESSP 2025
 ESSP_1337,essp,Ait Ouirar,DR,Béni Mellal-Khénifra,Azilal,Tanant,,,31.862498,-6.942027,commune,data.gov.ma : ESSP 2025
-ESSP_1338,essp,Skoura  ,DR,Béni Mellal-Khénifra,Azilal,Tanant,,,31.862498,-6.942027,commune,data.gov.ma : ESSP 2025
+ESSP_1338,essp,Skoura,DR,Béni Mellal-Khénifra,Azilal,Tanant,,,31.862498,-6.942027,commune,data.gov.ma : ESSP 2025
 ESSP_1339,essp,Ouzoud,CSR-1,Béni Mellal-Khénifra,Azilal,Ait Taguella,,,31.927235,-6.749768,commune,data.gov.ma : ESSP 2025
 ESSP_1340,essp,A. Taguella,DR,Béni Mellal-Khénifra,Azilal,Ait Taguella,,,31.927235,-6.749768,commune,data.gov.ma : ESSP 2025
 ESSP_1341,essp,Anergui,CSR-2,Béni Mellal-Khénifra,Azilal,Anergui,,,32.0674356,-5.9355564,commune,data.gov.ma : ESSP 2025
@@ -1639,7 +1639,7 @@ ESSP_1557,essp,Khouribga,CDTMR,Béni Mellal-Khénifra,Khouribga,Khouribga,,,32.8
 ESSP_1558,essp,Khouribga,LSP,Béni Mellal-Khénifra,Khouribga,Khouribga,,,32.8834341,-6.9088943,commune,data.gov.ma : ESSP 2025
 ESSP_1559,essp,El Fath-Khouribga,CSU-1,Béni Mellal-Khénifra,Khouribga,Khouribga,,,32.8834341,-6.9088943,commune,data.gov.ma : ESSP 2025
 ESSP_1560,essp,khouribgua,CRSR,Béni Mellal-Khénifra,Khouribga,Khouribga,,,32.8834341,-6.9088943,commune,data.gov.ma : ESSP 2025
-ESSP_1561,essp,El Fath-Oued Zem ,CSU-1,Béni Mellal-Khénifra,Khouribga,Oued Zem,,,32.862504,-6.571054,commune,data.gov.ma : ESSP 2025
+ESSP_1561,essp,El Fath-Oued Zem,CSU-1,Béni Mellal-Khénifra,Khouribga,Oued Zem,,,32.862504,-6.571054,commune,data.gov.ma : ESSP 2025
 ESSP_1562,essp,20 Aout Oued Zem,CSU-2,Béni Mellal-Khénifra,Khouribga,Oued Zem,,,32.862504,-6.571054,commune,data.gov.ma : ESSP 2025
 ESSP_1563,essp,Al Massira Oued Zem,CSU-1,Béni Mellal-Khénifra,Khouribga,Oued Zem,,,32.862504,-6.571054,commune,data.gov.ma : ESSP 2025
 ESSP_1564,essp,Bni Batao,CSR-2,Béni Mellal-Khénifra,Khouribga,Bni Bataou,,,32.8275211,-6.2889985,commune,data.gov.ma : ESSP 2025
@@ -2031,7 +2031,7 @@ ESSP_1949,essp,Sidi Maarouf,CSU-1,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5
 ESSP_1950,essp,Les Cretes,CSU-1,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
 ESSP_1951,essp,Panoramique,CSU-2,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
 ESSP_1952,essp,Laayoune,CSU-1,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
-ESSP_1953,essp,Ennour  ,CSU-2,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
+ESSP_1953,essp,Ennour,CSU-2,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
 ESSP_1954,essp,Dakhla,CSU-1,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
 ESSP_1955,essp,Derb Elkheir,CSU-2,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
 ESSP_1956,essp,Hay Chrifa (Inara),CSU-1,Casablanca-Settat,Casablanca,Aîn-Chock,,,33.5370603,-7.5981542,commune,data.gov.ma : ESSP 2025
@@ -2324,12 +2324,12 @@ ESSP_2242,essp,Jbilat,DR,Marrakech-Safi,Essaouira,Takate,,,31.6761232,-9.487148,
 ESSP_2243,essp,Berrakt Radi,CSR-1,Marrakech-Safi,Essaouira,M'Khalif,,,31.8796359,-9.2442611,commune,data.gov.ma : ESSP 2025
 ESSP_2244,essp,Sidi Abdeljalil,CSR-1,Marrakech-Safi,Essaouira,Sidi Abdeljalil,,,31.8170508,-9.2865089,commune,data.gov.ma : ESSP 2025
 ESSP_2245,essp,Sidi Laaroussi,CSR-1,Marrakech-Safi,Essaouira,Sidi Laaroussi,,,31.8147047,-9.1923666,commune,data.gov.ma : ESSP 2025
-ESSP_2246,essp,Skiate   ,DR,Marrakech-Safi,Essaouira,Sidi Laaroussi,,,31.8147047,-9.1923666,commune,data.gov.ma : ESSP 2025
+ESSP_2246,essp,Skiate,DR,Marrakech-Safi,Essaouira,Sidi Laaroussi,,,31.8147047,-9.1923666,commune,data.gov.ma : ESSP 2025
 ESSP_2247,essp,Zaouiat Ben Hmida,CSR-1,Marrakech-Safi,Essaouira,Zaouiat Ben Hmida,,,31.7344678,-9.3624736,commune,data.gov.ma : ESSP 2025
 ESSP_2248,essp,Ounagha,CSR-1,Marrakech-Safi,Essaouira,Ounagha,,,31.53312,-9.548635,commune,data.gov.ma : ESSP 2025
 ESSP_2249,essp,Bir M'zouri,DR,Marrakech-Safi,Essaouira,Ounagha,,,31.53312,-9.548635,commune,data.gov.ma : ESSP 2025
 ESSP_2250,essp,Ait Aissi,CSR-1,Marrakech-Safi,Essaouira,Ait Aissi Ihahane,,,30.9147258,-9.4278365,commune,data.gov.ma : ESSP 2025
-ESSP_2251,essp,Dhar  ,CSR-1,Marrakech-Safi,Essaouira,Imgrade,,,31.1127575,-9.5866532,commune,data.gov.ma : ESSP 2025
+ESSP_2251,essp,Dhar,CSR-1,Marrakech-Safi,Essaouira,Imgrade,,,31.1127575,-9.5866532,commune,data.gov.ma : ESSP 2025
 ESSP_2252,essp,Tizougate,DR,Marrakech-Safi,Essaouira,Imgrade,,,31.1127575,-9.5866532,commune,data.gov.ma : ESSP 2025
 ESSP_2253,essp,Targante,CSR-1,Marrakech-Safi,Essaouira,Targante,,,31.0880579,-9.6610824,commune,data.gov.ma : ESSP 2025
 ESSP_2254,essp,Ida ouazza (Toughniste),CSR-1,Marrakech-Safi,Essaouira,Ida Ou Aazza,,,31.1533059,-9.7332639,commune,data.gov.ma : ESSP 2025
@@ -2370,7 +2370,7 @@ ESSP_2288,essp,Ait Zelten,CSR-1,Marrakech-Safi,Essaouira,Sidi Ghaneme,,,31.28647
 ESSP_2289,essp,Tahelouante,CSR-1,Marrakech-Safi,Essaouira,Tahelouante,,,31.2013313,-9.3052539,commune,data.gov.ma : ESSP 2025
 ESSP_2290,essp,Takoucht,CSR-1,Marrakech-Safi,Essaouira,Takoucht,,,31.1875191,-9.4504528,commune,data.gov.ma : ESSP 2025
 ESSP_2291,essp,Aglif,CSR-1,Marrakech-Safi,Essaouira,Aglif,,,31.1115476,-9.3787735,commune,data.gov.ma : ESSP 2025
-ESSP_2292,essp,Bouzemmour  ,CSR-1,Marrakech-Safi,Essaouira,Bouzemmour,,,31.0061856,-9.4041579,commune,data.gov.ma : ESSP 2025
+ESSP_2292,essp,Bouzemmour,CSR-1,Marrakech-Safi,Essaouira,Bouzemmour,,,31.0061856,-9.4041579,commune,data.gov.ma : ESSP 2025
 ESSP_2293,essp,Adaghas,CSR-1,Marrakech-Safi,Essaouira,Adaghas,,,30.8854046,-9.2973309,commune,data.gov.ma : ESSP 2025
 ESSP_2294,essp,Artnan,DR,Marrakech-Safi,Essaouira,Adaghas,,,30.8854046,-9.2973309,commune,data.gov.ma : ESSP 2025
 ESSP_2295,essp,Assais Akrarou,CSR-2,Marrakech-Safi,Essaouira,Assais,,,30.9131803,-9.2438798,commune,data.gov.ma : ESSP 2025
@@ -2425,7 +2425,7 @@ ESSP_2343,essp,Chouhada,CSU-1,Marrakech-Safi,Marrakech,Sidi Youssef Ben Ali,,,31
 ESSP_2344,essp,Sidi Youssef Ben Ali,CSU-1,Marrakech-Safi,Marrakech,Sidi Youssef Ben Ali,,,31.6090052,-7.9679007,commune,data.gov.ma : ESSP 2025
 ESSP_2345,essp,Sidi Moussa,CSU-1,Marrakech-Safi,Marrakech,Tassoultante,,,31.5445753,-7.9821674,commune,data.gov.ma : ESSP 2025
 ESSP_2346,essp,Chrifia,CSU-1,Marrakech-Safi,Marrakech,Tassoultante,,,31.5445753,-7.9821674,commune,data.gov.ma : ESSP 2025
-ESSP_2347,essp,Ouad Lahjar  ,CSR-1,Marrakech-Safi,Marrakech,Oulad Hassoune,,,31.6480753,-7.8411816,commune,data.gov.ma : ESSP 2025
+ESSP_2347,essp,Ouad Lahjar,CSR-1,Marrakech-Safi,Marrakech,Oulad Hassoune,,,31.6480753,-7.8411816,commune,data.gov.ma : ESSP 2025
 ESSP_2348,essp,Oulad Hassoune,DR,Marrakech-Safi,Marrakech,Oulad Hassoune,,,31.6480753,-7.8411816,commune,data.gov.ma : ESSP 2025
 ESSP_2349,essp,Oulad Mezzoug,DR,Marrakech-Safi,Marrakech,Oulad Hassoune,,,31.6480753,-7.8411816,commune,data.gov.ma : ESSP 2025
 ESSP_2350,essp,Zaouit Ben Sassi,DR,Marrakech-Safi,Marrakech,Oulad Hassoune,,,31.6480753,-7.8411816,commune,data.gov.ma : ESSP 2025
@@ -2436,7 +2436,7 @@ ESSP_2354,essp,Touihina,DR,Marrakech-Safi,Marrakech,Alouidane,,,31.6258257,-7.98
 ESSP_2355,essp,Beggara,DR,Marrakech-Safi,Marrakech,Alouidane,,,31.6258257,-7.9891608,commune,data.gov.ma : ESSP 2025
 ESSP_2356,essp,Kettara,CSR-2,Marrakech-Safi,Marrakech,M'Nabha,,,31.9573955,-8.1159936,commune,data.gov.ma : ESSP 2025
 ESSP_2357,essp,Had Mnabha,DR,Marrakech-Safi,Marrakech,M'Nabha,,,31.9573955,-8.1159936,commune,data.gov.ma : ESSP 2025
-ESSP_2358,essp,Centre 44  ,CSR-1,Marrakech-Safi,Marrakech,Ouled Dlim,,,31.9533553,-8.2076211,commune,data.gov.ma : ESSP 2025
+ESSP_2358,essp,Centre 44,CSR-1,Marrakech-Safi,Marrakech,Ouled Dlim,,,31.9533553,-8.2076211,commune,data.gov.ma : ESSP 2025
 ESSP_2359,essp,Ouled Dlim,DR,Marrakech-Safi,Marrakech,Ouled Dlim,,,31.9533553,-8.2076211,commune,data.gov.ma : ESSP 2025
 ESSP_2360,essp,Hayyane,DR,Marrakech-Safi,Marrakech,Ouled Dlim,,,31.9533553,-8.2076211,commune,data.gov.ma : ESSP 2025
 ESSP_2361,essp,Abda Scarna,DR,Marrakech-Safi,Marrakech,Ouled Dlim,,,31.9533553,-8.2076211,commune,data.gov.ma : ESSP 2025
@@ -2457,7 +2457,7 @@ ESSP_2375,essp,Saada Iii (Harbil),DR,Marrakech-Safi,Marrakech,Saada,,,31.6302638
 ESSP_2376,essp,Dar Essalam(Amira),DR,Marrakech-Safi,Marrakech,Saada,,,31.6302638,-8.1089297,commune,data.gov.ma : ESSP 2025
 ESSP_2377,essp,Ifriquia 2,CDTMR,Marrakech-Safi,Rhamna,Ben Guerir,,,32.239034,-7.958131,commune,data.gov.ma : ESSP 2025
 ESSP_2378,essp,Takaddoum (Ben Guerir),CSU-1,Marrakech-Safi,Rhamna,Ben Guerir,,,32.239034,-7.958131,commune,data.gov.ma : ESSP 2025
-ESSP_2379,essp,Ryad   ,CSU-1,Marrakech-Safi,Rhamna,Ben Guerir,,,32.239034,-7.958131,commune,data.gov.ma : ESSP 2025
+ESSP_2379,essp,Ryad,CSU-1,Marrakech-Safi,Rhamna,Ben Guerir,,,32.239034,-7.958131,commune,data.gov.ma : ESSP 2025
 ESSP_2380,essp,Ifriquia,CSU-1,Marrakech-Safi,Rhamna,Ben Guerir,,,32.239034,-7.958131,commune,data.gov.ma : ESSP 2025
 ESSP_2381,essp,Benguerir,CRSR,Marrakech-Safi,Rhamna,Ben Guerir,,,32.239034,-7.958131,commune,data.gov.ma : ESSP 2025
 ESSP_2382,essp,Chems,CSU-1,Marrakech-Safi,Rhamna,Sidi Bou Othmane,,,31.901685,-7.941499,commune,data.gov.ma : ESSP 2025
@@ -2802,7 +2802,7 @@ ESSP_2720,essp,Tassergate,DR,Drâa-Tafilalet,Zagora,Tansifte,,,30.6418208,-6.672
 ESSP_2721,essp,FOUGARA,DR,Drâa-Tafilalet,Zagora,Tansifte,,,30.6418208,-6.6728743,commune,data.gov.ma : ESSP 2025
 ESSP_2722,essp,Tansift,CSR-2,Drâa-Tafilalet,Zagora,Tansifte,,,30.6418208,-6.6728743,commune,data.gov.ma : ESSP 2025
 ESSP_2723,essp,Bni Zoli,CSR-2,Drâa-Tafilalet,Zagora,Bni Zoli,,,30.442198,-5.8962215,commune,data.gov.ma : ESSP 2025
-ESSP_2724,essp,Bouzergane  ,DR,Drâa-Tafilalet,Zagora,Bni Zoli,,,30.442198,-5.8962215,commune,data.gov.ma : ESSP 2025
+ESSP_2724,essp,Bouzergane,DR,Drâa-Tafilalet,Zagora,Bni Zoli,,,30.442198,-5.8962215,commune,data.gov.ma : ESSP 2025
 ESSP_2725,essp,Taftechna,CSR-1,Drâa-Tafilalet,Zagora,Taftechna,,,30.6728863,-5.9525433,commune,data.gov.ma : ESSP 2025
 ESSP_2726,essp,Akhellouf,CSR-1,Drâa-Tafilalet,Zagora,Bouzeroual,,,30.4952966,-6.038031,commune,data.gov.ma : ESSP 2025
 ESSP_2727,essp,Tinzouline,CSR-2,Drâa-Tafilalet,Zagora,Tinzouline,,,30.5051133,-6.100842,commune,data.gov.ma : ESSP 2025
@@ -2829,8 +2829,8 @@ ESSP_2747,essp,Ait Isfoul,DR,Drâa-Tafilalet,Zagora,Tamegroute,,,30.2590222,-5.6
 ESSP_2748,essp,Timtigue,CSR-1,Drâa-Tafilalet,Zagora,Tamegroute,,,30.2590222,-5.6784337,commune,data.gov.ma : ESSP 2025
 ESSP_2749,essp,Hay El Mohamadi,CSU-1,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
 ESSP_2750,essp,Bensergaou,CSU-2,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
-ESSP_2751,essp,Anza         ,CSU-2,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
-ESSP_2752,essp,Tikiouine     ,CSU-2,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
+ESSP_2751,essp,Anza,CSU-2,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
+ESSP_2752,essp,Tikiouine,CSU-2,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
 ESSP_2753,essp,N.Talborjt,CSU-1,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
 ESSP_2754,essp,Ihchach,CSU-1,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
 ESSP_2755,essp,Bouargane,CSU-1,Souss-Massa,Agadir Ida-Outanane,Agadir,,,30.4205162,-9.5838532,commune,data.gov.ma : ESSP 2025
@@ -2868,8 +2868,8 @@ ESSP_2786,essp,Sidi Belkacem,DR,Souss-Massa,Agadir Ida-Outanane,Imsouane,,,30.84
 ESSP_2787,essp,Tamri,CSR-2,Souss-Massa,Agadir Ida-Outanane,Tamri,,,30.6966311,-9.8250377,commune,data.gov.ma : ESSP 2025
 ESSP_2788,essp,Ighallene,DR,Souss-Massa,Agadir Ida-Outanane,Tamri,,,30.6966311,-9.8250377,commune,data.gov.ma : ESSP 2025
 ESSP_2789,essp,Tamraghte,CSR-2,Souss-Massa,Agadir Ida-Outanane,Aourir,,,30.6760014,-9.6115839,commune,data.gov.ma : ESSP 2025
-ESSP_2790,essp,Ait Baha      ,CSU-2,Souss-Massa,Chtouka-Aït Baha,Ait Baha,,,30.0704642,-9.1538573,commune,data.gov.ma : ESSP 2025
-ESSP_2791,essp,Biougra       ,CSU-1,Souss-Massa,Chtouka-Aït Baha,Biougra,,,30.0344,-9.069,commune,data.gov.ma : ESSP 2025
+ESSP_2790,essp,Ait Baha,CSU-2,Souss-Massa,Chtouka-Aït Baha,Ait Baha,,,30.0704642,-9.1538573,commune,data.gov.ma : ESSP 2025
+ESSP_2791,essp,Biougra,CSU-1,Souss-Massa,Chtouka-Aït Baha,Biougra,,,30.0344,-9.069,commune,data.gov.ma : ESSP 2025
 ESSP_2792,essp,Biougra,CDTMR,Souss-Massa,Chtouka-Aït Baha,Biougra,,,30.0344,-9.069,commune,data.gov.ma : ESSP 2025
 ESSP_2793,essp,Touama,CSU-1,Souss-Massa,Chtouka-Aït Baha,Biougra,,,30.0344,-9.069,commune,data.gov.ma : ESSP 2025
 ESSP_2794,essp,Sidi Bibi,CSU-2,Souss-Massa,Chtouka-Aït Baha,Sidi Bibi,,,30.237084,-9.526828,commune,data.gov.ma : ESSP 2025
@@ -2912,7 +2912,7 @@ ESSP_2830,essp,Ighraissen,DR,Souss-Massa,Chtouka-Aït Baha,Ouad Essafa,,,30.2135
 ESSP_2831,essp,Ait Ouagmar,CSR-1,Souss-Massa,Chtouka-Aït Baha,Ouad Essafa,,,30.2135917,-9.3236531,commune,data.gov.ma : ESSP 2025
 ESSP_2832,essp,Imi Mqourn,CSR-2,Souss-Massa,Chtouka-Aït Baha,Imi Mqourn,,,30.1670025,-9.237249,commune,data.gov.ma : ESSP 2025
 ESSP_2833,essp,Sidi Boushab,CSR-1,Souss-Massa,Chtouka-Aït Baha,Sidi Boushab,,,30.0746914,-9.2799852,commune,data.gov.ma : ESSP 2025
-ESSP_2834,essp,A.Melloul   ,CSU-2,Souss-Massa,Inezgane-Aït Melloul,Ait Melloul,,,30.3385474,-9.4825134,commune,data.gov.ma : ESSP 2025
+ESSP_2834,essp,A.Melloul,CSU-2,Souss-Massa,Inezgane-Aït Melloul,Ait Melloul,,,30.3385474,-9.4825134,commune,data.gov.ma : ESSP 2025
 ESSP_2835,essp,Lemzar,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Ait Melloul,,,30.3385474,-9.4825134,commune,data.gov.ma : ESSP 2025
 ESSP_2836,essp,Kasba Taher,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Ait Melloul,,,30.3385474,-9.4825134,commune,data.gov.ma : ESSP 2025
 ESSP_2837,essp,Azrou,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Ait Melloul,,,30.3385474,-9.4825134,commune,data.gov.ma : ESSP 2025
@@ -2925,7 +2925,7 @@ ESSP_2843,essp,Dchira Jihadia (Amougay),CSU-1,Souss-Massa,Inezgane-Aït Melloul,
 ESSP_2844,essp,Inezgane,CRSR,Souss-Massa,Inezgane-Aït Melloul,Dcheira El Jihadia,,,30.375281,-9.528495,commune,data.gov.ma : ESSP 2025
 ESSP_2845,essp,Dcheira Irhalne,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Dcheira El Jihadia,,,30.375281,-9.528495,commune,data.gov.ma : ESSP 2025
 ESSP_2846,essp,CDTMR Inezgane,CDTMR,Souss-Massa,Inezgane-Aït Melloul,Inezgane,,,30.3497764,-9.5489262,commune,data.gov.ma : ESSP 2025
-ESSP_2847,essp,Inzgane    ,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Inezgane,,,30.3497764,-9.5489262,commune,data.gov.ma : ESSP 2025
+ESSP_2847,essp,Inzgane,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Inezgane,,,30.3497764,-9.5489262,commune,data.gov.ma : ESSP 2025
 ESSP_2848,essp,Tarraste,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Inezgane,,,30.3497764,-9.5489262,commune,data.gov.ma : ESSP 2025
 ESSP_2849,essp,Jorf,CSU-1,Souss-Massa,Inezgane-Aït Melloul,Inezgane,,,30.3497764,-9.5489262,commune,data.gov.ma : ESSP 2025
 ESSP_2850,essp,Oulad Dahou,CSR-1,Souss-Massa,Inezgane-Aït Melloul,Oulad Dahou,,,30.3637692,-9.3210488,commune,data.gov.ma : ESSP 2025
@@ -3120,7 +3120,7 @@ ESSP_3038,essp,Tazeroualte,CSR-2,Souss-Massa,Tiznit,Sidi Ahmed Ou Moussa,,,29.50
 ESSP_3039,essp,Toumanar,DR,Souss-Massa,Tiznit,Sidi Ahmed Ou Moussa,,,29.503973,-9.455214,commune,data.gov.ma : ESSP 2025
 ESSP_3040,essp,Assif Oudrar,DR,Souss-Massa,Tiznit,Ait Issafen,,,29.594843,-9.342264,commune,data.gov.ma : ESSP 2025
 ESSP_3041,essp,Ighir Mouss,CSR-1,Souss-Massa,Tiznit,Ait Issafen,,,29.594843,-9.342264,commune,data.gov.ma : ESSP 2025
-ESSP_3042,essp,Tighmi   ,CSR-2,Souss-Massa,Tiznit,Tighmi,,,29.5826758,-9.419788,commune,data.gov.ma : ESSP 2025
+ESSP_3042,essp,Tighmi,CSR-2,Souss-Massa,Tiznit,Tighmi,,,29.5826758,-9.419788,commune,data.gov.ma : ESSP 2025
 ESSP_3043,essp,Amelne,CSR-2,Souss-Massa,Tiznit,Ammelne,,,29.7536529,-8.9670962,commune,data.gov.ma : ESSP 2025
 ESSP_3044,essp,Tarsouat,CSR-1,Souss-Massa,Tiznit,Tarsouat,,,29.584446,-9.026641,commune,data.gov.ma : ESSP 2025
 ESSP_3045,essp,Izerbi,DR,Souss-Massa,Tiznit,Tarsouat,,,29.584446,-9.026641,commune,data.gov.ma : ESSP 2025
@@ -3134,7 +3134,7 @@ ESSP_3052,essp,Igrar S.Abdrahman,DR,Souss-Massa,Tiznit,Tnine Aglou,,,29.802491,-
 ESSP_3053,essp,Al Gaada,DR,Souss-Massa,Tiznit,Tnine Aglou,,,29.802491,-9.83336,commune,data.gov.ma : ESSP 2025
 ESSP_3054,essp,Laaouina,DR,Souss-Massa,Tiznit,Tnine Aglou,,,29.802491,-9.83336,commune,data.gov.ma : ESSP 2025
 ESSP_3055,essp,Al Feid,DR,Souss-Massa,Tiznit,Tnine Aglou,,,29.802491,-9.83336,commune,data.gov.ma : ESSP 2025
-ESSP_3056,essp,Bounaamane   ,CSR-2,Souss-Massa,Tiznit,Bounaamane,,,29.529984,-9.81502,commune,data.gov.ma : ESSP 2025
+ESSP_3056,essp,Bounaamane,CSR-2,Souss-Massa,Tiznit,Bounaamane,,,29.529984,-9.81502,commune,data.gov.ma : ESSP 2025
 ESSP_3057,essp,Tagounsa,DR,Souss-Massa,Tiznit,Bounaamane,,,29.529984,-9.81502,commune,data.gov.ma : ESSP 2025
 ESSP_3058,essp,Sidi Bouabdlli,CSR-1,Souss-Massa,Tiznit,Sidi Bouabdelli,,,29.481411,-9.83042,commune,data.gov.ma : ESSP 2025
 ESSP_3059,essp,Kh.Tafraout,DR,Souss-Massa,Tiznit,Sidi Bouabdelli,,,29.481411,-9.83042,commune,data.gov.ma : ESSP 2025
@@ -3221,7 +3221,7 @@ ESSP_3139,essp,Dfailia,DR,Guelmim-Oued Noun,Sidi Ifni,Imi N'Fast,,,29.078677,-10
 ESSP_3140,essp,Tanghelfil,DR,Guelmim-Oued Noun,Sidi Ifni,Imi N'Fast,,,29.078677,-10.10004,commune,data.gov.ma : ESSP 2025
 ESSP_3141,essp,Mesti,CSR-2,Guelmim-Oued Noun,Sidi Ifni,Mesti,,,29.2635566,-10.1110697,commune,data.gov.ma : ESSP 2025
 ESSP_3142,essp,Ait Abdellah,CSR-1,Guelmim-Oued Noun,Sidi Ifni,Arbaa Ait Abdellah,,,29.34584,-9.903702,commune,data.gov.ma : ESSP 2025
-ESSP_3143,essp,Tiougza   ,CSR-2,Guelmim-Oued Noun,Sidi Ifni,Tioughza,,,29.3856558,-9.9584455,commune,data.gov.ma : ESSP 2025
+ESSP_3143,essp,Tiougza,CSR-2,Guelmim-Oued Noun,Sidi Ifni,Tioughza,,,29.3856558,-9.9584455,commune,data.gov.ma : ESSP 2025
 ESSP_3144,essp,Bifourna,DR,Guelmim-Oued Noun,Sidi Ifni,Tioughza,,,29.3856558,-9.9584455,commune,data.gov.ma : ESSP 2025
 ESSP_3145,essp,Ait Iaaza,DR,Guelmim-Oued Noun,Sidi Ifni,Tioughza,,,29.3856558,-9.9584455,commune,data.gov.ma : ESSP 2025
 ESSP_3146,essp,Tangarfa,CSR-1,Guelmim-Oued Noun,Sidi Ifni,Tangarfa,,,29.283527,-9.941167,commune,data.gov.ma : ESSP 2025

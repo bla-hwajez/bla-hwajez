@@ -8,7 +8,7 @@
 - RAG : `kb/fiches/` et `kb/liens.csv`
 - Pitch : `processed/chiffres_pitch.md`
 
-Les noms de régions sont les mêmes partout que dans `data/ref/regions.csv`.
+Dans ces fichiers, les noms de régions et de provinces sont ceux de `data/ref/`. Les fichiers intermédiaires gardent l'écriture de leur source.
 
 ## Colonnes de centres.csv
 

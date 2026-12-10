@@ -1251,7 +1251,7 @@
       },
       "properties": {
         "id_centre": "COAPH_060",
-        "nom": "COAPH Es-Semara",
+        "nom": "COAPH Es-Semara (Hay Al Wahda)",
         "ville": "Es-Semara",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
@@ -1272,7 +1272,7 @@
       },
       "properties": {
         "id_centre": "COAPH_061",
-        "nom": "COAPH Es-Semara",
+        "nom": "COAPH Es-Semara (Hay Laayadine)",
         "ville": "Es-Semara",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
@@ -1335,7 +1335,7 @@
       },
       "properties": {
         "id_centre": "COAPH_064",
-        "nom": "COAPH Laâyoune",
+        "nom": "COAPH Laâyoune (Hay Al Wifaq)",
         "ville": "Laâyoune",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
@@ -1356,7 +1356,7 @@
       },
       "properties": {
         "id_centre": "COAPH_065",
-        "nom": "COAPH Laâyoune",
+        "nom": "COAPH Laâyoune (Hay El Marsa)",
         "ville": "Laâyoune",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
