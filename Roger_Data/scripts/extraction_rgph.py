@@ -1,5 +1,9 @@
-import pandas as pd
 import os
+from pathlib import Path
+
+import pandas as pd
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Données extraites du tableau 7 du rapport HCP - RGPH 2024
 
@@ -34,7 +38,7 @@ df["annee"] = 2024
 df["source"] = "HCP - RGPH 2024 - Tableau 7"
 
 # Créer le dossier de destination
-output_dir = "../processed"
+output_dir = BASE_DIR / "processed"
 os.makedirs(output_dir, exist_ok=True)
 
 # Exporter en CSV

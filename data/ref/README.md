@@ -16,5 +16,5 @@ Découpage actuel : 12 régions, 75 provinces et préfectures.
 - lat, lon : point représentatif de la zone
 
 ## Outils (dossier scripts)
-- python scripts/verifier_noms.py FICHIER COLONNE : liste les noms non reconnus
-- from scripts.geocode import localiser : nom de lieu vers latitude/longitude (1 seconde par lieu)
+- scripts/utils.py : normalize(nom), nom sans accents ni ponctuation pour les jointures
+- scripts/geocode_coaph.py : localiser(lieu, province), nom de lieu vers latitude/longitude (1 seconde par lieu)

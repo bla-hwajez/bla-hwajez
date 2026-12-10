@@ -1,7 +1,11 @@
+from pathlib import Path
+
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 # Chargement des données
-file_path = "../raw/liste-des-hopitaux-2025.xlsx"
+file_path = BASE_DIR / "raw" / "liste-des-hopitaux-2025.xlsx"
 
 df = pd.read_excel(file_path)
 

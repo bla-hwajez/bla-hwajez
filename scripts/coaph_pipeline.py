@@ -3,11 +3,11 @@ Traitement des centres COAPH : nettoyage, completion, noms francais,
 geolocalisation (niveau ville), export CSV + GeoJSON.
 
 Lancer depuis la racine du depot :
-    python data/scripts/coaph_pipeline.py
+    python scripts/coaph_pipeline.py
 
-Entree : data/raw/coaph_liste_2024-08-19.xlsx
-Sorties : data/processed/coaph_final.csv
-          data/processed/coaph.geojson
+Entree : raw/coaph_liste_2024-08-19.xlsx
+Sorties : processed/coaph_final.csv
+          processed/coaph.geojson
 """
 import re
 import sys
@@ -19,9 +19,9 @@ from geopy.extra.rate_limiter import RateLimiter
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-ENTREE = Path("data/raw/coaph_liste_2024-08-19.xlsx")
-SORTIE_CSV = Path("data/processed/coaph_final.csv")
-SORTIE_GEOJSON = Path("data/processed/coaph.geojson")
+ENTREE = Path("raw/coaph_liste_2024-08-19.xlsx")
+SORTIE_CSV = Path("processed/coaph_final.csv")
+SORTIE_GEOJSON = Path("processed/coaph.geojson")
 
 # ---------------------------------------------------------------
 # 1. LECTURE ET NETTOYAGE
@@ -54,7 +54,7 @@ def nettoyer_tel(valeur):
 
 df["telephone"] = df["telephone"].apply(nettoyer_tel)
 
-# Identifiant interne (sert seulement aux corrections ci-dessous)
+# Identifiant du centre
 df["id_centre"] = [f"COAPH_{i:03d}" for i in range(1, len(df) + 1)]
 
 # ---------------------------------------------------------------
@@ -208,11 +208,15 @@ for _, ligne in df.iterrows():
 df["Latitude"] = latitudes
 df["Longitude"] = longitudes
 
+# Nom affiche par le bot : COAPH + ville du centre
+df["ville"] = df.apply(ville_pour, axis=1).str.replace(", Casablanca", "")
+df["nom"] = "COAPH " + df["ville"]
+
 # ---------------------------------------------------------------
 # 5. EXPORT : CSV FINAL + GEOJSON
 # ---------------------------------------------------------------
 colonnes_finales = [
-    "region_ar", "region_fr", "province_ar", "province_fr",
+    "id_centre", "nom", "ville", "region_ar", "region_fr", "province_ar", "province_fr",
     "adresse_ar", "telephone", "Latitude", "Longitude",
 ]
 final = df[colonnes_finales]

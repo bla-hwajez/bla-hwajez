@@ -11,6 +11,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_001",
+        "nom": "COAPH Martil",
+        "ville": "Martil",
         "region_ar": "طنجة-تطوان-الحسيمة",
         "region_fr": "Tanger-Tétouan-Al Hoceïma",
         "province_ar": "تطوان",
@@ -29,6 +32,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_002",
+        "nom": "COAPH Larache",
+        "ville": "Larache",
         "region_ar": "طنجة-تطوان-الحسيمة",
         "region_fr": "Tanger-Tétouan-Al Hoceïma",
         "province_ar": "العرائش",
@@ -47,6 +53,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_003",
+        "nom": "COAPH Skhirat",
+        "ville": "Skhirat",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "الصخيرات تمارة",
@@ -65,6 +74,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_004",
+        "nom": "COAPH Rabat",
+        "ville": "Rabat",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "الرباط",
@@ -83,6 +95,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_005",
+        "nom": "COAPH Salé",
+        "ville": "Salé",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "سلا",
@@ -101,6 +116,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_006",
+        "nom": "COAPH Kénitra",
+        "ville": "Kénitra",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "القنيطرة",
@@ -119,6 +137,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_007",
+        "nom": "COAPH Sidi Slimane",
+        "ville": "Sidi Slimane",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "سيدي سليمان",
@@ -137,6 +158,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_008",
+        "nom": "COAPH Sidi Kacem",
+        "ville": "Sidi Kacem",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "سيدي قاسم",
@@ -155,6 +179,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_009",
+        "nom": "COAPH Khémisset",
+        "ville": "Khémisset",
         "region_ar": "الرباط-سلا-القنيطرة",
         "region_fr": "Rabat-Salé-Kénitra",
         "province_ar": "الخميسات",
@@ -173,6 +200,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_010",
+        "nom": "COAPH Fès",
+        "ville": "Fès",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "فاس",
@@ -191,6 +221,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_011",
+        "nom": "COAPH Missour",
+        "ville": "Missour",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "بولمان",
@@ -209,6 +242,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_012",
+        "nom": "COAPH Taza",
+        "ville": "Taza",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "تازة",
@@ -227,6 +263,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_013",
+        "nom": "COAPH Moulay Yacoub",
+        "ville": "Moulay Yacoub",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "مولاي يعقوب",
@@ -245,6 +284,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_014",
+        "nom": "COAPH Ifrane",
+        "ville": "Ifrane",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "إفران",
@@ -263,6 +305,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_015",
+        "nom": "COAPH Meknès",
+        "ville": "Meknès",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "مكناس",
@@ -281,6 +326,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_016",
+        "nom": "COAPH Taounate",
+        "ville": "Taounate",
         "region_ar": "فاس-مكناس",
         "region_fr": "Fès-Meknès",
         "province_ar": "تاونات",
@@ -299,6 +347,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_017",
+        "nom": "COAPH Oujda",
+        "ville": "Oujda",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "وجدة",
@@ -317,6 +368,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_018",
+        "nom": "COAPH Bouarfa",
+        "ville": "Bouarfa",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "فجيج-بوعرفة",
@@ -335,6 +389,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_019",
+        "nom": "COAPH Guercif",
+        "ville": "Guercif",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "جرسيف",
@@ -353,6 +410,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_020",
+        "nom": "COAPH Jerada",
+        "ville": "Jerada",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "جرادة",
@@ -371,6 +431,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_021",
+        "nom": "COAPH Berkane",
+        "ville": "Berkane",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "بركان",
@@ -389,6 +452,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_022",
+        "nom": "COAPH Taourirt",
+        "ville": "Taourirt",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "تاوريريت",
@@ -407,6 +473,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_023",
+        "nom": "COAPH Tafersit",
+        "ville": "Tafersit",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "الدريوش",
@@ -425,6 +494,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_024",
+        "nom": "COAPH Nador",
+        "ville": "Nador",
         "region_ar": "الشرق",
         "region_fr": "Oriental",
         "province_ar": "الناظور",
@@ -443,6 +515,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_025",
+        "nom": "COAPH Errachidia",
+        "ville": "Errachidia",
         "region_ar": "درعة تافيلالت",
         "region_fr": "Drâa-Tafilalet",
         "province_ar": "الرشيدية",
@@ -461,6 +536,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_026",
+        "nom": "COAPH Ouarzazate",
+        "ville": "Ouarzazate",
         "region_ar": "درعة تافيلالت",
         "region_fr": "Drâa-Tafilalet",
         "province_ar": "ورزازات",
@@ -479,6 +557,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_027",
+        "nom": "COAPH Zagora",
+        "ville": "Zagora",
         "region_ar": "درعة تافيلالت",
         "region_fr": "Drâa-Tafilalet",
         "province_ar": "زاكورة",
@@ -497,6 +578,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_028",
+        "nom": "COAPH Boumalne Dades",
+        "ville": "Boumalne Dades",
         "region_ar": "درعة تافيلالت",
         "region_fr": "Drâa-Tafilalet",
         "province_ar": "تنغير",
@@ -515,6 +599,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_029",
+        "nom": "COAPH Dakhla",
+        "ville": "Dakhla",
         "region_ar": "الداخلة-واد الذهب",
         "region_fr": "Dakhla-Oued Ed-Dahab",
         "province_ar": "الداخلة",
@@ -533,6 +620,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_030",
+        "nom": "COAPH Bir Gandouz",
+        "ville": "Bir Gandouz",
         "region_ar": "الداخلة-واد الذهب",
         "region_fr": "Dakhla-Oued Ed-Dahab",
         "province_ar": "أوسرد",
@@ -551,6 +641,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_031",
+        "nom": "COAPH Hay Hassani",
+        "ville": "Hay Hassani",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "الحي الحسني",
@@ -569,6 +662,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_032",
+        "nom": "COAPH Settat",
+        "ville": "Settat",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "سطات",
@@ -587,6 +683,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_033",
+        "nom": "COAPH El Borouj",
+        "ville": "El Borouj",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "سطات",
@@ -605,6 +704,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_034",
+        "nom": "COAPH Ben Ahmed",
+        "ville": "Ben Ahmed",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "سطات",
@@ -623,6 +725,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_035",
+        "nom": "COAPH Médiouna",
+        "ville": "Médiouna",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "مديونة",
@@ -641,6 +746,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_036",
+        "nom": "COAPH Berrechid",
+        "ville": "Berrechid",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "برشيد",
@@ -659,6 +767,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_037",
+        "nom": "COAPH Mers Sultan",
+        "ville": "Mers Sultan",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "الفداء-مرس السلطان",
@@ -677,6 +788,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_038",
+        "nom": "COAPH Hay Mohammadi",
+        "ville": "Hay Mohammadi",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "عين السبع الحي المحمدي",
@@ -695,6 +809,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_039",
+        "nom": "COAPH Sidi Bernoussi",
+        "ville": "Sidi Bernoussi",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "سيدي البرنوصي",
@@ -713,6 +830,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_040",
+        "nom": "COAPH Mohammedia",
+        "ville": "Mohammedia",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "المحمدية",
@@ -731,6 +851,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_041",
+        "nom": "COAPH Dar Bouazza",
+        "ville": "Dar Bouazza",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "النواصر",
@@ -749,6 +872,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_042",
+        "nom": "COAPH Anfa",
+        "ville": "Anfa",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "انفا",
@@ -767,6 +893,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_043",
+        "nom": "COAPH Benslimane",
+        "ville": "Benslimane",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "بنسليمان",
@@ -785,6 +914,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_044",
+        "nom": "COAPH Ben M'Sick",
+        "ville": "Ben M'Sick",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "بنمسيك",
@@ -803,6 +935,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_045",
+        "nom": "COAPH Aïn Chock",
+        "ville": "Aïn Chock",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "عين الشق",
@@ -821,6 +956,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_046",
+        "nom": "COAPH El Jadida",
+        "ville": "El Jadida",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "الجديدة",
@@ -839,6 +977,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_047",
+        "nom": "COAPH Moulay Rachid",
+        "ville": "Moulay Rachid",
         "region_ar": "الدار البيضاء-سطات",
         "region_fr": "Casablanca-Settat",
         "province_ar": "مولاي رشيد",
@@ -857,6 +998,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_048",
+        "nom": "COAPH Agadir",
+        "ville": "Agadir",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "أكادير",
@@ -875,6 +1019,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_049",
+        "nom": "COAPH Akka",
+        "ville": "Akka",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "طاطا",
@@ -893,6 +1040,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_050",
+        "nom": "COAPH Biougra",
+        "ville": "Biougra",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "اشتوكة ايت باها",
@@ -911,6 +1061,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_051",
+        "nom": "COAPH Oulad Teima",
+        "ville": "Oulad Teima",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "تارودانت",
@@ -929,6 +1082,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_052",
+        "nom": "COAPH Taroudant",
+        "ville": "Taroudant",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "تارودانت",
@@ -947,6 +1103,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_053",
+        "nom": "COAPH Ait Melloul",
+        "ville": "Ait Melloul",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "انزكان ايت ملول",
@@ -965,6 +1124,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_054",
+        "nom": "COAPH Tiznit",
+        "ville": "Tiznit",
         "region_ar": "سوس-ماسة",
         "region_fr": "Souss-Massa",
         "province_ar": "تيزنيت",
@@ -983,6 +1145,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_055",
+        "nom": "COAPH Sidi Ifni",
+        "ville": "Sidi Ifni",
         "region_ar": "كلميم-واد نون",
         "region_fr": "Guelmim-Oued Noun",
         "province_ar": "سيدي إفني",
@@ -1001,6 +1166,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_056",
+        "nom": "COAPH Guelmim",
+        "ville": "Guelmim",
         "region_ar": "كلميم-واد نون",
         "region_fr": "Guelmim-Oued Noun",
         "province_ar": "كلميم",
@@ -1019,6 +1187,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_057",
+        "nom": "COAPH Assa",
+        "ville": "Assa",
         "region_ar": "كلميم-واد نون",
         "region_fr": "Guelmim-Oued Noun",
         "province_ar": "أسا",
@@ -1037,6 +1208,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_058",
+        "nom": "COAPH Zag",
+        "ville": "Zag",
         "region_ar": "كلميم-واد نون",
         "region_fr": "Guelmim-Oued Noun",
         "province_ar": "أسا",
@@ -1055,6 +1229,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_059",
+        "nom": "COAPH Tan-Tan",
+        "ville": "Tan-Tan",
         "region_ar": "كلميم-واد نون",
         "region_fr": "Guelmim-Oued Noun",
         "province_ar": "طانطان",
@@ -1073,6 +1250,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_060",
+        "nom": "COAPH Es-Semara",
+        "ville": "Es-Semara",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
         "province_ar": "السمارة",
@@ -1091,6 +1271,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_061",
+        "nom": "COAPH Es-Semara",
+        "ville": "Es-Semara",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
         "province_ar": "السمارة",
@@ -1109,6 +1292,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_062",
+        "nom": "COAPH Boujdour",
+        "ville": "Boujdour",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
         "province_ar": "بوجدور",
@@ -1127,6 +1313,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_063",
+        "nom": "COAPH Tarfaya",
+        "ville": "Tarfaya",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
         "province_ar": "طرفاية",
@@ -1145,6 +1334,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_064",
+        "nom": "COAPH Laâyoune",
+        "ville": "Laâyoune",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
         "province_ar": "العيون",
@@ -1163,6 +1355,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_065",
+        "nom": "COAPH Laâyoune",
+        "ville": "Laâyoune",
         "region_ar": "العيون-الساقية الحمراء",
         "region_fr": "Laâyoune-Sakia El Hamra",
         "province_ar": "العيون",
@@ -1181,6 +1376,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_066",
+        "nom": "COAPH Marrakech",
+        "ville": "Marrakech",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "مراكش",
@@ -1199,6 +1397,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_067",
+        "nom": "COAPH Youssoufia",
+        "ville": "Youssoufia",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "اليوسفية",
@@ -1217,6 +1418,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_068",
+        "nom": "COAPH Chichaoua",
+        "ville": "Chichaoua",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "شيشاوة",
@@ -1235,6 +1439,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_069",
+        "nom": "COAPH Ben Guerir",
+        "ville": "Ben Guerir",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "الرحامنة",
@@ -1253,6 +1460,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_070",
+        "nom": "COAPH El Kelâa des Sraghna",
+        "ville": "El Kelâa des Sraghna",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "قلعة السراغنة",
@@ -1271,6 +1481,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_071",
+        "nom": "COAPH Essaouira",
+        "ville": "Essaouira",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "الصويرة",
@@ -1289,6 +1502,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_072",
+        "nom": "COAPH Tahannaout",
+        "ville": "Tahannaout",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "الحوز",
@@ -1307,6 +1523,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_073",
+        "nom": "COAPH Safi",
+        "ville": "Safi",
         "region_ar": "مراكش-اسفي",
         "region_fr": "Marrakech-Safi",
         "province_ar": "آسفي",
@@ -1325,6 +1544,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_074",
+        "nom": "COAPH Kasba Tadla",
+        "ville": "Kasba Tadla",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "بني ملال",
@@ -1343,6 +1565,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_075",
+        "nom": "COAPH Béni Mellal",
+        "ville": "Béni Mellal",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "بني ملال",
@@ -1361,6 +1586,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_076",
+        "nom": "COAPH Fquih Ben Salah",
+        "ville": "Fquih Ben Salah",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "الفقيه بن صالح",
@@ -1379,6 +1607,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_077",
+        "nom": "COAPH Mrirt",
+        "ville": "Mrirt",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "خنيفرة",
@@ -1397,6 +1628,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_078",
+        "nom": "COAPH Khénifra",
+        "ville": "Khénifra",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "خنيفرة",
@@ -1415,6 +1649,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_079",
+        "nom": "COAPH Azilal",
+        "ville": "Azilal",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "ازيلال",
@@ -1433,6 +1670,9 @@
         ]
       },
       "properties": {
+        "id_centre": "COAPH_080",
+        "nom": "COAPH Khouribga",
+        "ville": "Khouribga",
         "region_ar": "بني ملال-خنيفرة",
         "region_fr": "Béni Mellal-Khénifra",
         "province_ar": "خريبكة",

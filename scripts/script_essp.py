@@ -6,7 +6,7 @@ geo = Nominatim(user_agent="bla_hwajez")
 geocode = RateLimiter(geo.geocode, min_delay_seconds=1)
 cles = ["Commune", "Province/Délégation"]
 
-df = pd.read_excel("Downloads/essp-2025.xlsx")
+df = pd.read_excel("raw/essp-2025.xlsx")
 df = df.drop([0, 1, 2], axis=0)
 df = df.drop(columns=["Unnamed: 5", "Unnamed: 6", "Unnamed: 7", "Unnamed: 8"])
 df.rename(columns={"Unnamed: 0": "Région",
@@ -16,7 +16,7 @@ df.rename(columns={"Unnamed: 0": "Région",
                    "Unnamed: 4": "Catégorie"}, inplace=True)
 df = df.drop(3, axis=0)
 df = df.reset_index(drop=True)
-df.to_csv("Downloads/essp-cleaned-2025.csv")
+df.to_csv("processed/essp-cleaned-2025.csv")
 
 communes = df[cles].drop_duplicates().copy()
 communes["Adresse"] = communes["Commune"] + ", " + communes["Province/Délégation"] + ", Maroc"
@@ -40,4 +40,4 @@ df["Latitude"] = df["Latitude"].fillna(df["Lat2"])
 df["Longitude"] = df["Longitude"].fillna(df["Lon2"])
 df = df.drop(columns=["Lat2", "Lon2"])
 
-df.to_excel("Downloads/essp_geocodes.xlsx", index=False)
+df.to_excel("processed/essp_geocodes.xlsx", index=False)

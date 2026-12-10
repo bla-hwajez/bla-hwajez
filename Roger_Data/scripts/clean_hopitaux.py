@@ -40,6 +40,21 @@ df = df.drop_duplicates(
     keep="first"
 )
 
+# Position GPS : celle de la commune dans le fichier ESSP (même ministère, mêmes noms)
+def cle(province, commune):
+    texte = f"{province}|{commune}".replace("(Mun.)", "").replace("(Arrond.)", "")
+    texte = unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode()
+    return " ".join(texte.lower().split())
+
+essp = pd.read_excel(BASE_DIR.parent / "processed" / "essp_geocodes.xlsx")
+essp["cle"] = [cle(p, c) for p, c in zip(essp["Province/Délégation"], essp["Commune"])]
+positions = essp.drop_duplicates("cle").set_index("cle")[["Latitude", "Longitude"]]
+
+df["cle"] = [cle(p, c) for p, c in zip(df["province"], df["commune"])]
+df = df.join(positions, on="cle").drop(columns="cle")
+df = df.rename(columns={"Latitude": "latitude", "Longitude": "longitude"})
+print("Hôpitaux sans position :", df["latitude"].isna().sum())
+
 # Export CSV
 output_file.parent.mkdir(parents=True, exist_ok=True)
 

@@ -21,6 +21,10 @@ effectifs = pd.read_csv(
     PROCESSED / "effectifs_estimes_handicap_region.csv"
 )
 
+# Centres COAPH (Hasnae) et ESSP (Ihab)
+coaph = pd.read_csv(BASE_DIR.parent / "processed" / "coaph_final.csv")
+essp = pd.read_excel(BASE_DIR.parent / "processed" / "essp_geocodes.xlsx")
+
 
 # ==================================================
 # 3. Harmonisation des noms des régions
@@ -28,6 +32,7 @@ effectifs = pd.read_csv(
 
 correspondances = {
     "Tanger-Tetouan-Al Hoceima": "Tanger-Tétouan-Al Hoceima",
+    "Tanger-Tétouan-Al Hoceïma": "Tanger-Tétouan-Al Hoceima",
     "Laayoune-Sakia El Hamra": "Laâyoune-Sakia El Hamra",
     "Eddakhla-Oued Eddahab": "Dakhla-Oued Ed-Dahab"
 }
@@ -35,6 +40,11 @@ correspondances = {
 hopitaux["region"] = hopitaux["region"].replace(correspondances)
 rgph["region"] = rgph["region"].replace(correspondances)
 effectifs["region"] = effectifs["region"].replace(correspondances)
+
+nb_centres = pd.DataFrame({
+    "nombre_coaph": coaph["region_fr"].replace(correspondances).value_counts(),
+    "nombre_essp": essp["Région"].replace(correspondances).value_counts(),
+})
 
 
 # ==================================================
@@ -60,6 +70,17 @@ fusion = pd.merge(
     indicator="fusion_effectifs",
     validate="one_to_one"
 )
+
+
+# Ajout du nombre de centres COAPH et ESSP
+fusion = fusion.merge(nb_centres, left_on="region", right_index=True, how="left")
+
+if fusion[["nombre_coaph", "nombre_essp"]].isnull().any().any():
+    raise ValueError("Régions sans centres COAPH ou ESSP : vérifier les noms.")
+
+fusion["psh_par_coaph"] = (
+    fusion["effectif_estime_handicap"] / fusion["nombre_coaph"]
+).round().astype(int)
 
 
 # ==================================================
