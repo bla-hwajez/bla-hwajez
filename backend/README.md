@@ -25,6 +25,11 @@ Tests : `pytest`
 | `GET /centres/proches?lat=&lon=&type=&limite=&rayon_km=` | Centres triés par distance depuis une position GPS |
 | `GET /centres/proches?lieu=&type=&limite=` | Pareil, depuis un nom de lieu (« ana f azilal ») |
 | `GET /lieux/chercher?q=` | Trouve la province ou la commune dans un texte |
+| `GET /tableau-de-bord/national` | Chiffres HCP, nombre de centres, méthode du score, sources |
+| `GET /tableau-de-bord/regions` | Les 12 régions triées par priorité, tous les indicateurs |
+| `GET /tableau-de-bord/regions/{iso}` | Une région (ex. `MA-05`) |
+| `GET /tableau-de-bord/carte/regions` | GeoJSON des régions avec les indicateurs (carte choroplèthe) |
+| `GET /tableau-de-bord/carte/centres?type=&region=` | GeoJSON des centres (points) |
 | `GET /centres?type=&region=&province=` | Liste filtrée |
 | `GET /centres/{id}` | Un centre (ex. `COAPH_004`) |
 
@@ -64,6 +69,16 @@ Réponse de `/lieux/chercher` :
 
 Les noms écrits en arabe ne sont pas encore reconnus.
 
+## Pour la branche frontend
+
+- Carte : `/tableau-de-bord/carte/regions` donne les 12 régions avec `score_priorite`, `niveau_priorite`,
+  prévalences, nombre de centres... dans `properties`. Avec Leaflet : `L.geoJSON(data, {style: f => ...})`.
+- Points : `/tableau-de-bord/carte/centres?type=coaph` (80 points). Sans filtre : 3 512 points, prévoir un regroupement (markercluster).
+- Classement et graphiques : `/tableau-de-bord/regions`.
+- Encadré « chiffres clés » et mentions des sources : `/tableau-de-bord/national`.
+- Le nombre de centres par région est recompté depuis `processed/centres.csv`, donc la carte et le tableau donnent les mêmes chiffres.
+- Le score de priorité est exploratoire et relatif aux 12 régions : la méthode est dans `/tableau-de-bord/national` (`methode_score`), à afficher.
+
 ## Pour la branche whatsapp
 
 - Si l'utilisateur écrit sa ville au lieu d'envoyer sa position : `/centres/proches?lieu=<son message>&type=coaph`.
@@ -85,5 +100,7 @@ backend/
     routes/lieux.py    # route de recherche de lieu
     services/centres.py# chargement du CSV, haversine, filtres
     services/lieux.py  # reconnaissance des provinces et communes dans un texte
+    routes/tableau.py  # routes du tableau de bord
+    services/tableau.py# lecture de Roger_Data/processed et data/ref, GeoJSON enrichi
   tests/
 ```
