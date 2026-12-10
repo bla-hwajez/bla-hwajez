@@ -8,7 +8,7 @@
 - RAG : `kb/fiches/` et `kb/liens.csv`
 - Pitch : `processed/chiffres_pitch.md`
 
-Les noms de régions dans les fichiers de Roger sont écrits sans tréma (Al Hoceima). Pour les relier aux cartes, passer les deux côtés par `normalize()` de `scripts/utils.py`.
+Les noms de régions sont les mêmes partout que dans `data/ref/regions.csv`.
 
 ## Colonnes de centres.csv
 

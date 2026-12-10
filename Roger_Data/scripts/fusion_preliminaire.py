@@ -31,8 +31,8 @@ essp = pd.read_excel(BASE_DIR.parent / "processed" / "essp_geocodes.xlsx")
 # ==================================================
 
 correspondances = {
-    "Tanger-Tetouan-Al Hoceima": "Tanger-Tétouan-Al Hoceima",
-    "Tanger-Tétouan-Al Hoceïma": "Tanger-Tétouan-Al Hoceima",
+    "Tanger-Tetouan-Al Hoceima": "Tanger-Tétouan-Al Hoceïma",
+    "Tanger-Tétouan-Al Hoceima": "Tanger-Tétouan-Al Hoceïma",
     "Laayoune-Sakia El Hamra": "Laâyoune-Sakia El Hamra",
     "Eddakhla-Oued Eddahab": "Dakhla-Oued Ed-Dahab"
 }
