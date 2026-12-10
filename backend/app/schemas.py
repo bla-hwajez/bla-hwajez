@@ -26,7 +26,17 @@ class CentreProche(Centre):
     distance_km: float
 
 
+class Lieu(BaseModel):
+    nom: str
+    niveau: Literal["province", "commune"]
+    province: str
+    region: str
+    latitude: float
+    longitude: float
+
+
 class ReponseProches(BaseModel):
     position: dict
+    lieu: Optional[Lieu] = None  # rempli seulement si la recherche s'est faite par nom
     nombre: int
     centres: list[CentreProche]

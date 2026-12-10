@@ -17,12 +17,14 @@ Documentation interactive : http://localhost:8000/docs
 
 Tests : `pytest`
 
-## Routes (étape 1)
+## Routes
 
 | Route | Rôle |
 |---|---|
 | `GET /health` | Vérifie que l'API tourne et que le CSV est chargé |
-| `GET /centres/proches?lat=&lon=&type=&limite=&rayon_km=` | Centres triés par distance |
+| `GET /centres/proches?lat=&lon=&type=&limite=&rayon_km=` | Centres triés par distance depuis une position GPS |
+| `GET /centres/proches?lieu=&type=&limite=` | Pareil, depuis un nom de lieu (« ana f azilal ») |
+| `GET /lieux/chercher?q=` | Trouve la province ou la commune dans un texte |
 | `GET /centres?type=&region=&province=` | Liste filtrée |
 | `GET /centres/{id}` | Un centre (ex. `COAPH_004`) |
 
@@ -45,7 +47,26 @@ Exemple : `GET /centres/proches?lat=31.96&lon=-6.57&type=coaph&limite=1`
 }
 ```
 
+## Recherche par nom de lieu
+
+`/lieux/chercher` et `/centres/proches?lieu=` reconnaissent :
+- les 75 provinces et préfectures de `data/ref/provinces.csv`, avec les variantes de `alias.csv` ;
+- quelques écritures darija (`casa`, `bni mlal`, `rbat`, `tanja`, `mrakch`...), dans `ALIAS_DARIJA` de `app/services/lieux.py` ;
+- les 1 534 communes de `centres.csv` (position = moyenne de leurs centres) ;
+- un nom dans une phrase (« ana f azilal », « je suis à Tiznit ») et les petites fautes (« Azilale », « Ouarzazat »).
+
+Réponse de `/lieux/chercher` :
+- `trouve: true` : `lieu` contient `nom`, `niveau` (province ou commune), `province`, `region`, `latitude`, `longitude` ;
+- `trouve: false` avec des `candidats` : plusieurs communes ont ce nom, il faut demander la province ;
+- `trouve: false` sans candidats : lieu inconnu, il faut demander la localisation WhatsApp.
+
+`/centres/proches?lieu=` renvoie 404 si le lieu est introuvable ou ambigu. Si `lat`/`lon` et `lieu` sont donnés tous les deux, le GPS est utilisé.
+
+Les noms écrits en arabe ne sont pas encore reconnus.
+
 ## Pour la branche whatsapp
+
+- Si l'utilisateur écrit sa ville au lieu d'envoyer sa position : `/centres/proches?lieu=<son message>&type=coaph`.
 
 - Appeler `/centres/proches` avec la latitude/longitude reçue dans le message de localisation.
 - `telephone` et `adresse` n'existent que pour les COAPH (et le COAPH de Khénifra n'a pas de numéro) : ils valent `null` sinon.
@@ -60,7 +81,9 @@ backend/
     main.py            # création de l'app, CORS, chargement au démarrage
     config.py          # chemins (CENTRES_CSV modifiable par variable d'environnement)
     schemas.py         # format des réponses (contrat avec whatsapp et frontend)
-    routes/centres.py  # routes HTTP
+    routes/centres.py  # routes des centres
+    routes/lieux.py    # route de recherche de lieu
     services/centres.py# chargement du CSV, haversine, filtres
+    services/lieux.py  # reconnaissance des provinces et communes dans un texte
   tests/
 ```

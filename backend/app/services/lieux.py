@@ -1,0 +1,130 @@
+"""Trouver un lieu (province ou commune) à partir d'un texte libre : « Azilal », « ana f bni mlal »...
+
+Sources : data/ref/provinces.csv (+ alias.csv) et les communes de processed/centres.csv.
+Ordre de recherche : nom exact du texte entier, puis groupe de mots exact dans le texte,
+puis nom proche (fautes de frappe), toujours en préférant les provinces aux communes.
+"""
+import difflib
+import re
+from functools import lru_cache
+from typing import Optional
+
+import pandas as pd
+from unidecode import unidecode
+
+from app.config import ALIAS_CSV, PROVINCES_CSV
+from app.services.centres import get_centres
+
+SEUIL_PROVINCE = 0.8   # nom proche (faute de frappe) : en dessous, ce n'est pas le même nom
+SEUIL_COMMUNE = 0.88   # plus strict : 1 500 communes, beaucoup de noms qui se ressemblent
+
+# Débuts de noms très fréquents : seuls, ils ne désignent aucun lieu (« ana f sidi »)
+MOTS_GENERIQUES = {"sidi", "oulad", "ouled", "ait", "ain", "had", "beni", "bni", "sebt",
+                   "tnine", "jemaa", "souk", "dar", "ras", "el", "al", "moulay", "lalla",
+                   "bir", "oued", "tleta", "arbaa", "khemis", "zaouia", "zaouiat", "douar"}
+
+# Écritures courantes en darija / abréviations, en plus de data/ref/alias.csv
+ALIAS_DARIJA = {
+    "casa": "casablanca", "dar lbida": "casablanca", "dar el beida": "casablanca",
+    "bni mlal": "beni mellal", "beni mlal": "beni mellal",
+    "mrakch": "marrakech", "marrakesh": "marrakech",
+    "fas": "fes", "fez": "fes", "meknas": "meknes",
+    "tanja": "tanger assilah", "tangier": "tanger assilah",
+    "rbat": "rabat", "sla": "sale", "temara": "skhirate temara",
+    "titwan": "tetouan", "tetuan": "tetouan", "laayoun": "laayoune",
+    "oujda": "oujda angad", "agadir": "agadir ida outanane",
+    "mohammedia": "mohammedia", "lmohammedia": "mohammedia",
+}
+
+# Mots à ignorer quand on cherche un groupe de mots dans une phrase
+MOTS_VIDES = {"ana", "f", "fi", "fe", "a", "de", "du", "la", "le", "les", "je", "suis",
+              "j", "habite", "nskn", "kansken", "saken", "sakna", "men", "mn", "dyal",
+              "ville", "province", "region", "commune", "a", "en", "au", "b", "l"}
+
+
+def normaliser(s: str) -> str:
+    """Même règle que scripts/utils.py : minuscules, sans accents ni ponctuation."""
+    return re.sub(r"[^a-z0-9]+", " ", unidecode(str(s)).lower()).strip()
+
+
+@lru_cache(maxsize=1)
+def index_lieux() -> tuple[dict, dict]:
+    """Renvoie (provinces, communes) : nom normalisé -> liste de lieux."""
+    prov = pd.read_csv(PROVINCES_CSV, encoding="utf-8-sig")
+    provinces: dict[str, list[dict]] = {}
+    for r in prov.itertuples():
+        lieu = {"nom": r.nom, "niveau": "province", "province": r.nom, "region": r.region,
+                "latitude": float(r.lat), "longitude": float(r.lon)}
+        provinces.setdefault(r.nom_norm, []).append(lieu)
+
+    # alias : variantes d'écriture qui pointent vers une province existante
+    alias = pd.read_csv(ALIAS_CSV, encoding="utf-8-sig")
+    paires = list(zip(alias["alias"], alias["nom_norm"])) + list(ALIAS_DARIJA.items())
+    for a, cible in paires:
+        a = normaliser(a)
+        if cible in provinces and a not in provinces:
+            provinces[a] = provinces[cible]
+
+    # communes : position = moyenne des centres de la commune (une entrée par province)
+    df = get_centres()
+    df = df[df["precision_gps"] != "province"]  # les 8 ESSP placés au centre de leur province
+    communes: dict[str, list[dict]] = {}
+    for (commune, province, region), g in df.groupby(["commune", "province", "region"]):
+        communes.setdefault(normaliser(commune), []).append({
+            "nom": commune, "niveau": "commune", "province": province, "region": region,
+            "latitude": round(float(g["latitude"].mean()), 6),
+            "longitude": round(float(g["longitude"].mean()), 6),
+        })
+    return provinces, communes
+
+
+def _groupes_de_mots(texte: str) -> list[str]:
+    """Tous les groupes de mots consécutifs, les plus longs d'abord (« sidi bennour » avant « sidi »)."""
+    mots = texte.split()
+    groupes = [" ".join(mots[i:j]) for i in range(len(mots)) for j in range(i + 1, len(mots) + 1)]
+    groupes = [g for g in groupes
+               if g not in MOTS_VIDES and g not in MOTS_GENERIQUES and len(g) >= 3]
+    return sorted(set(groupes), key=lambda g: (-len(g.split()), -len(g)))
+
+
+def chercher_lieu(texte: str) -> dict:
+    """Renvoie {"trouve": bool, "lieu": dict|None, "candidats": [...], "methode": str}."""
+    provinces, communes = index_lieux()
+    q = normaliser(texte)
+    vide = {"trouve": False, "lieu": None, "candidats": [], "methode": None, "requete": q}
+    if not q:
+        return vide
+
+    def resultat(lieux: list[dict], methode: str) -> dict:
+        # Plusieurs communes du même nom dans des provinces différentes : on demande à l'utilisateur
+        if len(lieux) > 1:
+            return {"trouve": False, "lieu": None, "candidats": lieux, "methode": methode, "requete": q}
+        return {"trouve": True, "lieu": lieux[0], "candidats": [], "methode": methode, "requete": q}
+
+    # 1. Le texte entier est un nom connu
+    for index in (provinces, communes):
+        if q in index:
+            return resultat(index[q], "exact")
+
+    # 2. Un groupe de mots du texte est un nom connu (« ana f azilal »)
+    groupes = _groupes_de_mots(q)
+    for g in groupes:
+        for index in (provinces, communes):
+            if g in index:
+                return resultat(index[g], "dans_le_texte")
+
+    # 3. Nom proche (faute de frappe) : provinces d'abord, puis communes
+    candidats_flous = [g for g in [q] + groupes if len(g) >= 5 and g not in MOTS_GENERIQUES]
+    for index, seuil in ((provinces, SEUIL_PROVINCE), (communes, SEUIL_COMMUNE)):
+        meilleur, score = None, 0.0
+        for g in candidats_flous:
+            for nom in difflib.get_close_matches(g, index.keys(), n=1, cutoff=seuil):
+                s = difflib.SequenceMatcher(None, g, nom).ratio()
+                if s > score:
+                    meilleur, score = nom, s
+        if meilleur:
+            r = resultat(index[meilleur], "approche")
+            r["score"] = round(score, 2)
+            return r
+
+    return vide

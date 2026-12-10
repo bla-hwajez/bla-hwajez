@@ -6,6 +6,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 
 CENTRES_CSV = Path(os.getenv("CENTRES_CSV", RACINE / "processed" / "centres.csv"))
+PROVINCES_CSV = RACINE / "data" / "ref" / "provinces.csv"
+ALIAS_CSV = RACINE / "data" / "ref" / "alias.csv"
 
 TYPES_CENTRES = ("coaph", "essp", "hopital")
 LIMITE_PAR_DEFAUT = 3
