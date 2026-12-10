@@ -1,6 +1,6 @@
-"""Génère kb/liens.csv (liens officiels + centres COAPH) à partir de processed/coaph_final.csv.
+"""Génère kb/liens.csv (liens officiels + centres COAPH) à partir de processed/centres.csv.
 
-Usage : python scripts/generer_liens.py [--coaph processed/coaph_final.csv] [--sortie kb/liens.csv]
+Usage : python scripts/generer_liens.py [--centres processed/centres.csv] [--sortie kb/liens.csv]
 """
 import argparse
 import csv
@@ -27,13 +27,13 @@ LIENS_OFFICIELS = [
 
 COLONNES = ["id", "type", "nom", "region", "province", "adresse", "telephone",
             "url", "latitude", "longitude", "fiche", "source", "remarque"]
-COLONNES_COAPH = {"region_fr", "province_fr", "adresse_ar", "telephone", "Latitude", "Longitude"}
+COLONNES_CENTRES = {"id", "type", "nom", "region", "province", "commune", "adresse", "telephone", "latitude", "longitude"}
 
 
 def lignes_coaph(centres):
     nb_par_tel = Counter(c["telephone"] for c in centres if c.get("telephone"))
     lignes = []
-    for i, c in enumerate(centres, start=1):
+    for c in centres:
         tel = (c.get("telephone") or "").strip()
         if not tel:
             remarque = "téléphone absent de la source"
@@ -42,17 +42,16 @@ def lignes_coaph(centres):
         else:
             remarque = ""
         lignes.append({
-            # même numérotation que coaph_pipeline.py tant que id_centre n'existe pas
-            "id": c.get("id_centre") or f"COAPH_{i:03d}",
+            "id": c["id"],
             "type": "coaph",
-            "nom": c.get("nom") or f"COAPH {c['province_fr'].strip()}",
-            "region": c["region_fr"],
-            "province": c["province_fr"],
-            "adresse": c["adresse_ar"],
+            "nom": c["nom"],
+            "region": c["region"],
+            "province": c["province"],
+            "adresse": c["adresse"],
             "telephone": tel,
             "url": "",
-            "latitude": c["Latitude"],
-            "longitude": c["Longitude"],
+            "latitude": c["latitude"],
+            "longitude": c["longitude"],
             "fiche": "attestation_handicap.md",
             "source": "data.gov.ma",
             "remarque": remarque,
@@ -62,20 +61,21 @@ def lignes_coaph(centres):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--coaph", default="processed/coaph_final.csv")
+    parser.add_argument("--centres", default="processed/centres.csv")
     parser.add_argument("--sortie", default="kb/liens.csv")
     args = parser.parse_args()
 
-    chemin = Path(args.coaph)
+    chemin = Path(args.centres)
     if not chemin.exists():
         print(f"Fichier introuvable : {chemin}")
         return 1
     with open(chemin, encoding="utf-8-sig", newline="") as f:
-        centres = list(csv.DictReader(f))
-    manquantes = COLONNES_COAPH - set(centres[0]) if centres else COLONNES_COAPH
+        tous = list(csv.DictReader(f))
+    manquantes = COLONNES_CENTRES - set(tous[0]) if tous else COLONNES_CENTRES
     if manquantes:
         print(f"Colonnes manquantes dans {chemin} : {sorted(manquantes)}")
         return 1
+    centres = [c for c in tous if c["type"] == "coaph"]
 
     lignes = [
         {"id": id_, "type": "lien_officiel", "nom": nom, "region": "", "province": "",
