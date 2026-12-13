@@ -21,7 +21,7 @@ effectifs = pd.read_csv(
     PROCESSED / "effectifs_estimes_handicap_region.csv"
 )
 
-# Centres COAPH (Hasnae) et ESSP (Ihab)
+# Centres COAPH et ESSP
 coaph = pd.read_csv(BASE_DIR.parent / "processed" / "coaph_final.csv")
 essp = pd.read_excel(BASE_DIR.parent / "processed" / "essp_geocodes.xlsx")
 
