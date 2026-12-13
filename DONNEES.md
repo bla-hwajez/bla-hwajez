@@ -5,7 +5,7 @@
 - Backend : `processed/centres.csv` (80 COAPH, 3 248 ESSP, 184 hôpitaux)
 - Carte : `processed/centres.geojson`, `data/ref/regions.geojson`, `data/ref/provinces.geojson`
 - Tableau de bord : `Roger_Data/processed/priorite_territoriale_region.csv` et `indicateurs_preliminaires_region.csv` (prévalences par milieu et par sexe)
-- RAG : `kb/fiches/` et `kb/liens.csv`
+- RAG : `kb/fiches/` (source, en français), `kb/darija/` (même contenu en darija, envoyé au modèle) et `kb/liens.csv`
 - Pitch : `processed/chiffres_pitch.md`
 
 Dans ces fichiers, les noms de régions et de provinces sont ceux de `data/ref/`. Les fichiers intermédiaires gardent l'écriture de leur source.
