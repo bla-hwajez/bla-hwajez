@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bla-Hwajez | WhatsApp Simulator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e5ddd5;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+header {
+    flex: 0 0 auto;
+    background: #075e54;
+    color: white;
+    padding: 12px 18px;
+    text-align: center;
+}
+header h2 { margin: 0 0 4px; }
+header p { margin: 0; }
+#type {
+    flex: 0 0 auto;
+    display: block;
+    margin: 10px auto;
+}
+#chat {
+    width: min(650px, calc(100% - 24px));
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 8px auto;
+    background: #efeae2;
+    padding: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 10px;
+}
+
+.message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    max-width: 85%;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #d9fdd3;
+    margin-left: auto;
+}
+
+.bot {
+    background: white;
+    margin-right: auto;
+}
+
+.message a {
+    display: inline-block;
+    color: #075e54;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.message a:hover {
+    text-decoration: underline;
+}
+
+.controls {
+    flex: 0 0 auto;
+    width: min(670px, 100%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    background: #e5ddd5;
+}
+.control-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+.control-row input {
+    flex: 1;
+    min-width: 0;
+}
+#recordStatus {
+    text-align: center;
+    color: #075e54;
+    font-size: 13px;
+    min-height: 0;
+}
+#recordStatus:empty { display: none; }
+
+input, select, button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    background: #075e54;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#recordBtn.recording {
+    background: #c62828;
+}
+
+select {
+    display: block;
+    margin: 10px auto;
+}
+
+.listen-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #e7f3ef;
+    color: #075e54;
+    border: 1px solid #b7d8ce;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.listen-btn:hover {
+    background: #d5ebe3;
+}
+
+@media (max-width: 500px) {
+    #chat { padding: 12px; }
+    .control-row { gap: 6px; }
+    .control-row button { padding: 11px; }
+}
+
+/* Animation de réflexion */
+.typing {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 14px 18px;
+    color: #075e54;
+    font-size: 14px;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.typing-dots span {
+    width: 7px;
+    height: 7px;
+    background: #075e54;
+    border-radius: 50%;
+    animation: typing 1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Animation vocale */
+.voice-animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 8px auto;
+    height: 30px;
+}
+
+.voice-animation span {
+    width: 4px;
+    height: 10px;
+    background: #075e54;
+    border-radius: 5px;
+    animation: wave .7s infinite ease-in-out alternate;
+}
+
+.voice-animation span:nth-child(2) { animation-delay: .1s; }
+.voice-animation span:nth-child(3) { animation-delay: .2s; }
+.voice-animation span:nth-child(4) { animation-delay: .3s; }
+.voice-animation span:nth-child(5) { animation-delay: .4s; }
+
+@keyframes wave {
+    from { height: 6px; }
+    to { height: 25px; }
+}
+
+.recording-label {
+    color: #c62828;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>♿ Bla-Hwajez</h2>
+    <p>Assistant WhatsApp — Simulateur</p>
+</header>
+
+<select id="type">
+    <option value="coaph">Centres COAPH</option>
+    <option value="essp">Centres ESSP</option>
+    <option value="hopital">Hôpitaux</option>
+</select>
+
+<div id="chat">
+    <div class="message bot">
+        Salam ! مرحبا بك في Bla-Hwajez 👋
+        كيفاش نقدر نعاونك؟
+    </div>
+</div>
+
+<div class="controls">
+    <p id="recordStatus"></p>
+    <div class="control-row">
+        <input id="message" placeholder="Écris ton message...">
+        <button id="sendBtn" onclick="sendMessage()">Envoyer</button>
+        <button id="recordBtn" onclick="toggleRecording()">🎤</button>
+        <button id="locationBtn" onclick="sendLocation()">📍</button>
+    </div>
+</div>
+
+<script>
+
+const API_MESSAGE = "http://127.0.0.1:8000/assistant/message";
+const API_VOICE = "http://127.0.0.1:8000/assistant/voice";
+
+let mediaRecorder = null;
+let audioChunks = [];
+let audioStream = null;
+let isRecording = false;
+
+
+// AFFICHER UN MESSAGE
+
+function addMessage(text, sender) {
+
+    const chat = document.getElementById("chat");
+    const div = document.createElement("div");
+
+    div.className = "message " + sender;
+
+    const regex = /(\*[^*]+\*|https?:\/\/[^\s]+)/g;
+    const parts = text.split(regex);
+
+    parts.forEach(part => {
+
+        if (/^https?:\/\//.test(part)) {
+
+            const link = document.createElement("a");
+
+            link.href = part.replace(/&amp;/g, "&");
+            link.textContent = "📍 Voir sur Google Maps";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            div.appendChild(link);
+
+        } else if (/^\*[^*]+\*$/.test(part)) {
+
+            const strong = document.createElement("strong");
+            strong.textContent = part.slice(1, -1);
+
+            div.appendChild(strong);
+
+        } else {
+
+            div.appendChild(document.createTextNode(part));
+
+        }
+
+    });
+
+    // Ajouter un bouton de lecture aux réponses du bot
+if (sender === "bot" && text.trim()) {
+
+    const speakBtn = document.createElement("button");
+
+    speakBtn.className = "listen-btn";
+    speakBtn.textContent = "🔊 Écouter la réponse";
+
+    speakBtn.onclick = () => {
+        lireReponse(text, speakBtn);
+    };
+
+    div.appendChild(document.createElement("br"));
+    div.appendChild(speakBtn);
+}
+
+chat.appendChild(div);
+chat.scrollTop = chat.scrollHeight;
+
+    return div;
+}
+
+// SYNTHÈSE VOCALE (TEXT-TO-SPEECH)
+
+let lectureEnCours = false;
+let boutonLectureActif = null;
+
+function lireReponse(texte, bouton) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("La lecture vocale n'est pas disponible.");
+        return;
+    }
+
+    // Si une lecture est déjà en cours, arrêter
+    if (lectureEnCours && boutonLectureActif === bouton) {
+
+        window.speechSynthesis.cancel();
+
+        lectureEnCours = false;
+        boutonLectureActif = null;
+
+        bouton.textContent = "🔊 Écouter la réponse";
+        return;
+    }
+
+    // Arrêter toute lecture précédente
+    window.speechSynthesis.cancel();
+
+    const texteALire = texte
+        .replace(/https?:\/\/\S+/g, "")
+        .replace(/[*_#]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const utterance = new SpeechSynthesisUtterance(texteALire);
+
+    utterance.lang = "ar-MA";
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+
+    lectureEnCours = true;
+    boutonLectureActif = bouton;
+
+    bouton.textContent = "⏹ Arrêter la lecture";
+
+    utterance.onend = () => {
+        lectureEnCours = false;
+        boutonLectureActif = null;
+        bouton.textContent = "🔊 Écouter la réponse";
+    };
+
+    utterance.onerror = () => {
+        lectureEnCours = false;
+        boutonLectureActif = null;
+        bouton.textContent = "🔊 Réessayer";
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+
+// ENVOI D'UN MESSAGE TEXTE
+
+async function sendMessage() {
+
+    const input = document.getElementById("message");
+    const texte = input.value.trim();
+
+    if (!texte) return;
+
+    addMessage(texte, "user");
+
+    input.value = "";
+
+    await callBackend({ texte });
+}
+
+
+// PARTAGE DE POSITION GPS
+
+async function sendLocation() {
+
+    if (!navigator.geolocation) {
+
+        addMessage(
+            "الموقع الجغرافي ما متوفرش فهاد الجهاز.",
+            "bot"
+        );
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        async position => {
+
+            addMessage("📍 Position partagée", "user");
+
+            await callBackend({
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude
+            });
+
+        },
+
+        () => {
+
+            addMessage(
+                "ما قدرناش نحددو الموقع ديالك. تأكد من السماح باستعمال الموقع.",
+                "bot"
+            );
+
+        }
+
+    );
+}
+
+
+function setButtonsDisabled(disabled) {
+    document.getElementById("sendBtn").disabled = disabled;
+    document.getElementById("recordBtn").disabled = disabled;
+    document.getElementById("locationBtn").disabled = disabled;
+}
+
+function attendreDeuxSecondes(debut) {
+    const duree = performance.now() - debut;
+    const attente = Math.max(0, 2000 - duree);
+
+    return new Promise(resolve => setTimeout(resolve, attente));
+}
+
+function afficherReflexion(texte = "Bla-Hwajez كيفكر") {
+    const div = document.createElement("div");
+    div.className = "message bot typing";
+
+    div.innerHTML = `
+        <span>${texte}</span>
+        <div class="typing-dots">
+            <span></span><span></span><span></span>
+        </div>
+    `;
+
+    document.getElementById("chat").appendChild(div);
+    document.getElementById("chat").scrollTop =
+        document.getElementById("chat").scrollHeight;
+
+    return div;
+}
+
+// COMMUNICATION AVEC LE BACKEND TEXTE
+
+async function callBackend(data) {
+
+    const debut = performance.now();
+    const loading = afficherReflexion();
+
+    setButtonsDisabled(true);
+
+    try {
+
+        const response = await fetch(API_MESSAGE, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                ...data,
+
+                type_centre: document.getElementById("type").value
+
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Erreur HTTP " + response.status);
+        }
+
+        const result = await response.json();
+        await attendreDeuxSecondes(debut);
+
+        loading.remove();
+
+        addMessage(
+            result.message || "ما لقيناش جواب دابا.",
+            "bot"
+        );
+
+    } catch (error) {
+
+        loading.remove();
+
+        addMessage(
+            "وقع مشكل فالاتصال بالخادم. عاود حاول من فضلك.",
+            "bot"
+        );
+
+        console.error(error);
+
+    } finally {
+
+        setButtonsDisabled(false);
+
+    }
+}
+
+
+// ENREGISTREMENT VOCAL
+
+async function toggleRecording() {
+
+    const recordBtn = document.getElementById("recordBtn");
+    const status = document.getElementById("recordStatus");
+
+    if (isRecording) {
+
+        mediaRecorder.stop();
+
+        return;
+    }
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+        addMessage(
+            "الميكروفون ما متوفرش فهاد المتصفح.",
+            "bot"
+        );
+
+        return;
+    }
+
+    try {
+
+        audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioChunks = [];
+
+        let mimeType = "";
+
+        if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+            mimeType = "audio/webm;codecs=opus";
+        } else if (MediaRecorder.isTypeSupported("audio/ogg;codecs=opus")) {
+            mimeType = "audio/ogg;codecs=opus";
+        }
+
+        mediaRecorder = mimeType
+            ? new MediaRecorder(audioStream, { mimeType })
+            : new MediaRecorder(audioStream);
+
+        mediaRecorder.ondataavailable = event => {
+
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+
+        };
+
+        mediaRecorder.onstop = async () => {
+
+            // Réinitialiser l'état pour permettre un nouvel enregistrement
+            isRecording = false;
+
+            const audioBlob = new Blob(
+                audioChunks,
+                { type: mediaRecorder.mimeType }
+            );
+
+            // Libérer le microphone
+            if (audioStream) {
+                audioStream.getTracks().forEach(track => track.stop());
+            }
+
+            audioStream = null;
+            mediaRecorder = null;
+            audioChunks = [];
+
+            recordBtn.textContent = "🎤";
+            recordBtn.classList.remove("recording");
+
+            status.textContent = "";
+            await sendVoice(audioBlob);
+
+        };
+
+        mediaRecorder.start();
+
+        isRecording = true;
+
+        recordBtn.textContent = "⏹ Arrêter";
+        recordBtn.classList.add("recording");
+
+        status.innerHTML = `
+          <div class="recording-label">🔴 Je vous écoute...</div>
+          <div class="voice-animation">
+            <span></span><span></span><span></span>
+            <span></span><span></span>
+          </div>
+          <small>Parlez maintenant, puis appuyez sur arrêter.</small>
+        `;
+
+    } catch (error) {
+
+        console.error(error);
+
+        addMessage(
+            "تعذر تشغيل الميكروفون. تأكد من السماح باستعماله.",
+            "bot"
+        );
+
+    }
+
+}
+
+
+// ENVOI DU VOCAL AU BACKEND
+
+async function sendVoice(audioBlob) {
+
+    addMessage("🎤 صيفطتي رسالة صوتية", "user");
+    const debut = performance.now();
+    const loading = afficherReflexion("🎤 كنسمع للرسالة ديالك وكنعالجها");
+
+    setButtonsDisabled(true);
+
+    try {
+
+        const formData = new FormData();
+
+        let extension = "webm";
+
+        if (audioBlob.type.includes("ogg")) {
+            extension = "ogg";
+        } else if (audioBlob.type.includes("mp4")) {
+            extension = "mp4";
+        }
+
+        formData.append(
+            "audio",
+            audioBlob,
+            "message_vocal." + extension
+        );
+
+        formData.append(
+            "type_centre",
+            document.getElementById("type").value
+        );
+
+        const response = await fetch(API_VOICE, {
+
+            method: "POST",
+
+            body: formData
+
+        });
+
+        if (!response.ok) {
+
+            const error = await response.text();
+
+            throw new Error(error);
+
+        }
+
+        const result = await response.json();
+        await attendreDeuxSecondes(debut);
+
+        loading.remove();
+
+        if (result.transcription) {
+
+            addMessage(
+                "📝 Transcription :\n" + result.transcription,
+                "user"
+            );
+
+        }
+
+        addMessage(
+            result.message || "ما لقيناش جواب دابا.",
+            "bot"
+        );
+
+    } catch (error) {
+
+        loading.remove();
+
+        console.error(error);
+
+        addMessage(
+            "وقع مشكل فمعالجة الرسالة الصوتية. عاود حاول من فضلك.",
+            "bot"
+        );
+
+    } finally {
+
+        setButtonsDisabled(false);
+
+    }
+
+}
+
+
+// ENTRÉE CLAVIER
+
+document.getElementById("message").addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
