@@ -68,6 +68,9 @@ Réponse de `/lieux/chercher` :
 
 `/centres/proches?lieu=` renvoie 404 si le lieu est introuvable ou ambigu. Si `lat`/`lon` et `lieu` sont donnés tous les deux, le GPS est utilisé.
 
+Quand le texte contient une commune **et** sa province (« El Attaouia El Kelaâ des Sraghna »), c'est la commune qui est choisie, puisqu'elle est plus précise. La province sert alors à choisir la bonne commune si le nom existe à plusieurs endroits (« ajdir taza »).
+Les noms de communes sont ceux de `centres.csv` (ex. `Laattaouia`) : les écritures proches (« El Attaouia ») sont reconnues par correspondance approchée.
+
 Les noms écrits en arabe ne sont pas encore reconnus.
 
 ## Pour la branche frontend

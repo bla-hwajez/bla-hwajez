@@ -73,3 +73,10 @@ def test_entrees_invalides(corps):
 def test_azilal_distance_depuis_la_ville():
     r = envoyer(texte="ana f azilal", limite=1)
     assert r["centres"][0]["distance_km"] < 2
+
+
+def test_hopital_le_plus_proche_depuis_la_commune():
+    # El Attaouia n'a pas d'hôpital : celui de Tamallalt (20 km) est plus proche que ceux d'El Kelaâ (24 km)
+    r = envoyer(texte="El Attaouia El Kelaâ des Sraghna", type_centre="hopital", limite=2)
+    assert r["lieu"]["niveau"] == "commune"
+    assert r["centres"][0]["commune"] == "Tamallalt"

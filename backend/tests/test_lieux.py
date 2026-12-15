@@ -89,3 +89,27 @@ def test_province_placee_sur_sa_ville():
 def test_province_sans_ville_du_meme_nom():
     r = chercher_lieu("Chtouka Ait Baha")["lieu"]
     assert r["precision"] in {"province", "ville"}
+
+
+@pytest.mark.parametrize("texte,commune,province", [
+    ("El Attaouia El Kelaâ des Sraghna", "Laattaouia", "El Kelâat Es-Sraghna"),
+    ("El Attaouia", "Laattaouia", "El Kelâat Es-Sraghna"),
+    ("Tamallalt El Kelaâ des Sraghna", "Tamallalt", "El Kelâat Es-Sraghna"),
+    ("Demnate Azilal", "Demnate", "Azilal"),
+    ("ajdir taza", "Ajdir", "Taza"),   # la province lève l'ambiguïté
+])
+def test_commune_prioritaire_sur_province(texte, commune, province):
+    r = chercher_lieu(texte)
+    assert r["trouve"], r
+    assert r["lieu"]["niveau"] == "commune"
+    assert r["lieu"]["nom"] == commune and r["lieu"]["province"] == province
+
+
+def test_province_seule_reste_province():
+    assert chercher_lieu("El Kelaâ des Sraghna")["lieu"]["niveau"] == "province"
+    assert chercher_lieu("ana f azilal")["lieu"]["niveau"] == "province"
+
+
+def test_commune_dune_autre_province_ignoree():
+    r = chercher_lieu("Demnate Tiznit")
+    assert r["lieu"]["niveau"] == "province" and r["lieu"]["province"] == "Tiznit"

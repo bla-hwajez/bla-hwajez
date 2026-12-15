@@ -88,6 +88,14 @@ def _groupes_de_mots(texte: str) -> list[str]:
     return sorted(set(groupes), key=lambda g: (-len(g.split()), -len(g)))
 
 
+def _sans_article(g: str) -> str:
+    """« el attaouia » -> « attaouia » : les données écrivent parfois sans l'article (Laattaouia)."""
+    mots = g.split()
+    while len(mots) > 1 and mots[0] in {"el", "al", "l", "ech", "es", "en"}:
+        mots = mots[1:]
+    return " ".join(mots)
+
+
 def chercher_lieu(texte: str) -> dict:
     """Renvoie {"trouve": bool, "lieu": dict|None, "candidats": [...], "methode": str}."""
     provinces, communes = index_lieux()
@@ -123,10 +131,42 @@ def chercher_lieu(texte: str) -> dict:
 
     # 2. Un groupe de mots du texte est un nom connu (« ana f azilal »)
     groupes = _groupes_de_mots(q)
+
+    # 2a. Une province est nommée : on cherche d'abord une commune de CETTE province dans le texte.
+    #     « El Attaouia El Kelaâ des Sraghna » = commune d'El Attaouia, province d'El Kelâat Es-Sraghna.
+    #     La commune est plus précise que la province, même si son nom est plus court.
+    g_prov = next((g for g in groupes if g in provinces), None)
+    if g_prov:
+        nom_prov = provinces[g_prov][0]["province"]
+        # on ignore les groupes qui font partie du nom de la province lui-même
+        reste = [g for g in groupes if g not in g_prov and g_prov not in g]
+        trouvees, methode, cle, score = [], None, "", None
+        for g in reste:                                    # nom exact
+            if g in communes:
+                trouvees, methode, cle = communes[g], "dans_le_texte", g
+                break
+        if not trouvees:                                   # nom approché (« el attaouia » ~ « laattaouia »)
+            for g in reste:
+                variantes = {g, _sans_article(g)}
+                for v in variantes:
+                    if len(v) < 5 or v in MOTS_GENERIQUES:
+                        continue
+                    for nom in difflib.get_close_matches(v, communes.keys(), n=1, cutoff=SEUIL_COMMUNE):
+                        sc = difflib.SequenceMatcher(None, v, nom).ratio()
+                        if score is None or sc > score:
+                            trouvees, methode, cle, score = communes[nom], "approche", nom, round(sc, 2)
+        dans_la_province = [c for c in trouvees if c["province"] == nom_prov]
+        if dans_la_province:
+            r = resultat(dans_la_province, methode, cle)
+            if score is not None:
+                r["score"] = score
+            return r
+        return resultat(provinces[g_prov], "dans_le_texte", g_prov)
+
+    # 2b. Pas de province : un nom de commune exact dans le texte
     for g in groupes:
-        for index in (provinces, communes):
-            if g in index:
-                return resultat(index[g], "dans_le_texte", g)
+        if g in communes:
+            return resultat(communes[g], "dans_le_texte", g)
 
     # 3. Nom proche (faute de frappe) : provinces d'abord, puis communes
     candidats_flous = [g for g in [q] + groupes if len(g) >= 5 and g not in MOTS_GENERIQUES]
