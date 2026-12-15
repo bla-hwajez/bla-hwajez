@@ -12,6 +12,30 @@ from app.services.lieux import chercher_lieu
 NB_CENTRES = 2
 
 
+def texte_de_recherche(commune: Optional[str], province: Optional[str], repli: Optional[str]) -> Optional[str]:
+    """Texte à donner à la recherche de lieu.
+
+    Gemini renvoie la commune et la province en lettres latines (« El Attaouia », « El Kelâat Es-Sraghna »).
+    On les utilise de préférence au message brut, écrit en arabe, que la recherche ne reconnaît pas.
+    Si Gemini n'a trouvé aucun lieu, on garde le message d'origine.
+    """
+    lieu = " ".join(x.strip() for x in (commune, province) if x and x.strip())
+    return lieu or repli
+
+
+def _chercher_centres(lat: float, lon: float, type_centre: str, limite: int) -> list[dict]:
+    """« sbitar » : l'hôpital le plus proche + les centres de santé (ESSP) les plus proches.
+
+    Les ESSP sont 18 fois plus nombreux que les hôpitaux : sans cette règle, ils prendraient
+    toute la liste. Les deux listes sont mélangées puis triées par distance.
+    """
+    if type_centre == "hopital":
+        hop = centres_proches(lat, lon, "hopital", 1)
+        essp = centres_proches(lat, lon, "essp", max(limite - len(hop), 0))
+        return sorted(hop + essp, key=lambda c: c["distance_km"])
+    return centres_proches(lat, lon, type_centre, limite)
+
+
 def repondre(texte: Optional[str], latitude: Optional[float], longitude: Optional[float],
              type_centre: str = "coaph", limite: int = NB_CENTRES) -> dict:
     lieu = None
@@ -28,7 +52,7 @@ def repondre(texte: Optional[str], latitude: Optional[float], longitude: Optiona
         lieu = r["lieu"]
         lat, lon = lieu["latitude"], lieu["longitude"]
 
-    centres = centres_proches(lat, lon, type_centre, limite)
+    centres = _chercher_centres(lat, lon, type_centre, limite)
     if not centres:
         return {"statut": "aucun_centre", "message": messages.aucun_centre(type_centre),
                 "lieu": lieu, "candidats": [], "centres": []}

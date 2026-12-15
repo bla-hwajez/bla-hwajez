@@ -75,8 +75,40 @@ def test_azilal_distance_depuis_la_ville():
     assert r["centres"][0]["distance_km"] < 2
 
 
-def test_hopital_le_plus_proche_depuis_la_commune():
-    # El Attaouia n'a pas d'hôpital : celui de Tamallalt (20 km) est plus proche que ceux d'El Kelaâ (24 km)
-    r = envoyer(texte="El Attaouia El Kelaâ des Sraghna", type_centre="hopital", limite=2)
+def test_sbitar_donne_hopital_et_essp():
+    # El Attaouia n'a pas d'hôpital : on voit son centre de santé (0 km) puis l'hôpital de Tamallalt (20 km)
+    r = envoyer(texte="El Attaouia El Kelâat Es-Sraghna", type_centre="hopital", limite=2)
     assert r["lieu"]["niveau"] == "commune"
-    assert r["centres"][0]["commune"] == "Tamallalt"
+    assert [c["type"] for c in r["centres"]] == ["essp", "hopital"]
+    assert r["centres"][1]["commune"] == "Tamallalt"
+    assert "المراكز الصحية" in r["message"]
+
+
+def test_sbitar_garde_toujours_un_hopital():
+    r = envoyer(latitude=31.96, longitude=-6.57, type_centre="hopital", limite=5)
+    types = [c["type"] for c in r["centres"]]
+    assert types.count("hopital") == 1 and types.count("essp") == 4
+    dists = [c["distance_km"] for c in r["centres"]]
+    assert dists == sorted(dists)
+
+
+def test_limite_1_donne_un_hopital():
+    assert envoyer(texte="bni mlal", type_centre="hopital", limite=1)["centres"][0]["type"] == "hopital"
+
+
+def test_coaph_et_essp_inchanges():
+    assert {c["type"] for c in envoyer(texte="azilal", type_centre="coaph")["centres"]} == {"coaph"}
+    assert {c["type"] for c in envoyer(texte="azilal", type_centre="essp", limite=3)["centres"]} == {"essp"}
+
+
+def test_route_centres_proches_reste_hopitaux_seulement():
+    r = client.get("/centres/proches", params={"lat": 31.96, "lon": -6.57, "type": "hopital", "limite": 5}).json()
+    assert {c["type"] for c in r["centres"]} == {"hopital"}
+
+
+def test_message_lieu_inconnu_demande_commune_et_province():
+    m = envoyer(texte="salam")["message"]
+    assert "الإقليم" in m and "الموقع" in m
+    # l'exemple donné dans le message doit être reconnu par la recherche
+    r = envoyer(texte="Demnate Azilal")
+    assert r["statut"] == "centres_trouves" and r["lieu"]["nom"] == "Demnate"

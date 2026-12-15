@@ -7,7 +7,7 @@ Les noms de lieux et de centres restent en lettres latines, comme dans les donn�
 NOMS_TYPES = {
     "coaph": "مراكز التوجيه ومساعدة الأشخاص في وضعية إعاقة (COAPH)",
     "essp": "المراكز الصحية",
-    "hopital": "السبيطارات",
+    "hopital": "السبيطارات والمراكز الصحية",
 }
 
 LIMITE_WHATSAPP = 1600  # Twilio coupe au-delà de 1 600 caractères
@@ -59,7 +59,8 @@ def aucun_centre(type_centre: str) -> str:
 def lieu_inconnu() -> str:
     return ("باش نعاونك نلقى أقرب مركز، قول ليا فين ساكن 🙏\n\n"
             "📍 صيفط ليا الموقع ديالك: كليكي على 📎 من بعد «الموقع»\n"
-            "✍️ ولا كتب سميت المدينة ولا الإقليم (مثلا: أزيلال، Azilal)")
+            "✍️ ولا كتب سميت الجماعة (ولا المدينة) و سميت الإقليم\n"
+            "مثلا: Demnate Azilal")
 
 
 def lieu_ambigu(candidats: list[dict]) -> str:
