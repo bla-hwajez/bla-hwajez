@@ -1,4 +1,4 @@
-﻿"""Compr├⌐hension d'un vocal en darija : transcription, correction, intention.
+"""Compréhension d'un vocal en darija : transcription, correction, intention.
 
 Utilisation :
     from comprehension_vocal import comprendre_vocal
@@ -7,7 +7,7 @@ Utilisation :
 Test en ligne de commande :
     python comprehension_vocal.py vocal.ogg
 
-N├⌐cessite la variable d'environnement GEMINI_API_KEY.
+Nécessite la variable d'environnement GEMINI_API_KEY.
 """
 import json
 import sys
@@ -21,48 +21,55 @@ from transcription import transcrire
 client = genai.Client()  # lit GEMINI_API_KEY
 MODELE = "gemini-3.5-flash-lite"
 
-PROMPT_CORRECTION = """Tu re├ºois la transcription automatique d'un vocal en darija marocaine.
-Elle contient des fautes : mots coup├⌐s, lettres en trop, lettres confondues
-(ex : ╪¿/┘ê, ╪«/╪║, ┘ä/┘å), et surtout des noms de lieux marocains mal ├⌐crits :
+PROMPT_CORRECTION = """Tu reçois la transcription automatique d'un vocal en darija marocaine.
+Elle contient des fautes : mots coupés, lettres en trop, lettres confondues
+(ex : ب/و, خ/غ, ل/ن), et surtout des noms de lieux marocains mal écrits :
 villes, provinces, communes et villages.
 
 Corrige le texte en darija, en lettres arabes, sans changer le sens et sans rien inventer.
 
 Pour les noms de lieux :
-- Corrige seulement l'orthographe du lieu que la personne a dit, puis ├⌐cris-le
-  en lettres latines dans le texte (ex : ┬½ ╪»┘à┘å╪º ╪¬ ┬╗ ΓåÆ Demnate).
-- Ne remplace JAMAIS un lieu par un autre lieu diff├⌐rent, m├¬me proche ou plus connu.
+- Corrige seulement l'orthographe du lieu que la personne a dit, puis écris-le
+  en lettres latines dans le texte (ex : « دمنا ت » → Demnate).
+- Ne remplace JAMAIS un lieu par un autre lieu différent, même proche ou plus connu.
 - Si la province est dite, cherche une commune de cette province qui ressemble au mot.
 - Si tu ne reconnais pas le lieu, recopie-le tel qu'il est transcrit.
 
-R├⌐ponds uniquement avec le texte corrig├⌐, sans explication.
+Réponds uniquement avec le texte corrigé, sans explication.
 
 Transcription : """
 
 PROMPT_INTENTION = """Tu analyses le message d'un utilisateur marocain (darija) qui
-s'adresse ├á un assistant pour les personnes en situation de handicap.
-D├⌐termine ce qu'il veut. R├⌐ponds uniquement en JSON :
+s'adresse à un assistant pour les personnes en situation de handicap.
+Détermine ce qu'il veut. Réponds uniquement en JSON :
 {
  "intention": "trouver_centre" | "droits_demarches" | "salutation" | "autre",
- "commune": la commune, ville ou village mentionn├⌐, en lettres latines, ou null,
- "province": la province ou pr├⌐fecture si elle est dite ou ├⌐vidente, ou null,
+ "commune": la commune, ville ou village mentionné, en lettres latines, ou null,
+ "province": la province ou préfecture si elle est dite ou évidente, ou null,
  "type_centre": "coaph" | "essp" | "hopital" | null,
- "question": la demande r├⌐sum├⌐e en une phrase en fran├ºais
+ "question": la demande résumée en une phrase en français,
+ "theme": le sujet de la demande en 2 à 4 mots en français (ex : "attestation de handicap", "transport adapté"),
+ "blocage": "refus" | "papier_manquant" | "attente" | "distance" | "autre" | null,
+ "enfant": true | false
 }
-R├¿gles :
-- Ex : ┬½ ana f Demnate ┬╗ ΓåÆ commune "Demnate", province "Azilal".
-- V├⌐rifie que la commune appartient bien ├á la province. Sinon, mets commune ├á null.
+Règles :
+- Ex : « ana f Demnate » → commune "Demnate", province "Azilal".
+- Vérifie que la commune appartient bien à la province. Sinon, mets commune à null.
 - Ne remplace jamais le lieu dit par un autre lieu.
-- S'il demande comment faire une d├⌐marche, c'est droits_demarches m├¬me s'il cite une ville.
-- type_centre : "hopital" s'il dit sbitar/h├┤pital, "coaph" s'il parle de handicap
+- S'il demande comment faire une démarche, c'est droits_demarches même s'il cite une ville.
+- type_centre : "hopital" s'il dit sbitar/hôpital, "coaph" s'il parle de handicap
   ou d'orientation, sinon null.
-- N'invente rien : si une info n'est pas dans le message ou pas s├╗re, mets null.
+- theme : le sujet, même si ce n'est pas un service connu.
+- blocage : seulement si la personne dit avoir eu un problème (refus, papier manquant,
+  attente sans réponse, centre trop loin), sinon null.
+- enfant : true si la demande concerne un enfant, sinon false.
+- N'invente rien : si une info n'est pas dans le message ou pas sûre, mets null.
 
 Message : """
 
 
 def appeler_gemini(prompt: str, config: dict, essais: int = 3) -> str:
-    """Appelle Gemini et r├⌐essaie si le service est surcharg├⌐."""
+    """Appelle Gemini et réessaie si le service est surchargé."""
     for i in range(essais):
         try:
             reponse = client.models.generate_content(
@@ -80,16 +87,16 @@ def corriger(texte: str) -> str:
 
 
 def extraire_intention(texte: str) -> dict:
-    """Dit ce que veut l'utilisateur : intention, lieu, type de centre, question."""
+    """Dit ce que veut l'utilisateur : intention, lieu, type de centre, question, thème, blocage."""
     config = {"response_mime_type": "application/json", "temperature": 0}
     return json.loads(appeler_gemini(PROMPT_INTENTION + texte, config))
 
 
 def comprendre_vocal(chemin_audio: str) -> dict:
-    """Vocal ΓåÆ texte brut ΓåÆ texte corrig├⌐ ΓåÆ intention.
+    """Vocal → texte brut → texte corrigé → intention.
 
     Renvoie un dict avec : brut, corrige, intention, commune, province,
-    type_centre, question.
+    type_centre, question, theme, blocage, enfant.
     """
     brut = transcrire(chemin_audio)
     corrige = corriger(brut)

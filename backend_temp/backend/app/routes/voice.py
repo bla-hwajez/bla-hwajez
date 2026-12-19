@@ -6,6 +6,7 @@ import traceback
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 
 from app.services.assistant import repondre
+from app.services.droits import enregistrer, repondre_droits_demarches
 
 # Importation du module de compréhension vocale
 PROJECT_ROOT = os.path.abspath(
@@ -60,6 +61,8 @@ async def recevoir_vocal(
             raise HTTPException(422, "Transcription vide")
 
         # 2. Routage selon l'intention détectée
+        droits = None
+
         if intention == "trouver_centre":
 
             type_detecte = resultat.get("type_centre") or type_centre
@@ -73,13 +76,7 @@ async def recevoir_vocal(
 
         elif intention == "droits_demarches":
 
-            reponse = {
-                "statut": "intention_non_prise_en_charge",
-                "message": (
-                    "سمح لينا، المعلومات المتعلقة بالوثائق والإجراءات "
-                    "مازال ما متوفراش عندنا. غادي نخدمو على توفيرها قريبا."
-                ),
-            }
+            reponse, droits = repondre_droits_demarches(texte, resultat.get("question"))
 
         else:
 
@@ -90,6 +87,8 @@ async def recevoir_vocal(
                     "عاود وضح لينا شنو محتاج."
                 ),
             }
+
+        enregistrer("vocal", resultat, reponse, texte, droits)
 
         # 3. Réponse complète
         return {
