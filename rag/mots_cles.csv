@@ -1,0 +1,149 @@
+fiche,mot,poids
+attestation_handicap,attestation,2
+attestation_handicap,attestation de handicap,3
+attestation_handicap,certificat de handicap,3
+attestation_handicap,latestation,2
+attestation_handicap,لاتيستاسيون,2
+attestation_handicap,شهادة الإعاقة,3
+attestation_handicap,شهادة,2
+attestation_handicap,chahada,2
+attestation_handicap,khadamaty,3
+attestation_handicap,خدماتي,3
+attestation_handicap,dossier medical,2
+attestation_handicap,الملف الطبي,2
+attestation_handicap,ملف طبي,2
+attestation_handicap,mot de passe,2
+attestation_handicap,code de verification,2
+attestation_handicap,code,1
+carte_reduction_train,train,3
+carte_reduction_train,tran,3
+carte_reduction_train,trane,3
+carte_reduction_train,التران,3
+carte_reduction_train,تران,3
+carte_reduction_train,الترين,3
+carte_reduction_train,القطار,3
+carte_reduction_train,قطار,3
+carte_reduction_train,oncf,3
+carte_reduction_train,billet,2
+carte_reduction_train,تذكرة,2
+carte_reduction_train,تذاكر,2
+carte_reduction_train,بيي,2
+carte_reduction_train,idmaj,3
+carte_reduction_train,إدماج,3
+carte_reduction_train,reduction,2
+carte_reduction_train,تخفيض,2
+carte_reduction_train,takhfid,2
+carte_reduction_train,voyager,1
+carte_reduction_train,نسافر,1
+carte_reduction_train,السفر,1
+carte_psh,carte de personne en situation de handicap,4
+carte_psh,carte psh,4
+carte_psh,carte handicap,3
+carte_psh,carte d handicap,3
+carte_psh,carte de handicap,3
+carte_psh,بطاقة الإعاقة,3
+carte_psh,بطاقة شخص في وضعية إعاقة,4
+carte_psh,لاكارط ديال الإعاقة,3
+carte_psh,لاكارط ديال لهونديكاب,3
+carte_psh,2.22.1075,4
+carte_psh,decret,1
+asd_rsu,asd,3
+asd_rsu,aide sociale directe,4
+asd_rsu,aide sociale,2
+asd_rsu,الدعم الاجتماعي المباشر,4
+asd_rsu,الدعم المباشر,3
+asd_rsu,الدعم,2
+asd_rsu,دعم,2
+asd_rsu,da3m,2
+asd_rsu,rsu,3
+asd_rsu,registre social,3
+asd_rsu,السجل الاجتماعي,3
+asd_rsu,rnp,3
+asd_rsu,السجل الوطني للسكان,3
+asd_rsu,allocation,2
+asd_rsu,المنحة,2
+asd_rsu,منحة,2
+asd_rsu,les flous,1
+asd_rsu,الفلوس,1
+asd_rsu,montant,1
+asd_rsu,dirham,1
+asd_rsu,درهم,1
+asd_rsu,recours,2
+asd_rsu,شكاية,2
+fonds_appui,fauteuil,3
+fonds_appui,fauteuil roulant,4
+fonds_appui,chaise roulante,4
+fonds_appui,كرسي متحرك,4
+fonds_appui,كرسي,2
+fonds_appui,kursi,2
+fonds_appui,appareil,2
+fonds_appui,appareillage,2
+fonds_appui,aide technique,4
+fonds_appui,aides techniques,4
+fonds_appui,المعينات التقنية,4
+fonds_appui,معينات,3
+fonds_appui,appareil auditif,4
+fonds_appui,sma3a,3
+fonds_appui,سماعة,3
+fonds_appui,prothese,3
+fonds_appui,بروتيز,3
+fonds_appui,canne,2
+fonds_appui,عكاز,2
+fonds_appui,fonds d appui,4
+fonds_appui,صندوق,2
+fonds_appui,entraide nationale,3
+fonds_appui,التعاون الوطني,3
+fonds_appui,agr,3
+fonds_appui,projet,1
+fonds_appui,مشروع,1
+fonds_appui,scolarisation,2
+fonds_appui,تمدرس,2
+fonds_appui,association,1
+fonds_appui,جمعية,1
+avantages,lunettes,2
+avantages,نظارات,2
+avantages,droits,2
+avantages,droit,1
+avantages,حقوق,2
+avantages,الحقوق,2
+avantages,avantages,3
+avantages,beneficier,3
+avantages,نستافد,3
+avantages,نستفد,3
+avantages,استفادة,3
+avantages,nstafed,3
+avantages,amo,3
+avantages,tadamon,3
+avantages,تضامن,3
+avantages,التغطية الصحية,3
+avantages,assurance,2
+avantages,تأمين,2
+avantages,ramed,3
+avantages,راميد,3
+avantages,travail,2
+avantages,emploi,2
+avantages,خدمة,2
+avantages,khedma,2
+avantages,concours,3
+avantages,مباراة,3
+avantages,وظيفة,2
+avantages,ecole,2
+avantages,مدرسة,2
+avantages,القراية,2
+avantages,lunetterie,2
+loi_cadre_97_13,loi,2
+loi_cadre_97_13,loi cadre,4
+loi_cadre_97_13,97 13,4
+loi_cadre_97_13,قانون,2
+loi_cadre_97_13,القانون الإطار,4
+loi_cadre_97_13,discrimination,3
+loi_cadre_97_13,تمييز,3
+loi_cadre_97_13,accessibilite,3
+loi_cadre_97_13,الولوجيات,3
+loi_cadre_97_13,ولوجيات,3
+loi_cadre_97_13,constitution,2
+loi_cadre_97_13,ما قبلو,3
+loi_cadre_97_13,رفضو,3
+loi_cadre_97_13,refuse,3
+loi_cadre_97_13,refus,3
+loi_cadre_97_13,ma qbloh,3
