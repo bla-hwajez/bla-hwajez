@@ -47,7 +47,10 @@ Détermine ce qu'il veut. Réponds uniquement en JSON :
  "commune": la commune, ville ou village mentionné, en lettres latines, ou null,
  "province": la province ou préfecture si elle est dite ou évidente, ou null,
  "type_centre": "coaph" | "essp" | "hopital" | null,
- "question": la demande résumée en une phrase en français
+ "question": la demande résumée en une phrase en français,
+ "theme": le sujet de la demande en 2 à 4 mots en français (ex : "attestation de handicap", "transport adapté"),
+ "blocage": "refus" | "papier_manquant" | "attente" | "distance" | "autre" | null,
+ "enfant": true | false
 }
 Règles :
 - Ex : « ana f Demnate » → commune "Demnate", province "Azilal".
@@ -56,6 +59,10 @@ Règles :
 - S'il demande comment faire une démarche, c'est droits_demarches même s'il cite une ville.
 - type_centre : "hopital" s'il dit sbitar/hôpital, "coaph" s'il parle de handicap
   ou d'orientation, sinon null.
+- theme : le sujet, même si ce n'est pas un service connu.
+- blocage : seulement si la personne dit avoir eu un problème (refus, papier manquant,
+  attente sans réponse, centre trop loin), sinon null.
+- enfant : true si la demande concerne un enfant, sinon false.
 - N'invente rien : si une info n'est pas dans le message ou pas sûre, mets null.
 
 Message : """
@@ -80,7 +87,7 @@ def corriger(texte: str) -> str:
 
 
 def extraire_intention(texte: str) -> dict:
-    """Dit ce que veut l'utilisateur : intention, lieu, type de centre, question."""
+    """Dit ce que veut l'utilisateur : intention, lieu, type de centre, question, thème, blocage."""
     config = {"response_mime_type": "application/json", "temperature": 0}
     return json.loads(appeler_gemini(PROMPT_INTENTION + texte, config))
 
@@ -89,7 +96,7 @@ def comprendre_vocal(chemin_audio: str) -> dict:
     """Vocal → texte brut → texte corrigé → intention.
 
     Renvoie un dict avec : brut, corrige, intention, commune, province,
-    type_centre, question.
+    type_centre, question, theme, blocage, enfant.
     """
     brut = transcrire(chemin_audio)
     corrige = corriger(brut)
