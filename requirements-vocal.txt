@@ -1,0 +1,7 @@
+# En plus de requirements.txt, pour les messages vocaux (Whisper darija).
+# Lourd : torch + le modèle amineouaki/whisper-medium-darija-combined (~1,5 Go, téléchargé au 1er vocal).
+-r requirements.txt
+transformers>=4.40
+torch
+librosa
+imageio-ffmpeg

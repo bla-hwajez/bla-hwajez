@@ -5,3 +5,7 @@ data/ref/*_brut.geojson
 data/ref/gadm_ancien/
 data/ref/carte_test.png
 data/ref/geocode_cache.json
+.env
+*.db
+tableau_de_bord/journal.db
+.pytest_cache/

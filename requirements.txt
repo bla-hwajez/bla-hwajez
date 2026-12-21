@@ -1,0 +1,12 @@
+# Le bot complet (texte, position, RAG, tableau de bord). Léger : pas de torch.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pandas>=2.0
+numpy>=1.26
+unidecode>=1.3
+google-genai>=1.0
+
+# Tests
+pytest>=8.0
+httpx>=0.27

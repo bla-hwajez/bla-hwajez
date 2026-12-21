@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bla Hwajez · Tableau de bord des besoins</title>
+<style>
+  :root {
+    --fond: #f4f6f9; --surface: #ffffff; --texte: #191919; --texte2: #5f6b7a; --bord: #e3e7ed;
+    --bleu: #257de0; --bleu-fonce: #0e3d7e; --orange: #f47230; --gris: #d9dee5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--texte); font-size: 14px; }
+  header { background: var(--bleu-fonce); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 650; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #c8d8f0; }
+  .commandes { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  .commandes select, .commandes button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #5f7fae; background: #fff; color: var(--texte); cursor: pointer; }
+  .commandes a { color: #fff; }
+  main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 40px; }
+  .bandeau { background: #fff7e6; border: 1px solid #f2d29b; color: #6b4a00; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+  .tuiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+  .tuile { background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; }
+  .tuile .v { font-size: 28px; font-weight: 700; color: var(--bleu-fonce); font-variant-numeric: tabular-nums; }
+  .tuile .l { font-size: 13px; color: var(--texte2); margin-top: 2px; }
+  section { background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  h3 { font-size: 14px; margin: 0 0 10px; }
+  .note { font-size: 12.5px; color: var(--texte2); margin: 0 0 14px; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .carte-zone { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+  .recos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .reco { border: 1px solid var(--bord); border-left: 4px solid var(--bleu); border-radius: 8px; padding: 12px 14px; }
+  .reco .type { font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--bleu); }
+  .reco .constat { margin: 6px 0; line-height: 1.45; }
+  .reco .action { font-size: 13px; color: var(--texte2); }
+  .reco .action b { color: var(--texte); }
+  .barres { display: grid; gap: 7px; }
+  .barre-ligne { display: grid; grid-template-columns: 190px 1fr 64px; gap: 10px; align-items: center; cursor: default; }
+  .barre-ligne .nom { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barre-ligne .piste { height: 14px; background: #f0f2f5; border-radius: 4px; overflow: hidden; }
+  .barre-ligne .rempli { height: 100%; border-radius: 0 4px 4px 0; }
+  .barre-ligne .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .sous { font-size: 12px; color: var(--texte2); grid-column: 1 / -1; margin-top: -4px; }
+  .onglets { display: inline-flex; border: 1px solid var(--bord); border-radius: 7px; overflow: hidden; margin-bottom: 10px; }
+  .onglets button { font: inherit; font-size: 12.5px; border: 0; background: #fff; padding: 6px 10px; cursor: pointer; color: var(--texte2); }
+  .onglets button.actif { background: var(--bleu-fonce); color: #fff; }
+  svg text { font-family: inherit; }
+  .region { stroke: #fff; stroke-width: 1.2; cursor: pointer; }
+  .region:hover, .region.choisie { stroke: var(--texte); stroke-width: 2; }
+  .legende { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--texte2); margin-top: 6px; flex-wrap: wrap; }
+  .legende span.c { width: 26px; height: 10px; border-radius: 2px; display: inline-block; }
+  .fiche h3 { font-size: 16px; margin-bottom: 4px; }
+  .fiche dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 10px 0 14px; }
+  .fiche dt { color: var(--texte2); font-size: 13px; }
+  .fiche dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .niveau { font-size: 12px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+  .eleve { background: #fde2e1; color: #9b1c1c; } .moyen { background: #fef3c7; color: #8a4b00; } .faible { background: #e3f4e8; color: #166534; }
+  #bulle { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 12.5px; padding: 7px 10px; border-radius: 6px; line-height: 1.45; display: none; z-index: 10; max-width: 260px; }
+  .vide { color: var(--texte2); font-size: 13px; padding: 8px 0; }
+  footer { font-size: 12px; color: var(--texte2); line-height: 1.6; }
+  footer h3 { font-size: 13px; color: var(--texte); margin-bottom: 4px; }
+  .marque { display: flex; align-items: center; gap: 12px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; letter-spacing: .02em; }
+  .badge.reel { background: #e3f4e8; color: #166534; } .badge.simule { background: #fff1d6; color: #8a4b00; } .badge.bot { background: #e6f0fc; color: #0e3d7e; }
+  .titre-section { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .lien { font: inherit; font-size: 12.5px; color: var(--bleu); background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
+  .contexte { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .contexte .tuile { border: 0; background: #f4f8fd; }
+  table.provinces { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.provinces th { text-align: left; font-size: 12px; color: var(--texte2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--bord); }
+  table.provinces td { padding: 7px 8px; border-bottom: 1px solid #eef1f5; }
+  table.provinces td.n, table.provinces th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .aucun { color: #9b1c1c; font-weight: 650; }
+  .reco .source { font-size: 11.5px; color: var(--texte2); margin-top: 6px; }
+  .lecture { font-size: 13px; background: #f4f8fd; border-radius: 6px; padding: 8px 12px; margin: 12px 0 0; line-height: 1.45; }
+  .lecture:empty { display: none; }
+  .lecture b { color: var(--bleu-fonce); }
+  .donut-zone { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .legende-donut { display: grid; gap: 8px; font-size: 13px; flex: 1; min-width: 200px; }
+  .legende-donut .item { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: start; }
+  .legende-donut .pastille { width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
+  .legende-donut .detail { grid-column: 2 / -1; font-size: 12px; color: var(--texte2); margin-top: -4px; }
+  #matrice { overflow-x: auto; }
+  table.matrice { min-width: 760px; border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 12.5px; table-layout: fixed; }
+  table.matrice th { font-weight: 600; color: var(--texte2); font-size: 11.5px; padding: 4px; text-align: center; vertical-align: bottom; }
+  table.matrice th.ligne { text-align: left; width: 170px; color: var(--texte); font-size: 13px; vertical-align: middle; }
+  table.matrice td { text-align: center; padding: 8px 2px; border-radius: 4px; font-variant-numeric: tabular-nums; cursor: default; }
+  table.matrice td.total { font-weight: 700; background: #f4f6f9; }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    header { background: #fff; color: var(--texte); border-bottom: 2px solid var(--bleu-fonce); padding: 10px 0; }
+    header p { color: var(--texte2); }
+    .commandes, .onglets, .lien { display: none !important; }
+    main { padding: 10px 0; max-width: none; }
+    section, .tuile, .bandeau { break-inside: avoid; }
+    .barre-ligne .rempli, .region, .badge, .tuile, .bandeau { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 900px) { .tuiles, .contexte { grid-template-columns: repeat(2, 1fr); } .deux, .carte-zone, .recos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+      <rect width="42" height="42" rx="10" fill="#ffffff"></rect>
+      <path d="M10 12h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H19l-6 5v-5h-3a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#257de0"></path>
+      <path d="M14 20h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path>
+      <circle cx="30" cy="20" r="2.2" fill="#f47230"></circle>
+    </svg>
+    <div>
+      <h1>Bla Hwajez · Tableau de bord des besoins</h1>
+      <p>Ce que demandent les personnes en situation de handicap et leurs familles, et où l'offre publique manque</p>
+    </div>
+  </div>
+  <div class="commandes">
+    <select id="source" onchange="charger()">
+      <option value="tout">Toutes les demandes</option>
+      <option value="reel">Demandes réelles</option>
+      <option value="demo">Démonstration</option>
+    </select>
+    <button onclick="charger()">Mettre à jour</button>
+    <button onclick="window.print()">Imprimer ou PDF</button>
+    <a href="/">Simulateur WhatsApp</a>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>La situation aujourd'hui <span class="badge reel">Données réelles</span></h2>
+    <p class="note">HCP (RGPH 2024) et liste officielle des COAPH sur data.gov.ma.</p>
+    <div class="contexte" id="contexte"></div>
+  </section>
+  <div class="bandeau" id="bandeau" hidden></div>
+  <h2 style="margin:4px 2px 10px">Ce que le bot entend <span class="badge" id="badgeBot"></span></h2>
+  <div class="tuiles" id="tuiles"></div>
+
+  <section>
+    <h2>À retenir</h2>
+    <p class="note">Calculé à partir des demandes reçues par le bot, croisées avec le HCP (RGPH 2024) et la liste officielle des centres. Chaque phrase se vérifie dans les graphiques ci-dessous.</p>
+    <div class="recos" id="recos"></div>
+  </section>
+
+  <section>
+    <div class="titre-section"><h2>1. Où la demande dépasse-t-elle l'offre ?</h2><button class="lien" onclick="exporter('regions')">Télécharger les régions (CSV)</button></div>
+    <p class="note">Cliquez sur une région pour voir sa fiche.</p>
+    <div class="carte-zone">
+      <div>
+        <div class="onglets" id="indicateurs"></div>
+        <svg id="carte" viewBox="0 0 520 560" width="100%" style="max-height:500px"></svg>
+        <div class="legende" id="legende"></div>
+      </div>
+      <div class="fiche" id="fiche"></div>
+    </div>
+    <h3 style="margin-top:22px">Offre et demande, région par région</h3>
+    <p class="note">En haut à droite : beaucoup de demandes et peu de COAPH pour les personnes concernées. Ce sont les régions où agir en premier.</p>
+    <svg id="nuage" viewBox="0 0 1180 380" width="100%"></svg>
+    <div class="titre-section" style="margin-top:22px">
+      <h3>Provinces où le COAPH est le plus loin <span class="badge reel">Distances réelles</span></h3>
+      <span>
+        <label style="font-size:12.5px;color:var(--texte2)"><input type="checkbox" id="sansCoaph" onchange="tableProvinces()"> Seulement les provinces sans COAPH</label>
+        <button class="lien" onclick="exporter('provinces')">Télécharger (CSV)</button>
+      </span>
+    </div>
+    <p class="note">Distance moyenne entre les centres de santé de la province, là où vivent les habitants, et le COAPH le plus proche. Les demandes viennent du bot.</p>
+    <table class="provinces" id="provinces"></table>
+  </section>
+
+  <section>
+    <h2>2. Quels services manquent, et où ?</h2>
+    <p class="note">Demandes auxquelles le bot n'a trouvé ni centre ni démarche officielle, par besoin et par région. Plus la case est foncée, plus il y a de demandes ; en gris, moins de 5 ; vide, aucune.</p>
+    <div id="matrice"></div>
+    <p class="lecture" id="lectureMatrice"></p>
+    <div class="deux" style="margin-top:22px">
+      <div>
+        <h3>Ce que les gens demandent</h3>
+        <div class="donut-zone"><svg id="donutIntentions" viewBox="0 0 200 200" width="190"></svg><div class="legende-donut" id="legendeIntentions"></div></div>
+        <p class="lecture" id="lectureIntentions"></p>
+      </div>
+      <div>
+        <h3>Services les plus demandés</h3>
+        <div class="barres" id="services"></div>
+        <p class="lecture" id="lectureServices"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Où les démarches bloquent-elles, et pourquoi ?</h2>
+    <p class="note">La personne dit avoir été refusée, qu'il lui manque un papier, qu'elle attend ou que c'est trop loin.</p>
+    <div class="deux">
+      <div>
+        <h3>Part des demandes bloquées, par cause</h3>
+        <div id="empile"></div>
+        <div class="legende" id="legendeEmpile"></div>
+        <p class="lecture" id="lectureEmpile"></p>
+      </div>
+      <div>
+        <h3>Causes des blocages et actions possibles</h3>
+        <div class="donut-zone"><svg id="donutCauses" viewBox="0 0 200 200" width="190"></svg><div class="legende-donut" id="legendeCauses"></div></div>
+        <p class="lecture" id="lectureCauses"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Qui demande, et quand ?</h2>
+    <div class="deux">
+      <div>
+        <h3>Demandes par semaine</h3>
+        <svg id="courbe" viewBox="0 0 560 220" width="100%"></svg>
+        <p class="lecture" id="lectureCourbe"></p>
+      </div>
+      <div>
+        <h3>Part des demandes pour un enfant</h3>
+        <svg id="sucettes" viewBox="0 0 560 318" width="100%"></svg>
+        <p class="lecture" id="lectureEnfants"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <footer>
+      <h3>Sources et méthode</h3>
+      Personnes en situation de handicap : HCP, « Les personnes en situation de handicap au Maroc », RGPH 2024 (mars 2026), effectifs estimés par région.
+      Centres : liste des COAPH, ESSP 2025 et hôpitaux 2025 (data.gov.ma). Limites des régions : OpenStreetMap.
+      Score de priorité de l'offre : 62,5 % le nombre de personnes en situation de handicap par COAPH et 37,5 % la prévalence du handicap en milieu rural, ramenés entre 0 et 100 sur les 12 régions. C'est un indicateur exploratoire, relatif aux 12 régions.<br>
+      Demandes : journal anonyme du bot, une ligne par message, sans numéro, sans nom et sans texte. Les nombres inférieurs à 5 ne sont pas affichés (loi 09-08).
+    </footer>
+  </section>
+</main>
+<div id="bulle"></div>
+<script>
+const SEQUENTIEL = ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#0e3d7e"];
+const CAUSES = {
+  attente: {nom: "Attente trop longue", couleur: "#257de0", action: "suivre les dossiers en attente et annoncer les délais"},
+  papier_manquant: {nom: "Papier manquant", couleur: "#f47230", action: "publier la liste complète des pièces, en darija"},
+  refus: {nom: "Refus", couleur: "#00b894", action: "expliquer les critères et la voie de recours"},
+  distance: {nom: "Trop loin", couleur: "#f2a600", action: "permettre le dépôt en ligne ou dans le centre le plus proche"},
+  autre: {nom: "Autre", couleur: "#ee7fac", action: "écouter les familles pour comprendre le blocage"},
+};
+const SERVICES = {
+  centre_coaph: "Trouver un COAPH", centre_essp: "Trouver un centre de santé", centre_hopital: "Trouver un hôpital",
+  attestation_handicap: "Attestation de handicap", carte_reduction_train: "Réduction train", carte_psh: "Carte handicap",
+  avantages: "Droits en général", asd_rsu: "Aide sociale directe", fonds_appui: "Appareillage",
+  loi_cadre_97_13: "Loi-cadre 97.13", droits: "Droits et démarches",
+};
+const INDICATEURS = {
+  demande: {nom: "Demandes pour 1 000 PSH", cle: "pour_1000_psh", format: v => fmt(v, 2)},
+  offre: {nom: "PSH par COAPH", cle: "psh_par_coaph", format: v => fmt(v)},
+  distance: {nom: "Distance moyenne au centre", cle: "distance_moyenne_km", format: v => fmt(v, 1) + " km"},
+};
+
+let donnees = {national: null, regions: [], demandes: null, carte: null, reelles: 0};
+let indicateur = "demande";
+let regionChoisie = null;
+
+const fmt = (n, d = 0) => n === null || n === undefined ? "moins de 5" :
+  Number(n).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = n => n === null || n === undefined ? "–" : fmt(n, n < 10 ? 1 : 0) + " %";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const majuscule = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const nomService = s => SERVICES[s] || majuscule(s);
+
+const bulle = document.getElementById("bulle");
+function montrer(e, html) {
+  bulle.innerHTML = html; bulle.style.display = "block";
+  const x = Math.min(e.clientX + 14, window.innerWidth - bulle.offsetWidth - 10);
+  bulle.style.left = x + "px"; bulle.style.top = (e.clientY + 14) + "px";
+}
+function cacher() { bulle.style.display = "none"; }
+
+function pas(max, n) {
+  const brut = max / n, p = Math.pow(10, Math.floor(Math.log10(brut)));
+  return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= brut);
+}
+
+function barres(id, lignes, options = {}) {
+  const zone = document.getElementById(id);
+  const visibles = lignes.filter(l => l.valeur !== null && l.valeur !== undefined);
+  if (!visibles.length) { zone.innerHTML = `<div class="vide">Pas encore assez de demandes.</div>`; return; }
+  const max = Math.max(...visibles.map(l => l.valeur)) * (options.pourcent ? 1.2 : 1);
+  zone.innerHTML = visibles.map((l, i) => `
+    <div class="barre-ligne" data-i="${i}">
+      <div class="nom" title="${esc(l.nom)}">${esc(l.nom)}</div>
+      <div class="piste"><div class="rempli" style="width:${Math.max(2, 100 * l.valeur / max)}%;background:${l.couleur || options.couleur || "var(--bleu)"}"></div></div>
+      <div class="val">${options.pourcent ? pct(l.valeur) : fmt(l.valeur)}</div>
+      ${l.sous ? `<div class="sous">${esc(l.sous)}</div>` : ""}
+    </div>`).join("");
+  zone.querySelectorAll(".barre-ligne").forEach(el => {
+    const l = visibles[el.dataset.i];
+    if (l.bulle) { el.onmousemove = e => montrer(e, l.bulle); el.onmouseleave = cacher; }
+  });
+}
+
+function tuiles(d) {
+  const r = d.resume || {};
+  const t = (v, l) => `<div class="tuile"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  document.getElementById("tuiles").innerHTML =
+    t(d.total ? fmt(d.total) : "0", "demandes reçues") +
+    t(pct(r.part_non_couverts), "besoins non couverts") +
+    t(pct(r.part_blocages), "avec un blocage") +
+    t(pct(r.part_enfants), "pour un enfant") +
+    t(pct(r.part_vocal), "par message vocal");
+  const bandeau = document.getElementById("bandeau");
+  const simule = d.source === "demo" || (d.source === "tout" && donnees.reelles < d.total);
+  bandeau.hidden = !simule;
+  const badge = document.getElementById("badgeBot");
+  badge.className = "badge " + (simule ? "simule" : "bot");
+  badge.textContent = simule ? "Données simulées" : "Journal anonyme du bot";
+  bandeau.textContent = "Données de démonstration : ces demandes sont simulées à partir des effectifs du HCP et des vraies distances aux centres. Elles montrent ce que le tableau de bord donnera quand le bot sera utilisé.";
+}
+
+function contexte() {
+  const n = donnees.national, provinces = donnees.demandes.provinces || [];
+  const sans = provinces.filter(p => p.nombre_coaph === 0).length;
+  const t = (v, l) => `<div class="tuile"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  document.getElementById("contexte").innerHTML =
+    t(fmt(n.hcp.effectif_psh), "personnes en situation de handicap") +
+    t(fmt(n.hcp.prevalence_pct, 1) + " %", `de la population, ${fmt(n.hcp.prevalence_rural_pct, 1)} % en milieu rural`) +
+    t(fmt(n.centres.coaph), "COAPH dans tout le pays") +
+    t(fmt(Math.round(n.hcp.effectif_psh / n.centres.coaph)), "personnes pour un COAPH") +
+    t(`${sans} sur ${provinces.length}`, "provinces sans aucun COAPH");
+}
+
+function tableProvinces() {
+  const seulement = document.getElementById("sansCoaph").checked;
+  const lignes = (donnees.demandes.provinces || []).filter(p => !seulement || p.nombre_coaph === 0)
+    .sort((a, b) => b.distance_coaph_km - a.distance_coaph_km).slice(0, seulement ? 20 : 10);
+  document.getElementById("provinces").innerHTML = `<tr><th>Province</th><th>Région</th><th class="n">COAPH</th>
+    <th class="n">Distance au COAPH</th><th class="n">Demandes</th><th class="n">À plus de 20 km</th><th class="n">Avec un blocage</th></tr>` +
+    lignes.map(p => `<tr><td>${esc(p.province)}</td><td>${esc(p.region)}</td>
+      <td class="n">${p.nombre_coaph ? p.nombre_coaph : '<span class="aucun">aucun</span>'}</td>
+      <td class="n">${fmt(p.distance_coaph_km, 1)} km</td><td class="n">${p.demandes == null ? "moins de 5" : fmt(p.demandes)}</td>
+      <td class="n">${pct(p.part_loin)}</td><td class="n">${pct(p.taux_blocage)}</td></tr>`).join("");
+}
+
+function exporter(quoi) {
+  const tables = {
+    regions: [["region", "personnes_handicap_hcp", "coaph", "personnes_par_coaph", "score_priorite_offre", "demandes",
+               "demandes_pour_1000", "distance_moyenne_km", "part_plus_20_km", "part_blocage", "part_enfant"],
+              regionsFusionnees().map(r => [r.region, r.effectif_estime_handicap, r.nombre_coaph, r.psh_par_coaph, r.score_priorite,
+               r.demandes, r.pour_1000_psh, r.distance_moyenne_km, r.part_loin, r.taux_blocage, r.part_enfant])],
+    provinces: [["province", "region", "coaph", "distance_coaph_km", "demandes", "part_plus_20_km", "part_blocage"],
+                (donnees.demandes.provinces || []).map(p => [p.province, p.region, p.nombre_coaph, p.distance_coaph_km,
+                 p.demandes, p.part_loin, p.taux_blocage])],
+  };
+  const [entete, lignes] = tables[quoi];
+  const csv = [entete, ...lignes].map(l => l.map(v => v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(new Blob(["\ufeff" + csv], {type: "text/csv;charset=utf-8"}));
+  lien.download = `bla_hwajez_${quoi}_${document.getElementById("source").value}.csv`;
+  lien.click();
+}
+
+function regionsFusionnees() {
+  const demandes = Object.fromEntries((donnees.demandes.regions || []).map(r => [r.region, r]));
+  return donnees.regions.map(r => ({...r, ...(demandes[r.region] || {}), demandes: (demandes[r.region] || {}).demandes ?? null}));
+}
+
+function recommandations() {
+  const d = donnees.demandes, cartes = [];
+  const sans = (d.provinces || []).filter(p => p.nombre_coaph === 0).sort((a, b) => b.distance_coaph_km - a.distance_coaph_km);
+  if (sans.length) cartes.push({type: "Provinces sans COAPH", source: "Données réelles : liste officielle des COAPH",
+    constat: `<b>${sans.length} provinces</b> n'ont aucun COAPH. Les plus éloignées : ${sans.slice(0, 3).map(p => `${esc(p.province)} (${fmt(p.distance_coaph_km)} km)`).join(", ")}.`,
+    action: "y ouvrir en priorité une antenne COAPH, ou une permanence mobile dans le centre de santé"});
+  const regions = regionsFusionnees().filter(r => r.pour_1000_psh != null);
+  if (regions.length) {
+    const maxDemande = Math.max(...regions.map(r => r.pour_1000_psh));
+    regions.forEach(r => r.indice = (r.pour_1000_psh / maxDemande + r.score_priorite / 100) / 2);
+    const r = regions.sort((a, b) => b.indice - a.indice)[0];
+    const loin = (r.distance_moyenne_km || 0) > 20;
+    const pire = (d.provinces || []).filter(p => p.region === r.region).sort((a, b) => b.distance_coaph_km - a.distance_coaph_km)[0];
+    cartes.push({type: "Offre à renforcer", source: "HCP, COAPH et demandes du bot", constat:
+      `<b>${esc(r.region)}</b> : ${fmt(r.nombre_coaph)} COAPH pour ${fmt(r.effectif_estime_handicap)} personnes en situation de handicap, soit ${fmt(r.psh_par_coaph)} par centre. ${fmt(r.demandes)} demandes reçues${pire ? `. Province la plus éloignée : ${esc(pire.province)}, à ${fmt(pire.distance_coaph_km)} km d'un COAPH` : ""}.`,
+      action: loin || (pire && pire.distance_coaph_km > 30) ? `ouvrir une antenne COAPH ou une unité mobile${pire ? ` à ${esc(pire.province)}` : ""}` : "renforcer le COAPH existant (personnel, horaires d'accueil)"});
+  }
+  const manque = (d.non_couverts || []).find(m => m.demandes && m.theme !== "non précisé");
+  if (manque) {
+    const ou = (d.non_couverts_regions || []).find(n => n.theme === manque.theme && n.demandes);
+    cartes.push({type: "Service qui manque", source: "Demandes du bot sans réponse possible", constat:
+      `<b>${esc(majuscule(manque.theme))}</b> : ${fmt(manque.demandes)} demandes pour lesquelles aucun centre ni aucune démarche officielle ne répond${ou ? `, dont ${fmt(ou.demandes)} en ${esc(ou.region)}` : ""}.`,
+      action: `étudier la création d'un service de ${esc(manque.theme)}${ou ? ` en commençant par ${esc(ou.region)}` : ""}`});
+  }
+  const demarches = (d.services || []).filter(s => s.taux_blocage != null && s.demandes >= 20 && SERVICES[s.service] && !s.service.startsWith("centre_"));
+  if (demarches.length) {
+    const s = demarches.sort((a, b) => b.taux_blocage - a.taux_blocage)[0];
+    const propre = (d.blocages || []).filter(b => b.service === s.service && b.demandes).sort((a, b) => b.demandes - a.demandes)[0];
+    const c = CAUSES[propre ? propre.blocage : ((d.causes || [])[0] || {}).blocage] || CAUSES.autre;
+    cartes.push({type: "Démarche qui bloque", source: "Blocages signalés au bot", constat:
+      `<b>${esc(nomService(s.service))}</b> : ${pct(s.taux_blocage)} des demandes signalent un blocage${propre ? `, surtout « ${c.nom.toLowerCase()} »` : ""}.`,
+      action: c.action});
+  }
+  const enfants = (d.services || []).filter(s => s.part_enfant != null && s.demandes >= 20 && SERVICES[s.service]);
+  if (enfants.length) {
+    const s = enfants.sort((a, b) => b.part_enfant - a.part_enfant)[0];
+    cartes.push({type: "Familles d'enfants", source: "Demandes du bot", constat:
+      `<b>${esc(nomService(s.service))}</b> : ${pct(s.part_enfant)} des demandes concernent un enfant.`,
+      action: "prévoir une information et un accueil pensés pour les parents"});
+  }
+  const vocal = (d.resume || {}).part_vocal;
+  if (vocal != null) cartes.push({type: "Accès à l'information", source: "Demandes du bot",
+    constat: `<b>${pct(vocal)}</b> des demandes arrivent par message vocal, en darija.`,
+    action: "proposer l'information des services publics à l'oral et en darija, pas seulement par écrit"});
+  document.getElementById("recos").innerHTML = cartes.length ? cartes.map(c => `
+    <div class="reco"><div class="type">${c.type}</div><div class="constat">${c.constat}</div>
+    <div class="action"><b>Action possible :</b> ${c.action}.</div><div class="source">${c.source}</div></div>`).join("")
+    : `<div class="vide">Les recommandations apparaissent quand le bot a reçu assez de demandes.</div>`;
+}
+
+function anneaux(g) { return g.type === "Polygon" ? g.coordinates : g.coordinates.flat(); }
+function projeter(features) {
+  const points = [];
+  features.forEach(f => anneaux(f.geometry).forEach(a => a.forEach(p => points.push(p))));
+  const lons = points.map(p => p[0]), lats = points.map(p => p[1]);
+  const [minLon, maxLon, minLat, maxLat] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+  const k = Math.cos((minLat + maxLat) / 2 * Math.PI / 180);
+  const echelle = Math.min(500 / ((maxLon - minLon) * k), 540 / (maxLat - minLat));
+  return p => [10 + (p[0] - minLon) * k * echelle, 10 + (maxLat - p[1]) * echelle];
+}
+
+function classes(valeurs) {
+  const v = valeurs.filter(x => x != null).sort((a, b) => a - b);
+  if (!v.length) return [];
+  return [0.2, 0.4, 0.6, 0.8].map(q => v[Math.min(v.length - 1, Math.floor(q * v.length))]);
+}
+function couleur(v, seuils) {
+  if (v == null) return "var(--gris)";
+  let i = 0; while (i < seuils.length && v > seuils[i]) i++;
+  return SEQUENTIEL[i];
+}
+
+function carte() {
+  const svg = document.getElementById("carte");
+  if (!donnees.carte) { svg.innerHTML = ""; return; }
+  const regions = Object.fromEntries(regionsFusionnees().map(r => [r.region, r]));
+  const ind = INDICATEURS[indicateur];
+  const seuils = classes(Object.values(regions).map(r => r[ind.cle]));
+  const proj = projeter(donnees.carte.features);
+  svg.innerHTML = donnees.carte.features.map(f => {
+    const nom = f.properties.nom, r = regions[nom] || {};
+    const chemin = anneaux(f.geometry).map(a => "M" + a.map(p => proj(p).map(x => x.toFixed(1)).join(",")).join("L") + "Z").join("");
+    return `<path class="region${nom === regionChoisie ? " choisie" : ""}" data-nom="${esc(nom)}" d="${chemin}" fill="${couleur(r[ind.cle], seuils)}" fill-rule="evenodd"></path>`;
+  }).join("");
+  svg.querySelectorAll(".region").forEach(el => {
+    const r = regions[el.dataset.nom] || {region: el.dataset.nom};
+    el.onmousemove = e => montrer(e, `<b>${esc(r.region)}</b><br>${ind.nom} : ${r[ind.cle] == null ? "moins de 5 demandes" : ind.format(r[ind.cle])}<br>Demandes : ${fmt(r.demandes)}`);
+    el.onmouseleave = cacher;
+    el.onclick = () => { regionChoisie = r.region; carte(); fiche(); nuage(); };
+  });
+  document.getElementById("legende").innerHTML = SEQUENTIEL.map(c => `<span class="c" style="background:${c}"></span>`).join("") +
+    `<span style="margin:0 10px 0 6px">${ind.nom} : de faible à élevé</span><span class="c" style="background:var(--gris)"></span> moins de 5 demandes`;
+  document.getElementById("indicateurs").innerHTML = Object.entries(INDICATEURS).map(([cle, v]) =>
+    `<button class="${cle === indicateur ? "actif" : ""}" onclick="indicateur='${cle}';carte()">${v.nom}</button>`).join("");
+}
+
+function classeNiveau(n) { return (n || "").includes("élevée") ? "eleve" : (n || "").includes("moyenne") ? "moyen" : "faible"; }
+
+function fiche() {
+  const zone = document.getElementById("fiche");
+  const r = regionsFusionnees().find(x => x.region === regionChoisie);
+  if (!r) { zone.innerHTML = ""; return; }
+  const d = donnees.demandes;
+  const services = (d.services_regions || []).filter(s => s.region === r.region && s.demandes && SERVICES[s.service]).slice(0, 4);
+  const manques = (d.non_couverts_regions || []).filter(s => s.region === r.region && s.demandes).slice(0, 3);
+  zone.innerHTML = `
+    <h3>${esc(r.region)}</h3>
+    <span class="niveau ${classeNiveau(r.niveau_priorite)}">${esc(r.niveau_priorite)} pour l'offre, rang ${r.rang_priorite} sur 12</span>
+    <dl>
+      <dt>Personnes en situation de handicap (estimation HCP)</dt><dd>${fmt(r.effectif_estime_handicap)}</dd>
+      <dt>COAPH</dt><dd>${fmt(r.nombre_coaph)}</dd>
+      <dt>Personnes par COAPH</dt><dd>${fmt(r.psh_par_coaph)}</dd>
+      <dt>Demandes reçues par le bot</dt><dd>${r.demandes == null && !d.total ? "0" : fmt(r.demandes)}</dd>
+      <dt>Demandes pour 1 000 PSH</dt><dd>${r.pour_1000_psh == null ? "–" : fmt(r.pour_1000_psh, 2)}</dd>
+      <dt>Distance moyenne au centre</dt><dd>${r.distance_moyenne_km == null ? "–" : fmt(r.distance_moyenne_km, 1) + " km"}</dd>
+      <dt>Demandes à plus de 20 km d'un centre</dt><dd>${pct(r.part_loin)}</dd>
+      <dt>Avec un blocage</dt><dd>${pct(r.taux_blocage)}</dd>
+      <dt>Pour un enfant</dt><dd>${pct(r.part_enfant)}</dd>
+    </dl>
+    <h3>Ce qui est le plus demandé</h3>
+    <div class="barres" id="ficheServices"></div>
+    <h3 style="margin-top:14px">Besoins sans service</h3>
+    <div class="barres" id="ficheManques"></div>`;
+  barres("ficheServices", services.map(s => ({nom: nomService(s.service), valeur: s.demandes})));
+  barres("ficheManques", manques.map(s => ({nom: majuscule(s.theme), valeur: s.demandes})), {couleur: "var(--orange)"});
+}
+
+function nuage() {
+  const svg = document.getElementById("nuage");
+  const regions = regionsFusionnees().filter(r => r.pour_1000_psh != null);
+  if (regions.length < 2) { svg.innerHTML = `<text x="20" y="40" fill="#5f6b7a" font-size="14">Pas encore assez de demandes par région.</text>`; return; }
+  const [g, dr, h, b] = [80, 1150, 20, 330];
+  const pasX = pas(Math.max(...regions.map(r => r.psh_par_coaph)), 4), pasY = pas(Math.max(...regions.map(r => r.pour_1000_psh)), 4);
+  const maxX = Math.ceil(Math.max(...regions.map(r => r.psh_par_coaph)) * 1.05 / pasX) * pasX;
+  const maxY = Math.ceil(Math.max(...regions.map(r => r.pour_1000_psh)) * 1.1 / pasY) * pasY;
+  const x = v => g + (dr - g) * v / maxX, y = v => b - (b - h) * v / maxY;
+  const mediane = t => [...t].sort((a, c) => a - c)[Math.floor(t.length / 2)];
+  const mx = mediane(regions.map(r => r.psh_par_coaph)), my = mediane(regions.map(r => r.pour_1000_psh));
+  let s = `<rect x="${x(mx)}" y="${h}" width="${dr - x(mx)}" height="${y(my) - h}" fill="#eef5fd"></rect>`;
+  s += `<text x="${dr - 8}" y="${h + 16}" text-anchor="end" font-size="12.5" fill="#0e3d7e" font-weight="600">Agir en premier</text>`;
+  s += `<line x1="${g}" y1="${b}" x2="${dr}" y2="${b}" stroke="#c3cad4"></line><line x1="${g}" y1="${h}" x2="${g}" y2="${b}" stroke="#c3cad4"></line>`;
+  s += `<line x1="${x(mx)}" y1="${h}" x2="${x(mx)}" y2="${b}" stroke="#c3cad4" stroke-dasharray="4 4"></line><line x1="${g}" y1="${y(my)}" x2="${dr}" y2="${y(my)}" stroke="#c3cad4" stroke-dasharray="4 4"></line>`;
+  for (let vx = 0; vx <= maxX + 1e-9; vx += pasX)
+    s += `<text x="${x(vx)}" y="${b + 18}" text-anchor="middle" font-size="11.5" fill="#5f6b7a">${fmt(vx)}</text>`;
+  for (let vy = 0; vy <= maxY + 1e-9; vy += pasY)
+    s += `<text x="${g - 8}" y="${y(vy) + 4}" text-anchor="end" font-size="11.5" fill="#5f6b7a">${fmt(vy, 2)}</text>`;
+  const places = [];
+  s += `<text x="${(g + dr) / 2}" y="${b + 40}" text-anchor="middle" font-size="12.5" fill="#191919">Personnes en situation de handicap par COAPH (plus c'est à droite, moins il y a de centres)</text>`;
+  s += `<text transform="translate(18 ${(h + b) / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#191919">Demandes pour 1 000 PSH</text>`;
+  regions.forEach((r, i) => {
+    const cx = x(r.psh_par_coaph), cy = y(r.pour_1000_psh), droite = cx > dr - 160;
+    const largeur = r.region.length * 6.2, x0 = droite ? cx - 10 - largeur : cx + 10;
+    const libre = y0 => !places.some(p => Math.abs(p.y - y0) < 13 && x0 < p.x1 && x0 + largeur > p.x0);
+    const ty = [0, -12, 12, -24, 24].map(d => cy + 4 + d).find(libre);
+    if (ty !== undefined) places.push({x0, x1: x0 + largeur, y: ty});
+    s += `<g class="point" data-i="${i}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="14" fill="transparent"></circle>
+      <circle cx="${cx}" cy="${cy}" r="6" fill="${r.region === regionChoisie ? "#f47230" : "#257de0"}" stroke="#fff" stroke-width="2"></circle>
+      ${ty === undefined ? "" : `<text x="${droite ? cx - 10 : cx + 10}" y="${ty}" text-anchor="${droite ? "end" : "start"}" font-size="11.5" fill="#191919">${esc(r.region)}</text>`}</g>`;
+  });
+  svg.innerHTML = s;
+  svg.querySelectorAll(".point").forEach(el => {
+    const r = regions[el.dataset.i];
+    el.onmousemove = e => montrer(e, `<b>${esc(r.region)}</b><br>${fmt(r.psh_par_coaph)} PSH par COAPH<br>${fmt(r.pour_1000_psh, 2)} demandes pour 1 000 PSH<br>${fmt(r.demandes)} demandes`);
+    el.onmouseleave = cacher;
+    el.onclick = () => { regionChoisie = r.region; carte(); fiche(); nuage(); };
+  });
+}
+
+function lundi(semaine) {
+  const [a, n] = semaine.split("-").map(Number);
+  const d = new Date(Date.UTC(a, 0, 1));
+  d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7) + (n - 1) * 7);
+  return d;
+}
+
+const ORANGE = ["#fde3d3", "#f9b48a", "#f47230", "#c4501a", "#7a2e0b"];
+const COURT = {
+  "Tanger-Tétouan-Al Hoceïma": "Tanger", "Casablanca-Settat": "Casa", "Rabat-Salé-Kénitra": "Rabat", "Fès-Meknès": "Fès",
+  "Marrakech-Safi": "Marrakech", "Souss-Massa": "Souss", "Béni Mellal-Khénifra": "Béni Mellal", "Drâa-Tafilalet": "Drâa",
+  "Laâyoune-Sakia El Hamra": "Laâyoune", "Guelmim-Oued Noun": "Guelmim", "Dakhla-Oued Ed-Dahab": "Dakhla", "Oriental": "Oriental",
+};
+const INTENTIONS = {
+  trouver_centre: {nom: "Trouver un centre", couleur: "#257de0"}, droits_demarches: {nom: "Droits et démarches", couleur: "#00b894"},
+  autre: {nom: "Hors des services connus", couleur: "#f47230"}, salutation: {nom: "Salutation", couleur: "#c3cad4"},
+};
+const lecture = (id, texte) => { document.getElementById(id).innerHTML = texte ? "À lire : " + texte : ""; };
+
+function matrice() {
+  const d = donnees.demandes, zone = document.getElementById("matrice");
+  const themes = (d.non_couverts || []).filter(t => t.theme !== "non précisé" && t.demandes);
+  if (!themes.length) { zone.innerHTML = `<div class="vide">Pas encore assez de demandes.</div>`; lecture("lectureMatrice"); return; }
+  const regions = regionsFusionnees().sort((a, b) => (b.demandes || 0) - (a.demandes || 0)).map(r => r.region);
+  const cellule = {};
+  (d.non_couverts_regions || []).forEach(c => cellule[c.theme + "|" + c.region] = c.demandes);
+  const valeurs = Object.values(cellule).filter(v => v);
+  const seuils = classes(valeurs);
+  let html = `<table class="matrice"><tr><th class="ligne"></th>${regions.map(r => `<th title="${esc(r)}">${esc(COURT[r] || r)}</th>`).join("")}<th>Total</th></tr>`;
+  themes.forEach(t => {
+    html += `<tr><th class="ligne">${esc(majuscule(t.theme))}</th>`;
+    regions.forEach(r => {
+      const cle = t.theme + "|" + r, v = cellule[cle];
+      const absent = !(cle in cellule);
+      const niveau = SEQUENTIEL.indexOf(couleur(v, seuils));
+      const fond = absent ? "#fafbfc" : v == null ? "var(--gris)" : ORANGE[niveau];
+      const texte = absent ? "" : v == null ? "<5" : fmt(v);
+      const encre = v != null && niveau >= 3 ? "#fff" : "var(--texte)";
+      html += `<td style="background:${fond};color:${encre}" data-b="${esc(majuscule(t.theme))}|${esc(r)}|${texte || "aucune"}">${texte}</td>`;
+    });
+    html += `<td class="total">${fmt(t.demandes)}</td></tr>`;
+  });
+  zone.innerHTML = html + "</table>";
+  zone.querySelectorAll("td[data-b]").forEach(el => {
+    const [th, r, v] = el.dataset.b.split("|");
+    el.onmousemove = e => montrer(e, `<b>${th}</b><br>${r}<br>${v === "<5" ? "moins de 5" : v} demandes sans service`);
+    el.onmouseleave = cacher;
+  });
+  const top = (d.non_couverts_regions || []).filter(c => c.demandes && c.theme !== "non précisé")[0];
+  lecture("lectureMatrice", `<b>${esc(majuscule(themes[0].theme))}</b> est le premier besoin sans service (${fmt(themes[0].demandes)} demandes)` +
+    (top ? `. La case la plus foncée : <b>${esc(top.theme)}</b> en <b>${esc(top.region)}</b>, ${fmt(top.demandes)} demandes. C'est là qu'un nouveau service aurait le plus d'effet.` : "."));
+}
+
+function donut(id, idLegende, parts, centre) {
+  const svg = document.getElementById(id), visibles = parts.filter(p => p.valeur);
+  const total = visibles.reduce((a, p) => a + p.valeur, 0);
+  if (!total) { svg.innerHTML = ""; document.getElementById(idLegende).innerHTML = `<div class="vide">Pas encore assez de demandes.</div>`; return; }
+  let angle = -Math.PI / 2, chemins = "";
+  const arc = (a0, a1) => {
+    const [R, r] = [90, 58], g = a1 - a0 > Math.PI ? 1 : 0;
+    const p = (rr, a) => `${100 + rr * Math.cos(a)},${100 + rr * Math.sin(a)}`;
+    return `M${p(R, a0)}A${R},${R} 0 ${g} 1 ${p(R, a1)}L${p(r, a1)}A${r},${r} 0 ${g} 0 ${p(r, a0)}Z`;
+  };
+  visibles.forEach((p, i) => {
+    const a1 = angle + 2 * Math.PI * p.valeur / total;
+    chemins += `<path d="${arc(angle, Math.min(a1, angle + 2 * Math.PI - 0.0001))}" fill="${p.couleur}" stroke="#fff" stroke-width="2" data-i="${i}"></path>`;
+    angle = a1;
+  });
+  svg.innerHTML = chemins + `<text x="100" y="98" text-anchor="middle" font-size="26" font-weight="700" fill="#0e3d7e">${centre[0]}</text>
+    <text x="100" y="118" text-anchor="middle" font-size="11.5" fill="#5f6b7a">${centre[1]}</text>`;
+  svg.querySelectorAll("path").forEach(el => {
+    const p = visibles[el.dataset.i];
+    el.onmousemove = e => montrer(e, `<b>${esc(p.nom)}</b><br>${fmt(p.valeur)} (${pct(100 * p.valeur / total)})`);
+    el.onmouseleave = cacher;
+  });
+  document.getElementById(idLegende).innerHTML = visibles.map(p => `<div class="item"><span class="pastille" style="background:${p.couleur}"></span>
+    <span>${esc(p.nom)}</span><b>${pct(100 * p.valeur / total)}</b>${p.detail ? `<span class="detail">${esc(p.detail)}</span>` : ""}</div>`).join("");
+}
+
+function empile() {
+  const d = donnees.demandes, zone = document.getElementById("empile");
+  const demarches = (d.services || []).filter(s => SERVICES[s.service] && s.taux_blocage != null && s.taux_blocage > 0)
+    .sort((a, b) => b.taux_blocage - a.taux_blocage);
+  if (!demarches.length) { zone.innerHTML = `<div class="vide">Pas encore assez de demandes.</div>`; document.getElementById("legendeEmpile").innerHTML = ""; lecture("lectureEmpile"); return; }
+  const max = Math.max(...demarches.map(s => s.taux_blocage)) * 1.15;
+  zone.innerHTML = `<div class="barres">` + demarches.map((s, i) => {
+    const causes = (d.blocages || []).filter(b => b.service === s.service && b.demandes);
+    const connus = causes.reduce((a, b) => a + b.demandes, 0);
+    const segments = causes.map(b => ({nom: (CAUSES[b.blocage] || CAUSES.autre).nom, n: b.demandes, couleur: (CAUSES[b.blocage] || CAUSES.autre).couleur}));
+    if ((s.blocages && s.blocages > connus) || !segments.length) segments.push({nom: "Autres causes (moins de 5 chacune)", n: s.blocages ? s.blocages - connus : 1, couleur: "#c3cad4"});
+    const total = segments.reduce((a, g) => a + g.n, 0) || 1;
+    return `<div class="barre-ligne"><div class="nom" title="${esc(nomService(s.service))}">${esc(nomService(s.service))}</div>
+      <div class="piste" style="display:flex;gap:2px;background:transparent"><div style="display:flex;gap:2px;width:${100 * s.taux_blocage / max}%">
+      ${segments.map((g, j) => `<div class="seg" data-i="${i}" data-j="${j}" style="flex:${g.n};background:${g.couleur};height:14px;border-radius:${j === segments.length - 1 ? "0 4px 4px 0" : "0"}"></div>`).join("")}
+      </div><div style="flex:1;background:#f0f2f5;border-radius:4px"></div></div><div class="val">${pct(s.taux_blocage)}</div></div>`;
+  }).join("") + `</div>`;
+  zone.querySelectorAll(".seg").forEach(el => {
+    const s = demarches[el.dataset.i];
+    const causes = (d.blocages || []).filter(b => b.service === s.service && b.demandes);
+    const connus = causes.reduce((a, b) => a + b.demandes, 0);
+    const g = el.dataset.j < causes.length ? {nom: (CAUSES[causes[el.dataset.j].blocage] || CAUSES.autre).nom, n: causes[el.dataset.j].demandes} : {nom: "Autres causes", n: s.blocages ? s.blocages - connus : null};
+    el.onmousemove = e => montrer(e, `<b>${esc(nomService(s.service))}</b><br>${esc(g.nom)} : ${g.n == null ? "moins de 5 chacune" : fmt(g.n) + " demandes"}`);
+    el.onmouseleave = cacher;
+  });
+  document.getElementById("legendeEmpile").innerHTML = Object.values(CAUSES).filter(c => c.nom !== "Autre")
+    .map(c => `<span class="c" style="background:${c.couleur};width:12px"></span><span style="margin-right:10px">${c.nom}</span>`).join("") +
+    `<span class="c" style="background:#c3cad4;width:12px"></span><span>Moins de 5 par cause</span>`;
+  const s = demarches.find(x => !x.service.startsWith("centre_")) || demarches[0];
+  const cause = (d.blocages || []).filter(b => b.service === s.service && b.demandes).sort((a, b) => b.demandes - a.demandes)[0];
+  lecture("lectureEmpile", `Pour <b>${esc(nomService(s.service))}</b>, ${pct(s.taux_blocage)} des personnes sont bloquées` +
+    (cause ? `, surtout par « ${(CAUSES[cause.blocage] || CAUSES.autre).nom.toLowerCase()} ». Action possible : ${(CAUSES[cause.blocage] || CAUSES.autre).action}.` : "."));
+}
+
+function sucettes() {
+  const svg = document.getElementById("sucettes"), d = donnees.demandes;
+  const lignes = (d.services || []).filter(s => SERVICES[s.service] && s.part_enfant != null).sort((a, b) => b.part_enfant - a.part_enfant).slice(0, 9);
+  const moyenne = (d.resume || {}).part_enfants;
+  if (!lignes.length) { svg.innerHTML = `<text x="10" y="30" fill="#5f6b7a" font-size="13">Pas encore assez de demandes.</text>`; lecture("lectureEnfants"); return; }
+  const [g, dr, h] = [180, 520, 28];
+  const max = Math.min(100, Math.ceil(Math.max(...lignes.map(l => l.part_enfant)) * 1.2 / 10) * 10);
+  const x = v => g + (dr - g) * v / max, pasY = (300 - h - 20) / lignes.length;
+  let s = "";
+  for (let v = 0; v <= max; v += max > 50 ? 20 : 10) s += `<text x="${x(v)}" y="16" text-anchor="middle" font-size="11" fill="#5f6b7a">${v} %</text><line x1="${x(v)}" x2="${x(v)}" y1="${h - 6}" y2="290" stroke="#edf0f4"></line>`;
+  lignes.forEach((l, i) => {
+    const y = h + pasY * (i + 0.5);
+    s += `<text x="${g - 10}" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#191919">${esc(nomService(l.service))}</text>
+      <line x1="${x(0)}" x2="${x(l.part_enfant)}" y1="${y}" y2="${y}" stroke="#84b9f3" stroke-width="2"></line>
+      <circle cx="${x(l.part_enfant)}" cy="${y}" r="6" fill="${moyenne != null && l.part_enfant > moyenne ? "#0e3d7e" : "#84b9f3"}" stroke="#fff" stroke-width="2"></circle>
+      <text x="${x(l.part_enfant) + 10}" y="${y + 4}" font-size="11.5" fill="#5f6b7a">${pct(l.part_enfant)}</text>`;
+  });
+  if (moyenne != null) s += `<line x1="${x(moyenne)}" x2="${x(moyenne)}" y1="${h - 6}" y2="290" stroke="#f47230" stroke-dasharray="4 3" stroke-width="1.5"></line>
+    <text x="${x(moyenne)}" y="308" text-anchor="middle" font-size="11.5" fill="#c4501a">moyenne ${pct(moyenne)}</text>`;
+  svg.innerHTML = s;
+  lecture("lectureEnfants", `En foncé, les services où les enfants sont au-dessus de la moyenne. <b>${esc(nomService(lignes[0].service))}</b> arrive en tête avec ${pct(lignes[0].part_enfant)} : ce sont surtout des parents qui demandent.`);
+}
+
+function courbe() {
+  const svg = document.getElementById("courbe");
+  const semaines = (donnees.demandes.semaines || []).slice(1, -1).filter(s => s.demandes != null);
+  if (semaines.length < 2) { svg.innerHTML = `<text x="10" y="30" fill="#5f6b7a" font-size="13">Pas encore assez de semaines complètes.</text>`; lecture("lectureCourbe"); return; }
+  const [g, dr, h, b] = [44, 545, 14, 180];
+  const p = pas(Math.max(...semaines.map(s => s.demandes)), 3);
+  const max = Math.ceil(Math.max(...semaines.map(s => s.demandes)) * 1.1 / p) * p;
+  const x = i => g + (dr - g) * i / (semaines.length - 1), y = v => b - (b - h) * v / max;
+  const points = semaines.map((q, i) => `${x(i)},${y(q.demandes)}`).join(" ");
+  let s = `<defs><linearGradient id="degrade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#257de0" stop-opacity=".28"></stop><stop offset="1" stop-color="#257de0" stop-opacity=".02"></stop></linearGradient></defs>`;
+  for (let v = 0; v <= max; v += p) s += `<line x1="${g}" x2="${dr}" y1="${y(v)}" y2="${y(v)}" stroke="#edf0f4"></line><text x="${g - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5f6b7a">${fmt(v)}</text>`;
+  s += `<polygon points="${x(0)},${b} ${points} ${x(semaines.length - 1)},${b}" fill="url(#degrade)"></polygon>`;
+  s += `<polyline fill="none" stroke="#257de0" stroke-width="2" points="${points}"></polyline>`;
+  semaines.forEach((q, i) => {
+    s += `<rect x="${x(i) - 20}" y="${h}" width="40" height="${b - h}" fill="transparent" data-i="${i}"></rect><circle cx="${x(i)}" cy="${y(q.demandes)}" r="4" fill="#257de0" stroke="#fff" stroke-width="2" pointer-events="none"></circle>`;
+    s += `<text x="${x(i)}" y="${b + 18}" text-anchor="middle" font-size="11" fill="#5f6b7a">${lundi(q.semaine).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit"})}</text>`;
+  });
+  svg.innerHTML = s;
+  svg.querySelectorAll("rect[data-i]").forEach(el => {
+    const q = semaines[el.dataset.i];
+    el.onmousemove = e => montrer(e, `Semaine du ${lundi(q.semaine).toLocaleDateString("fr-FR")}<br><b>${fmt(q.demandes)}</b> demandes`);
+    el.onmouseleave = cacher;
+  });
+  const [premiere, derniere] = [semaines[0].demandes, semaines[semaines.length - 1].demandes];
+  const evolution = derniere >= 2 * premiere ? `multipliées par ${fmt(derniere / premiere, 1)}` : `${derniere >= premiere ? "+" : ""}${fmt(100 * (derniere - premiere) / premiere)} %`;
+  lecture("lectureCourbe", premiere ? `Les demandes passent de <b>${fmt(premiere)}</b> à <b>${fmt(derniere)}</b> par semaine, ${evolution}. Semaines complètes seulement.` : "");
+}
+
+function graphiques() {
+  const d = donnees.demandes;
+  matrice();
+  const total = (d.intentions || []).reduce((a, i) => a + (i.demandes || 0), 0);
+  donut("donutIntentions", "legendeIntentions", (d.intentions || []).map(i => ({nom: (INTENTIONS[i.intention] || {nom: i.intention}).nom,
+    valeur: i.demandes, couleur: (INTENTIONS[i.intention] || {couleur: "#c3cad4"}).couleur})), [fmt(total), "demandes"]);
+  const hors = (d.intentions || []).find(i => i.intention === "autre");
+  lecture("lectureIntentions", total && hors && hors.demandes ? `<b>${pct(100 * hors.demandes / total)}</b> des demandes portent sur un besoin qu'aucun service connu ne couvre. Ce sont elles qui remplissent la matrice ci-dessus.` : "");
+  const services = (d.services || []).filter(s => SERVICES[s.service]);
+  barres("services", services.map(s => ({nom: nomService(s.service), valeur: s.demandes,
+    bulle: `<b>${esc(nomService(s.service))}</b><br>${fmt(s.demandes)} demandes<br>Blocage : ${pct(s.taux_blocage)}<br>Enfant : ${pct(s.part_enfant)}`})));
+  const fiches = services.filter(s => !s.service.startsWith("centre_") && s.demandes);
+  lecture("lectureServices", services.length && services[0].demandes ? `<b>${esc(nomService(services[0].service))}</b> est le service le plus demandé` +
+    (fiches.length ? `. Parmi les démarches, c'est <b>${esc(nomService(fiches[0].service))}</b>.` : ".") : "");
+  empile();
+  const causes = (d.causes || []).filter(c => c.demandes);
+  const nb = causes.reduce((a, c) => a + c.demandes, 0);
+  donut("donutCauses", "legendeCauses", causes.map(c => {
+    const cause = CAUSES[c.blocage] || CAUSES.autre;
+    return {nom: cause.nom, valeur: c.demandes, couleur: cause.couleur, detail: majuscule(cause.action)};
+  }), [fmt(nb), "blocages"]);
+  lecture("lectureCauses", causes.length ? `Premier obstacle : <b>${(CAUSES[causes[0].blocage] || CAUSES.autre).nom.toLowerCase()}</b>, ${pct(100 * causes[0].demandes / nb)} des blocages.` : "");
+  sucettes();
+}
+
+async function charger() {
+  const source = document.getElementById("source").value;
+  const [national, regions, demandes, reelles] = await Promise.all([
+    fetch("/tableau-de-bord/national").then(r => r.json()),
+    fetch("/tableau-de-bord/regions").then(r => r.json()),
+    fetch("/tableau-de-bord/demandes?source=" + source).then(r => r.json()),
+    fetch("/tableau-de-bord/demandes?source=reel").then(r => r.json()),
+  ]);
+  if (!donnees.carte) donnees.carte = await fetch("/tableau-de-bord/carte/regions").then(r => r.json());
+  donnees.national = national; donnees.regions = regions; donnees.demandes = demandes; donnees.reelles = reelles.total;
+  if (!regionChoisie) {
+    const r = regionsFusionnees().filter(r => r.demandes).sort((a, b) => b.score_priorite - a.score_priorite)[0];
+    regionChoisie = (r || regions[0] || {}).region;
+  }
+  contexte(); tuiles(demandes); recommandations(); carte(); fiche(); nuage(); tableProvinces(); graphiques(); courbe();
+}
+charger();
+setInterval(charger, 30000);
+</script>
+</body>
+</html>
