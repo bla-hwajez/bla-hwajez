@@ -12,7 +12,7 @@ sources:
 # Attestation de handicap (شهادة الإعاقة)
 
 ## C'est quoi ?
-Un document officiel du ministère de la Solidarité, de l'Insertion sociale et de la Famille qui atteste la situation de handicap. Aujourd'hui, elle est délivrée sur des critères médicaux.
+Un document officiel du ministère de la Famille, du Développement social et de l'Égalité (anciennement ministère de la Solidarité, de l'Insertion sociale et de la Famille) qui atteste la situation de handicap. Aujourd'hui, elle est délivrée sur des critères médicaux.
 Base légale citée par le guide : loi-cadre 97.13, décret n° 2.97.218 du 19 décembre 1997, lois n° 05.81 et n° 07.92.
 C'est la première démarche à faire : son code de vérification est demandé pour la carte de réduction train (IDMAJ), et elle est souvent demandée pour d'autres aides et concours.
 
