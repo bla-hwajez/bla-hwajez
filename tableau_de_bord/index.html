@@ -4,97 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bla Hwajez · Tableau de bord des besoins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
+  /* Style Bla Hwajez : même palette et mêmes polices que le site Streamlit */
   :root {
-    --fond: #f4f6f9; --surface: #ffffff; --texte: #191919; --texte2: #5f6b7a; --bord: #e3e7ed;
-    --bleu: #257de0; --bleu-fonce: #0e3d7e; --orange: #f47230; --gris: #d9dee5;
+    --sable: #F3EDE2; --sable2: #E9E0CF; --encre: #12302F; --encre2: #4A5E5C;
+    --terra: #A8432A; --terra-fonce: #8A2F18; --sarcelle: #1F6F6B; --filet: #C9BFAA; --filet-doux: #E1D8C4;
+    --fond: var(--sable); --surface: transparent; --texte: var(--encre); --texte2: var(--encre2); --bord: var(--filet);
+    --bleu: var(--sarcelle); --bleu-fonce: var(--encre); --orange: var(--terra); --gris: #D6CDB8;
+    --titre: "Fraunces", Georgia, "Times New Roman", serif;
+    --corps: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--texte); font-size: 14px; }
-  header { background: var(--bleu-fonce); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  header h1 { margin: 0; font-size: 20px; font-weight: 650; }
-  header p { margin: 4px 0 0; font-size: 13px; color: #c8d8f0; }
-  .commandes { display: flex; gap: 10px; align-items: center; font-size: 13px; }
-  .commandes select, .commandes button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #5f7fae; background: #fff; color: var(--texte); cursor: pointer; }
-  .commandes a { color: #fff; }
-  main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 40px; }
-  .bandeau { background: #fff7e6; border: 1px solid #f2d29b; color: #6b4a00; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
-  .tuiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
-  .tuile { background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; }
-  .tuile .v { font-size: 28px; font-weight: 700; color: var(--bleu-fonce); font-variant-numeric: tabular-nums; }
-  .tuile .l { font-size: 13px; color: var(--texte2); margin-top: 2px; }
-  section { background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
-  h2 { font-size: 17px; margin: 0 0 4px; }
-  h3 { font-size: 14px; margin: 0 0 10px; }
-  .note { font-size: 12.5px; color: var(--texte2); margin: 0 0 14px; }
-  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .carte-zone { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
-  .recos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .reco { border: 1px solid var(--bord); border-left: 4px solid var(--bleu); border-radius: 8px; padding: 12px 14px; }
-  .reco .type { font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--bleu); }
-  .reco .constat { margin: 6px 0; line-height: 1.45; }
-  .reco .action { font-size: 13px; color: var(--texte2); }
-  .reco .action b { color: var(--texte); }
-  .barres { display: grid; gap: 7px; }
+  body { margin: 0; font-family: var(--corps); background: var(--fond); color: var(--texte); font-size: 15px; line-height: 1.45; }
+  header { max-width: 1240px; margin: 0 auto; padding: 30px 24px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--filet); }
+  header h1 { margin: 0; font-family: var(--titre); font-size: 34px; font-weight: 600; line-height: 1.1; color: var(--encre); }
+  header p { margin: 8px 0 0; font-size: 15px; color: var(--encre2); }
+  .commandes { display: flex; gap: 10px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+  .commandes select, .commandes button { font: inherit; padding: 7px 12px; border-radius: 0; border: 1px solid var(--filet); background: var(--sable2); color: var(--encre); cursor: pointer; }
+  .commandes select:hover, .commandes button:hover { border-color: var(--encre); }
+  .commandes a { color: var(--terra); }
+  main { max-width: 1240px; margin: 0 auto; padding: 8px 24px 40px; }
+  .bandeau { background: var(--sable2); border: 0; border-left: 4px solid var(--terra); color: var(--encre); padding: 12px 16px; border-radius: 0; margin: 22px 0 18px; font-size: 14px; }
+  .tuiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-bottom: 26px; }
+  .tuile { background: transparent; border: 0; border-top: 2px solid var(--terra); border-radius: 0; padding: 10px 0 4px; }
+  .tuile .v { font-family: var(--titre); font-size: clamp(26px, 2.7vw, 36px); font-weight: 600; line-height: 1.15; color: var(--encre); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tuile .l { font-size: 14px; color: var(--encre2); margin-top: 4px; }
+  section { background: transparent; border: 0; border-top: 1px solid var(--filet); border-radius: 0; padding: 30px 0 10px; margin-bottom: 14px; }
+  h2 { font-family: var(--titre); font-size: 26px; font-weight: 600; line-height: 1.2; margin: 0 0 6px; color: var(--encre); }
+  h3 { font-family: var(--corps); font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--encre); }
+  .note { font-size: 14px; color: var(--encre2); margin: 0 0 16px; max-width: 78ch; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .carte-zone { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+  .recos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .reco { border: 1px solid var(--filet); border-left: 4px solid var(--terra); border-radius: 0; padding: 14px 16px; background: #F8F3E8; }
+  .reco .type { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--terra); }
+  .reco .constat { margin: 8px 0; line-height: 1.5; }
+  .reco .action { font-size: 14px; color: var(--encre2); }
+  .reco .action b { color: var(--encre); }
+  .barres { display: grid; gap: 8px; }
   .barre-ligne { display: grid; grid-template-columns: 190px 1fr 64px; gap: 10px; align-items: center; cursor: default; }
-  .barre-ligne .nom { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .barre-ligne .piste { height: 14px; background: #f0f2f5; border-radius: 4px; overflow: hidden; }
-  .barre-ligne .rempli { height: 100%; border-radius: 0 4px 4px 0; }
-  .barre-ligne .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
-  .sous { font-size: 12px; color: var(--texte2); grid-column: 1 / -1; margin-top: -4px; }
-  .onglets { display: inline-flex; border: 1px solid var(--bord); border-radius: 7px; overflow: hidden; margin-bottom: 10px; }
-  .onglets button { font: inherit; font-size: 12.5px; border: 0; background: #fff; padding: 6px 10px; cursor: pointer; color: var(--texte2); }
-  .onglets button.actif { background: var(--bleu-fonce); color: #fff; }
+  .barre-ligne .nom { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barre-ligne .piste { height: 14px; background: var(--sable2); border-radius: 0; overflow: hidden; }
+  .barre-ligne .rempli { height: 100%; border-radius: 0; }
+  .barre-ligne .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .sous { font-size: 12px; color: var(--encre2); grid-column: 1 / -1; margin-top: -4px; }
+  .onglets { display: inline-flex; border: 1px solid var(--filet); border-radius: 0; overflow: hidden; margin-bottom: 12px; }
+  .onglets button { font: inherit; font-size: 13.5px; border: 0; background: transparent; padding: 7px 12px; cursor: pointer; color: var(--encre2); }
+  .onglets button + button { border-left: 1px solid var(--filet); }
+  .onglets button.actif { background: var(--encre); color: var(--sable); }
   svg text { font-family: inherit; }
-  .region { stroke: #fff; stroke-width: 1.2; cursor: pointer; }
-  .region:hover, .region.choisie { stroke: var(--texte); stroke-width: 2; }
-  .legende { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--texte2); margin-top: 6px; flex-wrap: wrap; }
-  .legende span.c { width: 26px; height: 10px; border-radius: 2px; display: inline-block; }
-  .fiche h3 { font-size: 16px; margin-bottom: 4px; }
-  .fiche dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 10px 0 14px; }
-  .fiche dt { color: var(--texte2); font-size: 13px; }
-  .fiche dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .niveau { font-size: 12px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
-  .eleve { background: #fde2e1; color: #9b1c1c; } .moyen { background: #fef3c7; color: #8a4b00; } .faible { background: #e3f4e8; color: #166534; }
-  #bulle { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 12.5px; padding: 7px 10px; border-radius: 6px; line-height: 1.45; display: none; z-index: 10; max-width: 260px; }
-  .vide { color: var(--texte2); font-size: 13px; padding: 8px 0; }
-  footer { font-size: 12px; color: var(--texte2); line-height: 1.6; }
-  footer h3 { font-size: 13px; color: var(--texte); margin-bottom: 4px; }
-  .marque { display: flex; align-items: center; gap: 12px; }
-  .badge { display: inline-block; font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; letter-spacing: .02em; }
-  .badge.reel { background: #e3f4e8; color: #166534; } .badge.simule { background: #fff1d6; color: #8a4b00; } .badge.bot { background: #e6f0fc; color: #0e3d7e; }
+  .region { stroke: var(--encre); stroke-width: .8; cursor: pointer; }
+  .region:hover { stroke: var(--terra); stroke-width: 2.4; }
+  .region.choisie { stroke: var(--encre); stroke-width: 2.6; }
+  .legende { display: flex; gap: 4px; align-items: center; font-size: 13px; color: var(--encre2); margin-top: 8px; flex-wrap: wrap; }
+  .legende span.c { width: 26px; height: 10px; border-radius: 0; display: inline-block; border: 1px solid rgba(18,48,47,.25); }
+  .fiche h3 { font-family: var(--titre); font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .fiche dl { display: grid; grid-template-columns: 1fr auto; gap: 7px 14px; margin: 12px 0 18px; }
+  .fiche dt { color: var(--encre2); font-size: 14px; }
+  .fiche dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .niveau { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; border-radius: 0; display: inline-block; }
+  .eleve { background: #EBCFC4; color: #6E2A16; } .moyen { background: #F1DDB8; color: #5E4200; } .faible { background: #D5E4E0; color: #1F4F4C; }
+  #bulle { position: fixed; pointer-events: none; background: var(--encre); color: var(--sable); font-size: 13px; padding: 8px 11px; border-radius: 0; line-height: 1.45; display: none; z-index: 10; max-width: 260px; }
+  .vide { color: var(--encre2); font-size: 14px; padding: 8px 0; }
+  footer { font-size: 13px; color: var(--encre2); line-height: 1.65; max-width: 110ch; }
+  footer h3 { font-family: var(--titre); font-size: 20px; font-weight: 600; color: var(--encre); margin-bottom: 6px; }
+  .marque { display: block; }
+  .badge { display: inline-block; font-family: var(--corps); font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 0; margin-left: 10px; vertical-align: middle; letter-spacing: .08em; }
+  .badge.reel { background: #D5E4E0; color: #1F4F4C; } .badge.simule { background: #F1DDB8; color: #5E4200; } .badge.bot { background: var(--sable2); color: var(--encre); }
   .titre-section { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .lien { font: inherit; font-size: 12.5px; color: var(--bleu); background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
-  .contexte { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .contexte .tuile { border: 0; background: #f4f8fd; }
-  table.provinces { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.provinces th { text-align: left; font-size: 12px; color: var(--texte2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--bord); }
-  table.provinces td { padding: 7px 8px; border-bottom: 1px solid #eef1f5; }
+  .lien { font: inherit; font-size: 13.5px; color: var(--terra); background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+  .contexte { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .contexte .tuile { border: 0; border-top: 2px solid var(--terra); background: transparent; }
+  table.provinces { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.provinces th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--encre2); font-weight: 700; padding: 8px; border-bottom: 1px solid var(--encre); }
+  table.provinces td { padding: 8px; border-bottom: 1px solid var(--filet-doux); }
   table.provinces td.n, table.provinces th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  .aucun { color: #9b1c1c; font-weight: 650; }
-  .reco .source { font-size: 11.5px; color: var(--texte2); margin-top: 6px; }
-  .lecture { font-size: 13px; background: #f4f8fd; border-radius: 6px; padding: 8px 12px; margin: 12px 0 0; line-height: 1.45; }
+  .aucun { color: var(--terra-fonce); font-weight: 700; }
+  .reco .source { font-size: 12px; color: var(--encre2); margin-top: 8px; }
+  .lecture { font-size: 14px; background: var(--sable2); border-left: 3px solid var(--sarcelle); border-radius: 0; padding: 10px 14px; margin: 14px 0 0; line-height: 1.5; }
   .lecture:empty { display: none; }
-  .lecture b { color: var(--bleu-fonce); }
-  .donut-zone { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .legende-donut { display: grid; gap: 8px; font-size: 13px; flex: 1; min-width: 200px; }
+  .lecture b { color: var(--encre); }
+  .donut-zone { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .legende-donut { display: grid; gap: 9px; font-size: 14px; flex: 1; min-width: 200px; }
   .legende-donut .item { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: start; }
-  .legende-donut .pastille { width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
-  .legende-donut .detail { grid-column: 2 / -1; font-size: 12px; color: var(--texte2); margin-top: -4px; }
+  .legende-donut .pastille { width: 12px; height: 12px; border-radius: 0; margin-top: 3px; }
+  .legende-donut .detail { grid-column: 2 / -1; font-size: 12.5px; color: var(--encre2); margin-top: -4px; }
   #matrice { overflow-x: auto; }
-  table.matrice { min-width: 760px; border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 12.5px; table-layout: fixed; }
-  table.matrice th { font-weight: 600; color: var(--texte2); font-size: 11.5px; padding: 4px; text-align: center; vertical-align: bottom; }
-  table.matrice th.ligne { text-align: left; width: 170px; color: var(--texte); font-size: 13px; vertical-align: middle; }
-  table.matrice td { text-align: center; padding: 8px 2px; border-radius: 4px; font-variant-numeric: tabular-nums; cursor: default; }
-  table.matrice td.total { font-weight: 700; background: #f4f6f9; }
+  table.matrice { min-width: 760px; border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 13.5px; table-layout: fixed; }
+  table.matrice th { font-weight: 700; color: var(--encre2); font-size: 12px; padding: 4px; text-align: center; vertical-align: bottom; }
+  table.matrice th.ligne { text-align: left; width: 170px; color: var(--encre); font-size: 14px; vertical-align: middle; }
+  table.matrice td { text-align: center; padding: 9px 2px; border-radius: 0; font-variant-numeric: tabular-nums; cursor: default; }
+  table.matrice td.total { font-weight: 700; background: var(--sable2); }
+  /* Mode intégré : le site Streamlit fournit déjà le titre et le menu */
+  body.integre header { padding: 0 0 14px; justify-content: flex-end; border-bottom: 0; max-width: none; }
+  body.integre header .marque { display: none; }
+  body.integre main { padding: 0 0 24px; max-width: none; }
+  body.integre section:first-of-type { border-top: 0; padding-top: 6px; }
   @media print {
     body { background: #fff; font-size: 12px; }
-    header { background: #fff; color: var(--texte); border-bottom: 2px solid var(--bleu-fonce); padding: 10px 0; }
-    header p { color: var(--texte2); }
+    header { border-bottom: 2px solid var(--terra); padding: 10px 0; }
     .commandes, .onglets, .lien { display: none !important; }
     main { padding: 10px 0; max-width: none; }
     section, .tuile, .bandeau { break-inside: avoid; }
-    .barre-ligne .rempli, .region, .badge, .tuile, .bandeau { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .barre-ligne .rempli, .region, .badge, .tuile, .bandeau, .reco, .lecture, table.matrice td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
   @media (max-width: 900px) { .tuiles, .contexte { grid-template-columns: repeat(2, 1fr); } .deux, .carte-zone, .recos { grid-template-columns: 1fr; } }
 </style>
@@ -102,26 +117,20 @@
 <body>
 <header>
   <div class="marque">
-    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
-      <rect width="42" height="42" rx="10" fill="#ffffff"></rect>
-      <path d="M10 12h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H19l-6 5v-5h-3a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#257de0"></path>
-      <path d="M14 20h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path>
-      <circle cx="30" cy="20" r="2.2" fill="#f47230"></circle>
-    </svg>
     <div>
-      <h1>Bla Hwajez · Tableau de bord des besoins</h1>
+      <h1>Tableau de bord des besoins</h1>
       <p>Ce que demandent les personnes en situation de handicap et leurs familles, et où l'offre publique manque</p>
     </div>
   </div>
   <div class="commandes">
-    <select id="source" onchange="charger()">
+    <select id="source" onchange="regionChoisie = null; charger()">
       <option value="tout">Toutes les demandes</option>
       <option value="reel">Demandes réelles</option>
       <option value="demo">Démonstration</option>
     </select>
     <button onclick="charger()">Mettre à jour</button>
     <button onclick="window.print()">Imprimer ou PDF</button>
-    <a href="/">Simulateur WhatsApp</a>
+    <a href="/" target="_blank" rel="noopener">Simulateur WhatsApp</a>
   </div>
 </header>
 <main>
@@ -230,13 +239,13 @@
 </main>
 <div id="bulle"></div>
 <script>
-const SEQUENTIEL = ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#0e3d7e"];
+const SEQUENTIEL = ["#F3E6D3", "#E8C39E", "#D68C5E", "#B5532F", "#6E2A16"];
 const CAUSES = {
-  attente: {nom: "Attente trop longue", couleur: "#257de0", action: "suivre les dossiers en attente et annoncer les délais"},
-  papier_manquant: {nom: "Papier manquant", couleur: "#f47230", action: "publier la liste complète des pièces, en darija"},
-  refus: {nom: "Refus", couleur: "#00b894", action: "expliquer les critères et la voie de recours"},
-  distance: {nom: "Trop loin", couleur: "#f2a600", action: "permettre le dépôt en ligne ou dans le centre le plus proche"},
-  autre: {nom: "Autre", couleur: "#ee7fac", action: "écouter les familles pour comprendre le blocage"},
+  attente: {nom: "Attente trop longue", couleur: "#1F6F6B", action: "suivre les dossiers en attente et annoncer les délais"},
+  papier_manquant: {nom: "Papier manquant", couleur: "#A8432A", action: "publier la liste complète des pièces, en darija"},
+  refus: {nom: "Refus", couleur: "#5B7F95", action: "expliquer les critères et la voie de recours"},
+  distance: {nom: "Trop loin", couleur: "#C08A2E", action: "permettre le dépôt en ligne ou dans le centre le plus proche"},
+  autre: {nom: "Autre", couleur: "#9A8F7A", action: "écouter les familles pour comprendre le blocage"},
 };
 const SERVICES = {
   centre_coaph: "Trouver un COAPH", centre_essp: "Trouver un centre de santé", centre_hopital: "Trouver un hôpital",
@@ -487,7 +496,7 @@ function fiche() {
 function nuage() {
   const svg = document.getElementById("nuage");
   const regions = regionsFusionnees().filter(r => r.pour_1000_psh != null);
-  if (regions.length < 2) { svg.innerHTML = `<text x="20" y="40" fill="#5f6b7a" font-size="14">Pas encore assez de demandes par région.</text>`; return; }
+  if (regions.length < 2) { svg.innerHTML = `<text x="20" y="40" fill="#4A5E5C" font-size="14">Pas encore assez de demandes par région.</text>`; return; }
   const [g, dr, h, b] = [80, 1150, 20, 330];
   const pasX = pas(Math.max(...regions.map(r => r.psh_par_coaph)), 4), pasY = pas(Math.max(...regions.map(r => r.pour_1000_psh)), 4);
   const maxX = Math.ceil(Math.max(...regions.map(r => r.psh_par_coaph)) * 1.05 / pasX) * pasX;
@@ -495,17 +504,17 @@ function nuage() {
   const x = v => g + (dr - g) * v / maxX, y = v => b - (b - h) * v / maxY;
   const mediane = t => [...t].sort((a, c) => a - c)[Math.floor(t.length / 2)];
   const mx = mediane(regions.map(r => r.psh_par_coaph)), my = mediane(regions.map(r => r.pour_1000_psh));
-  let s = `<rect x="${x(mx)}" y="${h}" width="${dr - x(mx)}" height="${y(my) - h}" fill="#eef5fd"></rect>`;
-  s += `<text x="${dr - 8}" y="${h + 16}" text-anchor="end" font-size="12.5" fill="#0e3d7e" font-weight="600">Agir en premier</text>`;
-  s += `<line x1="${g}" y1="${b}" x2="${dr}" y2="${b}" stroke="#c3cad4"></line><line x1="${g}" y1="${h}" x2="${g}" y2="${b}" stroke="#c3cad4"></line>`;
-  s += `<line x1="${x(mx)}" y1="${h}" x2="${x(mx)}" y2="${b}" stroke="#c3cad4" stroke-dasharray="4 4"></line><line x1="${g}" y1="${y(my)}" x2="${dr}" y2="${y(my)}" stroke="#c3cad4" stroke-dasharray="4 4"></line>`;
+  let s = `<rect x="${x(mx)}" y="${h}" width="${dr - x(mx)}" height="${y(my) - h}" fill="#E9E0CF"></rect>`;
+  s += `<text x="${dr - 8}" y="${h + 16}" text-anchor="end" font-size="12.5" fill="#12302F" font-weight="600">Agir en premier</text>`;
+  s += `<line x1="${g}" y1="${b}" x2="${dr}" y2="${b}" stroke="#C9BFAA"></line><line x1="${g}" y1="${h}" x2="${g}" y2="${b}" stroke="#C9BFAA"></line>`;
+  s += `<line x1="${x(mx)}" y1="${h}" x2="${x(mx)}" y2="${b}" stroke="#C9BFAA" stroke-dasharray="4 4"></line><line x1="${g}" y1="${y(my)}" x2="${dr}" y2="${y(my)}" stroke="#C9BFAA" stroke-dasharray="4 4"></line>`;
   for (let vx = 0; vx <= maxX + 1e-9; vx += pasX)
-    s += `<text x="${x(vx)}" y="${b + 18}" text-anchor="middle" font-size="11.5" fill="#5f6b7a">${fmt(vx)}</text>`;
+    s += `<text x="${x(vx)}" y="${b + 18}" text-anchor="middle" font-size="11.5" fill="#4A5E5C">${fmt(vx)}</text>`;
   for (let vy = 0; vy <= maxY + 1e-9; vy += pasY)
-    s += `<text x="${g - 8}" y="${y(vy) + 4}" text-anchor="end" font-size="11.5" fill="#5f6b7a">${fmt(vy, 2)}</text>`;
+    s += `<text x="${g - 8}" y="${y(vy) + 4}" text-anchor="end" font-size="11.5" fill="#4A5E5C">${fmt(vy, 2)}</text>`;
   const places = [];
-  s += `<text x="${(g + dr) / 2}" y="${b + 40}" text-anchor="middle" font-size="12.5" fill="#191919">Personnes en situation de handicap par COAPH (plus c'est à droite, moins il y a de centres)</text>`;
-  s += `<text transform="translate(18 ${(h + b) / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#191919">Demandes pour 1 000 PSH</text>`;
+  s += `<text x="${(g + dr) / 2}" y="${b + 40}" text-anchor="middle" font-size="12.5" fill="#12302F">Personnes en situation de handicap par COAPH (plus c'est à droite, moins il y a de centres)</text>`;
+  s += `<text transform="translate(18 ${(h + b) / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#12302F">Demandes pour 1 000 PSH</text>`;
   regions.forEach((r, i) => {
     const cx = x(r.psh_par_coaph), cy = y(r.pour_1000_psh), droite = cx > dr - 160;
     const largeur = r.region.length * 6.2, x0 = droite ? cx - 10 - largeur : cx + 10;
@@ -513,8 +522,8 @@ function nuage() {
     const ty = [0, -12, 12, -24, 24].map(d => cy + 4 + d).find(libre);
     if (ty !== undefined) places.push({x0, x1: x0 + largeur, y: ty});
     s += `<g class="point" data-i="${i}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="14" fill="transparent"></circle>
-      <circle cx="${cx}" cy="${cy}" r="6" fill="${r.region === regionChoisie ? "#f47230" : "#257de0"}" stroke="#fff" stroke-width="2"></circle>
-      ${ty === undefined ? "" : `<text x="${droite ? cx - 10 : cx + 10}" y="${ty}" text-anchor="${droite ? "end" : "start"}" font-size="11.5" fill="#191919">${esc(r.region)}</text>`}</g>`;
+      <circle cx="${cx}" cy="${cy}" r="6" fill="${r.region === regionChoisie ? "#A8432A" : "#1F6F6B"}" stroke="#F3EDE2" stroke-width="2"></circle>
+      ${ty === undefined ? "" : `<text x="${droite ? cx - 10 : cx + 10}" y="${ty}" text-anchor="${droite ? "end" : "start"}" font-size="11.5" fill="#12302F">${esc(r.region)}</text>`}</g>`;
   });
   svg.innerHTML = s;
   svg.querySelectorAll(".point").forEach(el => {
@@ -532,15 +541,15 @@ function lundi(semaine) {
   return d;
 }
 
-const ORANGE = ["#fde3d3", "#f9b48a", "#f47230", "#c4501a", "#7a2e0b"];
+const ORANGE = ["#F3E6D3", "#E8C39E", "#D68C5E", "#B5532F", "#6E2A16"];
 const COURT = {
   "Tanger-Tétouan-Al Hoceïma": "Tanger", "Casablanca-Settat": "Casa", "Rabat-Salé-Kénitra": "Rabat", "Fès-Meknès": "Fès",
   "Marrakech-Safi": "Marrakech", "Souss-Massa": "Souss", "Béni Mellal-Khénifra": "Béni Mellal", "Drâa-Tafilalet": "Drâa",
   "Laâyoune-Sakia El Hamra": "Laâyoune", "Guelmim-Oued Noun": "Guelmim", "Dakhla-Oued Ed-Dahab": "Dakhla", "Oriental": "Oriental",
 };
 const INTENTIONS = {
-  trouver_centre: {nom: "Trouver un centre", couleur: "#257de0"}, droits_demarches: {nom: "Droits et démarches", couleur: "#00b894"},
-  autre: {nom: "Hors des services connus", couleur: "#f47230"}, salutation: {nom: "Salutation", couleur: "#c3cad4"},
+  trouver_centre: {nom: "Trouver un centre", couleur: "#1F6F6B"}, droits_demarches: {nom: "Droits et démarches", couleur: "#C08A2E"},
+  autre: {nom: "Hors des services connus", couleur: "#A8432A"}, salutation: {nom: "Salutation", couleur: "#C9BFAA"},
 };
 const lecture = (id, texte) => { document.getElementById(id).innerHTML = texte ? "À lire : " + texte : ""; };
 
@@ -560,9 +569,9 @@ function matrice() {
       const cle = t.theme + "|" + r, v = cellule[cle];
       const absent = !(cle in cellule);
       const niveau = SEQUENTIEL.indexOf(couleur(v, seuils));
-      const fond = absent ? "#fafbfc" : v == null ? "var(--gris)" : ORANGE[niveau];
+      const fond = absent ? "#F8F3E8" : v == null ? "var(--gris)" : ORANGE[niveau];
       const texte = absent ? "" : v == null ? "<5" : fmt(v);
-      const encre = v != null && niveau >= 3 ? "#fff" : "var(--texte)";
+      const encre = v != null && niveau >= 3 ? "#F3EDE2" : "var(--texte)";
       html += `<td style="background:${fond};color:${encre}" data-b="${esc(majuscule(t.theme))}|${esc(r)}|${texte || "aucune"}">${texte}</td>`;
     });
     html += `<td class="total">${fmt(t.demandes)}</td></tr>`;
@@ -590,11 +599,11 @@ function donut(id, idLegende, parts, centre) {
   };
   visibles.forEach((p, i) => {
     const a1 = angle + 2 * Math.PI * p.valeur / total;
-    chemins += `<path d="${arc(angle, Math.min(a1, angle + 2 * Math.PI - 0.0001))}" fill="${p.couleur}" stroke="#fff" stroke-width="2" data-i="${i}"></path>`;
+    chemins += `<path d="${arc(angle, Math.min(a1, angle + 2 * Math.PI - 0.0001))}" fill="${p.couleur}" stroke="#F3EDE2" stroke-width="2" data-i="${i}"></path>`;
     angle = a1;
   });
-  svg.innerHTML = chemins + `<text x="100" y="98" text-anchor="middle" font-size="26" font-weight="700" fill="#0e3d7e">${centre[0]}</text>
-    <text x="100" y="118" text-anchor="middle" font-size="11.5" fill="#5f6b7a">${centre[1]}</text>`;
+  svg.innerHTML = chemins + `<text x="100" y="98" text-anchor="middle" font-size="28" font-weight="600" fill="#12302F" style="font-family:Fraunces,Georgia,serif">${centre[0]}</text>
+    <text x="100" y="118" text-anchor="middle" font-size="11.5" fill="#4A5E5C">${centre[1]}</text>`;
   svg.querySelectorAll("path").forEach(el => {
     const p = visibles[el.dataset.i];
     el.onmousemove = e => montrer(e, `<b>${esc(p.nom)}</b><br>${fmt(p.valeur)} (${pct(100 * p.valeur / total)})`);
@@ -614,12 +623,12 @@ function empile() {
     const causes = (d.blocages || []).filter(b => b.service === s.service && b.demandes);
     const connus = causes.reduce((a, b) => a + b.demandes, 0);
     const segments = causes.map(b => ({nom: (CAUSES[b.blocage] || CAUSES.autre).nom, n: b.demandes, couleur: (CAUSES[b.blocage] || CAUSES.autre).couleur}));
-    if ((s.blocages && s.blocages > connus) || !segments.length) segments.push({nom: "Autres causes (moins de 5 chacune)", n: s.blocages ? s.blocages - connus : 1, couleur: "#c3cad4"});
+    if ((s.blocages && s.blocages > connus) || !segments.length) segments.push({nom: "Autres causes (moins de 5 chacune)", n: s.blocages ? s.blocages - connus : 1, couleur: "#C9BFAA"});
     const total = segments.reduce((a, g) => a + g.n, 0) || 1;
     return `<div class="barre-ligne"><div class="nom" title="${esc(nomService(s.service))}">${esc(nomService(s.service))}</div>
       <div class="piste" style="display:flex;gap:2px;background:transparent"><div style="display:flex;gap:2px;width:${100 * s.taux_blocage / max}%">
-      ${segments.map((g, j) => `<div class="seg" data-i="${i}" data-j="${j}" style="flex:${g.n};background:${g.couleur};height:14px;border-radius:${j === segments.length - 1 ? "0 4px 4px 0" : "0"}"></div>`).join("")}
-      </div><div style="flex:1;background:#f0f2f5;border-radius:4px"></div></div><div class="val">${pct(s.taux_blocage)}</div></div>`;
+      ${segments.map((g, j) => `<div class="seg" data-i="${i}" data-j="${j}" style="flex:${g.n};background:${g.couleur};height:14px;border-radius:${j === segments.length - 1 ? "0" : "0"}"></div>`).join("")}
+      </div><div style="flex:1;background:#E9E0CF;border-radius:4px"></div></div><div class="val">${pct(s.taux_blocage)}</div></div>`;
   }).join("") + `</div>`;
   zone.querySelectorAll(".seg").forEach(el => {
     const s = demarches[el.dataset.i];
@@ -631,7 +640,7 @@ function empile() {
   });
   document.getElementById("legendeEmpile").innerHTML = Object.values(CAUSES).filter(c => c.nom !== "Autre")
     .map(c => `<span class="c" style="background:${c.couleur};width:12px"></span><span style="margin-right:10px">${c.nom}</span>`).join("") +
-    `<span class="c" style="background:#c3cad4;width:12px"></span><span>Moins de 5 par cause</span>`;
+    `<span class="c" style="background:#C9BFAA;width:12px"></span><span>Moins de 5 par cause</span>`;
   const s = demarches.find(x => !x.service.startsWith("centre_")) || demarches[0];
   const cause = (d.blocages || []).filter(b => b.service === s.service && b.demandes).sort((a, b) => b.demandes - a.demandes)[0];
   lecture("lectureEmpile", `Pour <b>${esc(nomService(s.service))}</b>, ${pct(s.taux_blocage)} des personnes sont bloquées` +
@@ -642,21 +651,21 @@ function sucettes() {
   const svg = document.getElementById("sucettes"), d = donnees.demandes;
   const lignes = (d.services || []).filter(s => SERVICES[s.service] && s.part_enfant != null).sort((a, b) => b.part_enfant - a.part_enfant).slice(0, 9);
   const moyenne = (d.resume || {}).part_enfants;
-  if (!lignes.length) { svg.innerHTML = `<text x="10" y="30" fill="#5f6b7a" font-size="13">Pas encore assez de demandes.</text>`; lecture("lectureEnfants"); return; }
+  if (!lignes.length) { svg.innerHTML = `<text x="10" y="30" fill="#4A5E5C" font-size="13">Pas encore assez de demandes.</text>`; lecture("lectureEnfants"); return; }
   const [g, dr, h] = [180, 520, 28];
-  const max = Math.min(100, Math.ceil(Math.max(...lignes.map(l => l.part_enfant)) * 1.2 / 10) * 10);
+  const max = Math.min(100, Math.ceil(Math.max(...lignes.map(l => l.part_enfant), moyenne || 0) * 1.2 / 10) * 10);
   const x = v => g + (dr - g) * v / max, pasY = (300 - h - 20) / lignes.length;
   let s = "";
-  for (let v = 0; v <= max; v += max > 50 ? 20 : 10) s += `<text x="${x(v)}" y="16" text-anchor="middle" font-size="11" fill="#5f6b7a">${v} %</text><line x1="${x(v)}" x2="${x(v)}" y1="${h - 6}" y2="290" stroke="#edf0f4"></line>`;
+  for (let v = 0; v <= max; v += max > 50 ? 20 : 10) s += `<text x="${x(v)}" y="16" text-anchor="middle" font-size="11" fill="#4A5E5C">${v} %</text><line x1="${x(v)}" x2="${x(v)}" y1="${h - 6}" y2="290" stroke="#E1D8C4"></line>`;
   lignes.forEach((l, i) => {
     const y = h + pasY * (i + 0.5);
-    s += `<text x="${g - 10}" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#191919">${esc(nomService(l.service))}</text>
-      <line x1="${x(0)}" x2="${x(l.part_enfant)}" y1="${y}" y2="${y}" stroke="#84b9f3" stroke-width="2"></line>
-      <circle cx="${x(l.part_enfant)}" cy="${y}" r="6" fill="${moyenne != null && l.part_enfant > moyenne ? "#0e3d7e" : "#84b9f3"}" stroke="#fff" stroke-width="2"></circle>
-      <text x="${x(l.part_enfant) + 10}" y="${y + 4}" font-size="11.5" fill="#5f6b7a">${pct(l.part_enfant)}</text>`;
+    s += `<text x="${g - 10}" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#12302F">${esc(nomService(l.service))}</text>
+      <line x1="${x(0)}" x2="${x(l.part_enfant)}" y1="${y}" y2="${y}" stroke="#8FB8B4" stroke-width="2"></line>
+      <circle cx="${x(l.part_enfant)}" cy="${y}" r="6" fill="${moyenne != null && l.part_enfant > moyenne ? "#12302F" : "#8FB8B4"}" stroke="#F3EDE2" stroke-width="2"></circle>
+      <text x="${x(l.part_enfant) + 10}" y="${y + 4}" font-size="11.5" fill="#4A5E5C">${pct(l.part_enfant)}</text>`;
   });
-  if (moyenne != null) s += `<line x1="${x(moyenne)}" x2="${x(moyenne)}" y1="${h - 6}" y2="290" stroke="#f47230" stroke-dasharray="4 3" stroke-width="1.5"></line>
-    <text x="${x(moyenne)}" y="308" text-anchor="middle" font-size="11.5" fill="#c4501a">moyenne ${pct(moyenne)}</text>`;
+  if (moyenne != null) s += `<line x1="${x(moyenne)}" x2="${x(moyenne)}" y1="${h - 6}" y2="290" stroke="#A8432A" stroke-dasharray="4 3" stroke-width="1.5"></line>
+    <text x="${x(moyenne)}" y="308" text-anchor="middle" font-size="11.5" fill="#8A2F18">moyenne ${pct(moyenne)}</text>`;
   svg.innerHTML = s;
   lecture("lectureEnfants", `En foncé, les services où les enfants sont au-dessus de la moyenne. <b>${esc(nomService(lignes[0].service))}</b> arrive en tête avec ${pct(lignes[0].part_enfant)} : ce sont surtout des parents qui demandent.`);
 }
@@ -664,19 +673,19 @@ function sucettes() {
 function courbe() {
   const svg = document.getElementById("courbe");
   const semaines = (donnees.demandes.semaines || []).slice(1, -1).filter(s => s.demandes != null);
-  if (semaines.length < 2) { svg.innerHTML = `<text x="10" y="30" fill="#5f6b7a" font-size="13">Pas encore assez de semaines complètes.</text>`; lecture("lectureCourbe"); return; }
+  if (semaines.length < 2) { svg.innerHTML = `<text x="10" y="30" fill="#4A5E5C" font-size="13">Pas encore assez de semaines complètes.</text>`; lecture("lectureCourbe"); return; }
   const [g, dr, h, b] = [44, 545, 14, 180];
   const p = pas(Math.max(...semaines.map(s => s.demandes)), 3);
   const max = Math.ceil(Math.max(...semaines.map(s => s.demandes)) * 1.1 / p) * p;
   const x = i => g + (dr - g) * i / (semaines.length - 1), y = v => b - (b - h) * v / max;
   const points = semaines.map((q, i) => `${x(i)},${y(q.demandes)}`).join(" ");
-  let s = `<defs><linearGradient id="degrade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#257de0" stop-opacity=".28"></stop><stop offset="1" stop-color="#257de0" stop-opacity=".02"></stop></linearGradient></defs>`;
-  for (let v = 0; v <= max; v += p) s += `<line x1="${g}" x2="${dr}" y1="${y(v)}" y2="${y(v)}" stroke="#edf0f4"></line><text x="${g - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5f6b7a">${fmt(v)}</text>`;
-  s += `<polygon points="${x(0)},${b} ${points} ${x(semaines.length - 1)},${b}" fill="url(#degrade)"></polygon>`;
-  s += `<polyline fill="none" stroke="#257de0" stroke-width="2" points="${points}"></polyline>`;
+  let s = "";
+  for (let v = 0; v <= max; v += p) s += `<line x1="${g}" x2="${dr}" y1="${y(v)}" y2="${y(v)}" stroke="#E1D8C4"></line><text x="${g - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#4A5E5C">${fmt(v)}</text>`;
+  s += `<polygon points="${x(0)},${b} ${points} ${x(semaines.length - 1)},${b}" fill="#1F6F6B" fill-opacity=".12"></polygon>`;
+  s += `<polyline fill="none" stroke="#1F6F6B" stroke-width="2" points="${points}"></polyline>`;
   semaines.forEach((q, i) => {
-    s += `<rect x="${x(i) - 20}" y="${h}" width="40" height="${b - h}" fill="transparent" data-i="${i}"></rect><circle cx="${x(i)}" cy="${y(q.demandes)}" r="4" fill="#257de0" stroke="#fff" stroke-width="2" pointer-events="none"></circle>`;
-    s += `<text x="${x(i)}" y="${b + 18}" text-anchor="middle" font-size="11" fill="#5f6b7a">${lundi(q.semaine).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit"})}</text>`;
+    s += `<rect x="${x(i) - 20}" y="${h}" width="40" height="${b - h}" fill="transparent" data-i="${i}"></rect><circle cx="${x(i)}" cy="${y(q.demandes)}" r="4" fill="#1F6F6B" stroke="#F3EDE2" stroke-width="2" pointer-events="none"></circle>`;
+    s += `<text x="${x(i)}" y="${b + 18}" text-anchor="middle" font-size="11" fill="#4A5E5C">${lundi(q.semaine).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit"})}</text>`;
   });
   svg.innerHTML = s;
   svg.querySelectorAll("rect[data-i]").forEach(el => {
@@ -694,7 +703,7 @@ function graphiques() {
   matrice();
   const total = (d.intentions || []).reduce((a, i) => a + (i.demandes || 0), 0);
   donut("donutIntentions", "legendeIntentions", (d.intentions || []).map(i => ({nom: (INTENTIONS[i.intention] || {nom: i.intention}).nom,
-    valeur: i.demandes, couleur: (INTENTIONS[i.intention] || {couleur: "#c3cad4"}).couleur})), [fmt(total), "demandes"]);
+    valeur: i.demandes, couleur: (INTENTIONS[i.intention] || {couleur: "#C9BFAA"}).couleur})), [fmt(total), "demandes"]);
   const hors = (d.intentions || []).find(i => i.intention === "autre");
   lecture("lectureIntentions", total && hors && hors.demandes ? `<b>${pct(100 * hors.demandes / total)}</b> des demandes portent sur un besoin qu'aucun service connu ne couvre. Ce sont elles qui remplissent la matrice ci-dessus.` : "");
   const services = (d.services || []).filter(s => SERVICES[s.service]);
@@ -729,6 +738,17 @@ async function charger() {
     regionChoisie = (r || regions[0] || {}).region;
   }
   contexte(); tuiles(demandes); recommandations(); carte(); fiche(); nuage(); tableProvinces(); graphiques(); courbe();
+}
+const integre = new URLSearchParams(location.search).has("integre");
+if (integre) {
+  document.body.classList.add("integre");
+  let derniere = 0;
+  const envoyer = () => {
+    const h = Math.ceil(document.body.getBoundingClientRect().height) + 8;
+    if (Math.abs(h - derniere) > 2) { derniere = h; parent.postMessage({hauteurTableau: h}, "*"); }
+  };
+  new ResizeObserver(envoyer).observe(document.body);
+  window.addEventListener("load", envoyer);
 }
 charger();
 setInterval(charger, 30000);

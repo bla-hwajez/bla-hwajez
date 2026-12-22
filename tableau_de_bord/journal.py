@@ -41,6 +41,16 @@ def situer(province: str) -> tuple:
     return PROVINCES.get(normaliser(province or ""), (None, None))
 
 
+# Besoins pour lesquels aucun centre ni aucune démarche officielle ne répond : même si le bot
+# renvoie un COAPH, la demande est comptée comme "non couverte" (matrice "Quels services manquent").
+BESOINS_SANS_SERVICE = ("transport", "taxi", "emploi", "travail", "logement", "domicile", "medicament")
+
+
+def besoin_sans_service(resultat: dict) -> bool:
+    theme = normaliser(resultat.get("theme") or "")
+    return resultat.get("blocage") != "distance" and any(m in theme for m in BESOINS_SANS_SERVICE)
+
+
 def ligne(canal: str, resultat: dict, reponse: dict, texte: str = None, droits: dict = None,
           source: str = "reel") -> dict:
     """Ce qu'on garde d'un message. Le texte sert seulement à savoir si une fiche du RAG répond."""
@@ -57,6 +67,8 @@ def ligne(canal: str, resultat: dict, reponse: dict, texte: str = None, droits: 
     elif intention == "trouver_centre":
         couvert = {"centres_trouves": 1, "aucun_centre": 0}.get(statut)
         service = "centre_" + (centres[0]["type"] if centres else resultat.get("type_centre") or "coaph")
+        if besoin_sans_service(resultat):
+            couvert = 0
     else:
         couvert = 0 if intention == "autre" else None
         service = intention
@@ -92,7 +104,7 @@ def masquer(n):
 
 
 def taux(n, total):
-    return round(100 * n / total, 1) if total and total >= SEUIL else None
+    return round(100 * n / total, 1) if n is not None and total and total >= SEUIL else None
 
 
 def effectifs_regions() -> dict:
